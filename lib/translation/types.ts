@@ -39,10 +39,9 @@ export interface TranslationResult {
   matchedWordsCount: number
   totalWordsCount: number
   corpusSource: string
-  /** COLAB_NEURAL_NMT = the fine-tuned NLLB-200 served from Colab; GEMINI_LLM = Google's external LLM (not trained by us) */
-  engineType: 'DATABASE_DYNAMIC' | 'COLAB_NEURAL_NMT' | 'GEMINI_LLM' | 'CORPUS_FALLBACK'
+  /** COLAB_NEURAL_NMT = the fine-tuned NLLB-200 served from Colab (only when COLAB_TRANSLATION_URL is set) */
+  engineType: 'DATABASE_DYNAMIC' | 'COLAB_NEURAL_NMT' | 'CORPUS_FALLBACK'
   webonaryValidation?: WebonaryValidationReport
-  aiReasoning?: string
   bibleWordsCount?: number
   webonaryWordsCount?: number
   /** Words filled by the learned alignment model (not counted as verified coverage) */

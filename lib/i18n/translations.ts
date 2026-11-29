@@ -271,7 +271,6 @@ export const translations = {
     // Common UI
     current_language: 'Current Language',
     active: 'Active',
-    ml_active_badge: 'ML Classification: Active (Webonary Lexicon v2.0.0)',
   },
   fil: {
     // Header & Navigation
@@ -529,7 +528,6 @@ export const translations = {
     // Common UI
     current_language: 'Kasalukuyang Wika',
     active: 'Aktibo',
-    ml_active_badge: 'ML Klasipikasyon: Aktibo (Webonary Lexicon v2.0.0)',
   },
   ceb: {
     // Header & Navigation
@@ -787,7 +785,6 @@ export const translations = {
     // Common UI
     current_language: 'Kasamtangang Pinulongan',
     active: 'Aktibo',
-    ml_active_badge: 'ML Klasipikasyon: Aktibo (Webonary Lexicon v2.0.0)',
   },
   msm: {
     // Header & Navigation
@@ -1033,7 +1030,6 @@ export const translations = {
     // Common UI
     current_language: 'Pinalabi no Pulong',
     active: 'Aktibo',
-    ml_active_badge: 'ML Pagbahin-bahin: Aktibo (Webonary Lexicon v2.0.0)',
   },
 } as const
 

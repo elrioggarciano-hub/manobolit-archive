@@ -2,9 +2,7 @@ import { prisma } from '@/lib/database/prisma'
 import { TranslationLang, TranslationResult, MatchedPhrase } from './types'
 import { translateText } from './fallback'
 import { validateTextWithWebonary, lookupWebonaryTranslation } from './webonaryValidator'
-import { translateWithGemini } from './geminiTranslator'
 import { getLexicon } from './lexiconStore'
-import { glossaryFor } from './lexicon'
 import { getAlignmentModels } from './alignmentStore'
 import { learnedTranslation } from './alignment'
 
@@ -65,7 +63,9 @@ export async function getDatabaseCorpusEntries(): Promise<CachedParallelEntry[]>
  * Dynamic Server-Side Async Translation Engine
  * 1. Checks external Google Colab / Hugging Face Seq2Seq API if configured (COLAB_TRANSLATION_URL)
  * 2. Queries dynamic Supabase PostgreSQL ParallelTranslation table (Agusan Manobo Corpus + SIL Webonary)
- * 3. Enhances sentences with the Gemini LLM (external), guided by Agusan Manobo linguistics
+ * 3. Falls back to the bundled lexicon when the database is unavailable
+ * No general-purpose LLM (e.g. Gemini) translates: words come from the verified corpus, the lexicon
+ * (SIL Webonary) and IBM Model 1 alignment learned from verified texts.
  */
 export async function translateTextDynamic(
   text: string,
@@ -186,32 +186,6 @@ export async function translateTextDynamic(
         }
       }
 
-      // If sentence has > 2 words and wasn't an exact database phrase, prioritize the Gemini LLM (external)
-      // to preserve authentic Agusan Manobo grammatical syntax (VSO word order, focus affixes)
-      if (words.length > 2 && process.env.GEMINI_API_KEY) {
-        try {
-          const aiResult = await translateWithGemini(cleanedInput, sourceLang, targetLang, undefined, glossaryFor(cleanedInput, sourceLang, targetLang, lex))
-          if (aiResult?.translatedText) {
-            const aiManobo = sourceLang === 'msm' ? cleanedInput : aiResult.translatedText
-            return {
-              translatedText: aiResult.translatedText,
-              confidence: aiResult.confidence,
-              sourceLang,
-              targetLang,
-              matchedPhrases,
-              matchedWordsCount: matchedCount,
-              totalWordsCount: words.length,
-              corpusSource: 'Google Gemini LLM (external), guided by the archive lexicon / SIL Webonary glossary',
-              engineType: 'GEMINI_LLM',
-              webonaryValidation: validateTextWithWebonary(aiManobo, lex, 'msm'),
-              aiReasoning: aiResult.linguisticNotes,
-            }
-          }
-        } catch (aiErr) {
-          console.warn('[TranslateEngine] Gemini AI translation skipped:', aiErr)
-        }
-      }
-
       // Lexicon map for individual word lookup
       const lexiconMap = new Map<string, { target: string; sourceRef?: string }>()
       for (const entry of dbEntries) {
@@ -283,31 +257,6 @@ export async function translateTextDynamic(
       const manoboTextToValidate = sourceLang === 'msm' ? cleanedInput : (targetLang === 'msm' ? translatedText : '')
       const webonaryValidation = manoboTextToValidate ? validateTextWithWebonary(manoboTextToValidate, lex, 'msm') : undefined
 
-      // If database matched few words and Gemini API is available, enhance with AI
-      if (ratio < 0.6 && process.env.GEMINI_API_KEY) {
-        try {
-          const aiResult = await translateWithGemini(cleanedInput, sourceLang, targetLang, undefined, glossaryFor(cleanedInput, sourceLang, targetLang, lex))
-          if (aiResult?.translatedText) {
-            const aiManobo = sourceLang === 'msm' ? cleanedInput : aiResult.translatedText
-            return {
-              translatedText: aiResult.translatedText,
-              confidence: aiResult.confidence,
-              sourceLang,
-              targetLang,
-              matchedPhrases,
-              matchedWordsCount: matchedCount,
-              totalWordsCount: words.length,
-              corpusSource: 'Google Gemini LLM (external), guided by the archive lexicon / SIL Webonary glossary',
-              engineType: 'GEMINI_LLM',
-              webonaryValidation: validateTextWithWebonary(aiManobo, lex, 'msm'),
-              aiReasoning: aiResult.linguisticNotes,
-            }
-          }
-        } catch (aiErr) {
-          console.warn('[TranslateEngine] Gemini AI translation skipped:', aiErr)
-        }
-      }
-
       return {
         translatedText,
         confidence,
@@ -323,35 +272,10 @@ export async function translateTextDynamic(
       }
     }
   } catch (dbErr) {
-    console.warn('Dynamic database translation failed, falling back to Gemini LLM:', dbErr)
+    console.warn('Dynamic database translation failed, falling back to the bundled lexicon:', dbErr)
   }
 
-  // 3. Fallback to the Gemini LLM (external) if database is unavailable
-  if (process.env.GEMINI_API_KEY) {
-    try {
-      const aiResult = await translateWithGemini(cleanedInput, sourceLang, targetLang, undefined, glossaryFor(cleanedInput, sourceLang, targetLang, lex))
-      if (aiResult?.translatedText) {
-        const aiManobo = sourceLang === 'msm' ? cleanedInput : aiResult.translatedText
-        return {
-          translatedText: aiResult.translatedText,
-          confidence: aiResult.confidence,
-          sourceLang,
-          targetLang,
-          matchedPhrases: [],
-          matchedWordsCount: 0,
-          totalWordsCount: cleanedInput.split(/\s+/).length,
-          corpusSource: 'Google Gemini LLM (external), guided by the archive lexicon / SIL Webonary glossary',
-          engineType: 'GEMINI_LLM',
-          webonaryValidation: validateTextWithWebonary(aiManobo, lex, 'msm'),
-          aiReasoning: aiResult.linguisticNotes,
-        }
-      }
-    } catch {
-      // Fall through to offline fallback
-    }
-  }
-
-  // 4. Offline fallback
+  // 3. Offline fallback (bundled lexicon) when the database is unavailable
   const fallbackResult = translateText(cleanedInput, sourceLang, targetLang, lex, learnedModels)
   const manoboFallback = sourceLang === 'msm' ? cleanedInput : (targetLang === 'msm' ? fallbackResult.translatedText : '')
   return {
