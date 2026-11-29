@@ -97,7 +97,7 @@ model CategoryDefinition {
   code        String    @unique // e.g. "MYTH", "LEGEND", "FOLKTALE", "EPIC", etc.
   type        String    // "GENRE" | "THEME"
   title       String
-  framework   String    // "EUGENIO_1993" | "ANDRESS_1985"
+  framework   String    // "EUGENIO_1993" | "ANDRES_1985"
   description String
   isDraft     Boolean   @default(false)
   approvedBy  String?
@@ -209,7 +209,7 @@ model ClassificationRule {
   id             String   @id // e.g. "G005" (genre), "T003" (theme), "L001" (location)
   name           String
   type           String   // GENRE | THEME | LOCATION
-  framework      String   // EUGENIO_1993 | ANDRESS_1985 | PROVENANCE
+  framework      String   // EUGENIO_1993 | ANDRES_1985 | PROVENANCE
   value          String   // genre / theme / location code
   keywords       String   @default("[]") // JSON array
   phrases        String   @default("[]") // JSON array

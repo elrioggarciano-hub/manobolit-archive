@@ -1,5 +1,5 @@
 // Rule-based + machine-learning decision.
-// final(genre) = RULE_WEIGHT × rule score (Eugenio/Andress rules, softmax-normalised)
+// final(genre) = RULE_WEIGHT × rule score (Eugenio/Andres rules, softmax-normalised)
 //              + (1 − RULE_WEIGHT) × probability from the Colab-trained model.
 // LOOCV on the 22-entry archive (2026-11-22): rules alone 77.3%, trained model alone 72.7%,
 // combined 90.9% (identical for rule weights 0.3 / 0.5 / 0.7); with the 0.35 abstention threshold the

@@ -159,7 +159,7 @@ export default function DashboardClient({
   // reference last), rather than the raw camelCase field names.
   const EXPORT_HEADERS = [
     'No.', 'Title', 'Manobo Title', 'English Title', 'Type', 'Genre (Eugenio 1993)',
-    'Themes (Andress 1985)', 'Cultural Elements',
+    'Themes (Andres 1985)', 'Cultural Elements',
     'Transcription (Manobo)', 'Translation (English)', 'Translation (Bisaya/Cebuano)',
     'Source', 'Year Collected', 'Narrator',
     'Community/Sitio', 'Barangay', 'Municipality', 'Province',
@@ -213,7 +213,7 @@ export default function DashboardClient({
     const payload = {
       dataset: 'ManoboLit Archive — Agusan Manobo Oral Literature and Folk Songs',
       exportedAt: new Date().toISOString(),
-      taxonomies: { genre: 'Eugenio (1993)', themes: 'Andress (1985)' },
+      taxonomies: { genre: 'Eugenio (1993)', themes: 'Andres (1985)' },
       count: exportRecords.length,
       records: exportRecords.map((r, i) => ({
         no: i + 1,
@@ -569,7 +569,7 @@ export default function DashboardClient({
                       Theme Frequency
                     </h3>
                     <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 500 }}>
-                      Taxonomy based on Andress (1985)
+                      Taxonomy based on Andres (1985)
                     </span>
                   </div>
 

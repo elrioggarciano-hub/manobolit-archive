@@ -1,6 +1,6 @@
 // ML Service Client and TypeScript Hybrid Classification Bridge
 // Documents truthful provenance:
-// Rule-based classification (Eugenio 1993 / Andress 1985 rule base in the database) combined with ML:
+// Rule-based classification (Eugenio 1993 / Andres 1985 rule base in the database) combined with ML:
 // 1. Primary: rule scores blended with the model trained in Google Colab (MLModelRegistry artifact).
 // 2. Fallback (no model uploaded): rules blended with the in-app learned models (NB + TF-IDF + Char N-Gram + k-NN).
 
@@ -56,7 +56,7 @@ export async function predictWithML(
       modelSnapshotId: a.version,
       trainedSamples: a.trainedSamples,
       isUncertain: b.isUnclassified || b.confidence < uncertaintyThreshold,
-      algorithm: `Rule-based (Eugenio/Andress) + ${a.algorithm} trained in Google Colab`,
+      algorithm: `Rule-based (Eugenio/Andres) + ${a.algorithm} trained in Google Colab`,
       topFeatures,
     }
   }
@@ -84,7 +84,7 @@ export async function predictWithML(
     modelSnapshotId: snapshot.id,
     trainedSamples: snapshot.trainedSamples,
     isUncertain: predictedGenre === 'UNCLASSIFIED' || confidence < uncertaintyThreshold,
-    algorithm: 'Rule-based (Eugenio/Andress) + in-app learned models (Multinomial NB + TF-IDF VSM + Char N-Gram + k-NN)',
+    algorithm: 'Rule-based (Eugenio/Andres) + in-app learned models (Multinomial NB + TF-IDF VSM + Char N-Gram + k-NN)',
     topFeatures,
   }
 }

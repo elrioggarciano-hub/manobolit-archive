@@ -68,7 +68,7 @@ const TOPICS: ManualTopic[] = [
     desc: 'The system connects oral tradition fieldwork with computational linguistics through an integrated pipeline:',
     goodToKnow: [
       '1. Field Ingestion: Authentic oral narratives and songs recorded in Agusan del Sur municipalities.',
-      '2. Rule-Based Classification with Machine Learning: genres (Eugenio 1993) and themes (Andress 1985) are scored by a rule base stored in the database and combined 50/50 with models learned from human-verified entries (Logistic Regression trained in Google Colab; k-NN for themes). New rule terms are discovered from verified entries and approved by reviewers.',
+      '2. Rule-Based Classification with Machine Learning: genres (Eugenio 1993) and themes (Andres 1985) are scored by a rule base stored in the database and combined 50/50 with models learned from human-verified entries (Logistic Regression trained in Google Colab; k-NN for themes). New rule terms are discovered from verified entries and approved by reviewers.',
       '3. Lexical Validation & Translation: Words cross-referenced against the SIL Webonary (ISO 639-3: msm) entries, the archive lexicon, and the Agusan Manobo Bible (Kasuyatan to Diyus, © 1999 Wycliffe Bible Translators), with Finite-State Affix Decomposition and word translations learned from verified texts (IBM Model 1).',
       '4. Public Retrieval & Preservation: Multidimensional faceted exploration with open CSV and JSON data exports.',
     ],
@@ -86,7 +86,7 @@ const TOPICS: ManualTopic[] = [
     steps: [
       { num: 1, title: 'Search Query', desc: 'Type any keyword, title, character (e.g., "Pilanduk"), or storyteller name into the search bar.' },
       { num: 2, title: 'Literary Form', desc: 'Filter between "All Works", "Oral Literature", or "Folk Song".' },
-      { num: 3, title: 'Genre Taxonomy Chips', desc: 'Click a genre chip (Folktale, Song, Riddle, Epic, Proverb, Myth, Legend) to isolate entries by Eugenio/Andress criteria.' },
+      { num: 3, title: 'Genre Taxonomy Chips', desc: 'Click a genre chip (Folktale, Song, Riddle, Epic, Proverb, Myth, Legend) to isolate entries by Eugenio/Andres criteria.' },
       { num: 4, title: 'Provenance Dropdown', desc: 'Select a municipality or barangay to view its folklore. The list is built from the places recorded in the archived entries, with the number of entries for each.' },
       { num: 5, title: 'Entry Card', desc: 'Click on any literature card to view its complete tri-lingual parallel text and audio player.' },
     ],
@@ -123,7 +123,7 @@ const TOPICS: ManualTopic[] = [
     title: 'Step 3 - Hybrid classification (rules + machine learning)',
     role: 'ALL',
     whoUsesIt: 'Linguistics scholars, students, and curators.',
-    desc: 'The Classification Workbench (/classification) evaluates any Agusan Manobo text with the Eugenio (1993) and Andress (1985) rules combined with a machine-learning model.',
+    desc: 'The Classification Workbench (/classification) evaluates any Agusan Manobo text with the Eugenio (1993) and Andres (1985) rules combined with a machine-learning model.',
     figureNum: 4,
     figureTitle: 'Hybrid Classification Workbench with Archive Selector and Reasoning Output',
     figureImg: '/manual/screenshots/fig4_classification.png',
@@ -135,7 +135,7 @@ const TOPICS: ManualTopic[] = [
       { num: 5, title: 'Feature Weights & Rules', desc: 'Examine top TF-IDF vocabulary weights and matched linguistic rule triggers.' },
     ],
     goodToKnow: [
-      'The Rule-Based view shows the Eugenio and Andress rule scores alone; the final decision combines them 50/50 with the machine-learning models.',
+      'The Rule-Based view shows the Eugenio and Andres rule scores alone; the final decision combines them 50/50 with the machine-learning models.',
       'The machine-learning model is a Logistic Regression classifier on character n-gram TF-IDF features, trained on the human-verified entries and combined 50/50 with the rule scores.',
       "Gemini, when configured, only rewords the explanation from the system's own evidence; it never decides the genre and is not used for translation.",
     ],
@@ -232,7 +232,7 @@ const TOPICS: ManualTopic[] = [
     figureImg: '/manual/screenshots/fig9_admin_new.png',
     steps: [
       { num: 1, title: 'Title & Native Title', desc: 'Enter the primary title and Agusan Manobo native title of the piece.' },
-      { num: 2, title: 'Form & Genre', desc: 'Select Oral Literature or Folk Song, then choose the Eugenio/Andress genre.' },
+      { num: 2, title: 'Form & Genre', desc: 'Select Oral Literature or Folk Song, then choose the Eugenio/Andres genre.' },
       { num: 3, title: 'Geographic Provenance', desc: 'Specify the Agusan del Sur municipality and barangay where the piece was recorded.' },
       { num: 4, title: 'Storyteller & Audio', desc: 'Document the name of the elder/singer and provide the MP3 audio file URL.' },
       { num: 5, title: 'Save to Archive', desc: 'Enter parallel transcriptions and click "Save to Cultural Archive" to publish immediately.' },

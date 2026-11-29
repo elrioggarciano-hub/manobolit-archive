@@ -11,7 +11,7 @@ async function isAdmin(request: NextRequest) {
 }
 
 const PREFIX: Record<string, string> = { GENRE: 'G', THEME: 'T', LOCATION: 'L' }
-const FRAMEWORK: Record<string, string> = { GENRE: 'EUGENIO_1993', THEME: 'ANDRESS_1985', LOCATION: 'PROVENANCE' }
+const FRAMEWORK: Record<string, string> = { GENRE: 'EUGENIO_1993', THEME: 'ANDRES_1985', LOCATION: 'PROVENANCE' }
 const clean = (list: unknown) => (Array.isArray(list) ? Array.from(new Set(list.map(t => String(t).trim().toLowerCase()).filter(Boolean))) : [])
 
 // GET /api/ml/rules — the full rule base (admin)

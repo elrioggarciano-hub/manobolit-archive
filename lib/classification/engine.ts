@@ -56,7 +56,7 @@ export interface EntryLike {
 }
 
 /**
- * Classifies literature entries across Eugenio (1993) genres, Andress (1985) themes,
+ * Classifies literature entries across Eugenio (1993) genres, Andres (1985) themes,
  * and provenance locations using the Hybrid Classification Architecture.
  *
  * Combines Multinomial Naive Bayes, TF-IDF Vector Space Model, Character N-Gram Centroids,

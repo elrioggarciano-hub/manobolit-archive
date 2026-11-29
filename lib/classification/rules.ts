@@ -1,5 +1,5 @@
 // Rule-Based Classification Engine — rule MODEL (no rule data in code)
-// Genre rules follow Eugenio (1993); theme rules follow Andress (1985); location rules map recorded provenance.
+// Genre rules follow Eugenio (1993); theme rules follow Andres (1985); location rules map recorded provenance.
 // The rules themselves (keywords, phrases, context clues, confidence) live in the ClassificationRule
 // database table, managed by reviewers in Admin → Classification Rules. data/classification-rules.json
 // is only the seed source and offline fallback. New rule terms can be DISCOVERED from verified entries
@@ -12,7 +12,7 @@ export interface ClassificationRule {
   id: string
   name: string
   type: 'GENRE' | 'THEME' | 'LOCATION'
-  framework: 'EUGENIO_1993' | 'ANDRESS_1985' | 'PROVENANCE' | string
+  framework: 'EUGENIO_1993' | 'ANDRES_1985' | 'PROVENANCE' | string
   value: string
   keywords: string[]
   phrases: string[]

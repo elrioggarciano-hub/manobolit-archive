@@ -3,7 +3,7 @@
 // 2. Character N-Gram TF-IDF Centroid Model (3-5-grams per word with boundary markers)
 // 3. Statistical Information Retrieval: Word-Level TF-IDF Vector Space Model (VSM)
 // 4. Dialect-Aware Orthographic Matching: Levenshtein + Dice Variants
-// 5. Domain Rules: Eugenio (1993) & Andress (1985) Taxonomies
+// 5. Domain Rules: Eugenio (1993) & Andres (1985) Taxonomies
 
 import { classifyWithVSM, VSMResult, FeatureWeight, TfidfModel } from './tfidf'
 import { findOrthographicDialectMatches, FuzzyMatchResult, DialectVariant } from './fuzzy'
@@ -21,7 +21,7 @@ export interface InjectableModels {
   tfidf?: TfidfModel
   charNgram?: CharNgramModel
   knn?: KnnModel
-  /** Rule base (Eugenio / Andress / provenance) from the database; defaults to the bundled data file */
+  /** Rule base (Eugenio / Andres / provenance) from the database; defaults to the bundled data file */
   rules?: RuleSet
   /** genres to predict (derived from verified data); defaults to DEFAULT_ACTIVE_GENRES */
   genres?: readonly string[]
@@ -189,7 +189,7 @@ export function scoreRule(
  * Classifies an entry using the selected Algorithm Mode:
  * - 'NAIVE_BAYES_ML': 100% Supervised Machine Learning (Laplace-smoothed Multinomial Naive Bayes)
  * - 'CHAR_NGRAM': Character 3-5-Gram TF-IDF Centroid Model
- * - 'HYBRID_ENSEMBLE': 0.5 × rule scores (Eugenio/Andress) + 0.5 × learned models (NB + TF-IDF + Char N-Gram + k-NN)
+ * - 'HYBRID_ENSEMBLE': 0.5 × rule scores (Eugenio/Andres) + 0.5 × learned models (NB + TF-IDF + Char N-Gram + k-NN)
  * - 'KNN_MEMORY': k-nearest verified exemplars
  * - 'TF_IDF_VSM': Statistical Information Retrieval Vector Space Model
  * - 'RULE_BASED': rule scores only (shown for comparison)
@@ -271,7 +271,7 @@ export function classifyHybrid(
     }
   }
   themeResults.sort((a, b) => b.confidence - a.confidence)
-  // Themes: Andress (1985) theme rules UNION themes learned from the nearest human-verified entries (k-NN).
+  // Themes: Andres (1985) theme rules UNION themes learned from the nearest human-verified entries (k-NN).
   // LOOCV micro-F1 on the 22-entry archive: rules 0.17, k-NN 0.36, rules ∪ k-NN 0.40.
   const ruleThemes = themeResults.slice(0, 4)
   const learnedThemes = models?.knn
@@ -365,7 +365,7 @@ export function classifyHybrid(
       combinedProb = pKnn[genre]
     } else {
       // 'HYBRID_ENSEMBLE' — rule-based classification supported by machine learning:
-      // RULE_WEIGHT × (Eugenio/Andress rule scores) + (1 − RULE_WEIGHT) × (average of the learned models).
+      // RULE_WEIGHT × (Eugenio/Andres rule scores) + (1 − RULE_WEIGHT) × (average of the learned models).
       const learned = useKnnVote
         ? (pNB[genre] + pVSM[genre] + pChar[genre] + pKnn[genre]) / 4
         : (pNB[genre] + pVSM[genre] + pChar[genre]) / 3
@@ -429,9 +429,9 @@ export function classifyHybrid(
     const nn = (knnResult?.neighbors || []).map(n => `${n.genre}@${(n.similarity * 100).toFixed(0)}%`).join(', ')
     mathExplanation = `k-NN Exemplar Memory (k=${models?.knn?.k ?? 0}): similarity-weighted vote = ${(P_1 * 100).toFixed(1)}% from nearest verified entries [${nn}].`
   } else if (algorithmMode === 'HYBRID_ENSEMBLE' && useKnnVote) {
-    mathExplanation = `Rule-Based + ML = 0.5 × Rules (Eugenio/Andress): ${(pRules[topGenreCandidate] * 100).toFixed(1)}% + 0.5 × Learned [NB ${(pNB[topGenreCandidate] * 100).toFixed(1)}%, TF-IDF ${(pVSM[topGenreCandidate] * 100).toFixed(1)}%, Char N-gram ${(pChar[topGenreCandidate] * 100).toFixed(1)}%, k-NN ${(pKnn[topGenreCandidate] * 100).toFixed(1)}%] = ${(P_1 * 100).toFixed(1)}%`
+    mathExplanation = `Rule-Based + ML = 0.5 × Rules (Eugenio/Andres): ${(pRules[topGenreCandidate] * 100).toFixed(1)}% + 0.5 × Learned [NB ${(pNB[topGenreCandidate] * 100).toFixed(1)}%, TF-IDF ${(pVSM[topGenreCandidate] * 100).toFixed(1)}%, Char N-gram ${(pChar[topGenreCandidate] * 100).toFixed(1)}%, k-NN ${(pKnn[topGenreCandidate] * 100).toFixed(1)}%] = ${(P_1 * 100).toFixed(1)}%`
   } else if (algorithmMode === 'HYBRID_ENSEMBLE') {
-    mathExplanation = `Rule-Based + ML = 0.5 × Rules (Eugenio/Andress): ${(pRules[topGenreCandidate] * 100).toFixed(1)}% + 0.5 × Learned [NB ${(pNB[topGenreCandidate] * 100).toFixed(1)}%, TF-IDF ${(pVSM[topGenreCandidate] * 100).toFixed(1)}%, Char N-gram ${(pChar[topGenreCandidate] * 100).toFixed(1)}%] = ${(P_1 * 100).toFixed(1)}%`
+    mathExplanation = `Rule-Based + ML = 0.5 × Rules (Eugenio/Andres): ${(pRules[topGenreCandidate] * 100).toFixed(1)}% + 0.5 × Learned [NB ${(pNB[topGenreCandidate] * 100).toFixed(1)}%, TF-IDF ${(pVSM[topGenreCandidate] * 100).toFixed(1)}%, Char N-gram ${(pChar[topGenreCandidate] * 100).toFixed(1)}%] = ${(P_1 * 100).toFixed(1)}%`
   } else if (algorithmMode === 'TF_IDF_VSM') {
     mathExplanation = `TF-IDF VSM: Calibrated Softmax probability = ${(P_1 * 100).toFixed(1)}% (temperature T=0.25 over word TF-IDF cosine alignment).`
   } else {

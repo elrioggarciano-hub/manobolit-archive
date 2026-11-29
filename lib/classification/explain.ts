@@ -1,6 +1,6 @@
 // Explainable classification (XAI).
 // The explanation describes the SYSTEM'S OWN decision using only the evidence the system produced:
-// the rule terms that matched (Eugenio / Andress rule base), the words the learned model weighted,
+// the rule terms that matched (Eugenio / Andres rule base), the words the learned model weighted,
 // the most similar human-verified entries, and the genre definition stored in the database.
 // An LLM (Gemini), when configured, only turns that evidence into fluent prose; it cannot change the
 // decision and is instructed not to add evidence. Without Gemini, a template explanation is produced
@@ -19,7 +19,7 @@ export interface ExplanationEvidence {
   learnedWords: string[] // words the learned model weighted most for this genre
   similarEntries: { title: string; genre: string }[] // nearest human-verified entries with the same genre
   themes: string[]
-  method: string // e.g. "rule-based (Eugenio/Andress) + machine learning"
+  method: string // e.g. "rule-based (Eugenio/Andres) + machine learning"
   /** true when the Colab-trained model took part in the decision */
   usesTrainedModel?: boolean
 }
@@ -45,8 +45,8 @@ export function templateExplanation(ev: ExplanationEvidence, lang: ExplainLang =
   const parts: string[] = []
   if (fil) {
     const paraan = ev.usesTrainedModel
-      ? 'mga tuntunin nina Eugenio (1993) at Andress (1985) na pinagsama sa machine-learning model na sinanay sa mga beripikadong entry'
-      : 'mga tuntunin nina Eugenio (1993) at Andress (1985) na pinagsama sa mga natutunang model'
+      ? 'mga tuntunin nina Eugenio (1993) at Andres (1985) na pinagsama sa machine-learning model na sinanay sa mga beripikadong entry'
+      : 'mga tuntunin nina Eugenio (1993) at Andres (1985) na pinagsama sa mga natutunang model'
     parts.push(`Inuri ito bilang ${ev.genreLabel} na may ${pct(ev.confidence)} katiyakan, gamit ang ${paraan}.`)
     if (ev.ruleTerms.length) parts.push(`Tumugma sa ${ev.ruleName || 'tuntunin para sa anyong ito'} ang ${quote(ev.ruleTerms.slice(0, 4))}.`)
     if (ev.learnedWords.length) parts.push(`Natutunan ng machine-learning model mula sa mga beripikadong entry na karaniwang hudyat ng anyong ito ang ${quote(ev.learnedWords.slice(0, 4))}.`)

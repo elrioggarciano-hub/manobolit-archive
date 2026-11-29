@@ -14,7 +14,7 @@ md(r"""
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/elrioggarciano-hub/manobolit-archive/blob/main/notebooks/ManoboLit_Genre_Classifier_Trainer.ipynb)
 
 This notebook **trains the machine-learning component** of the ManoboLit Archive's **rule-based classifier**
-(RIDDLE · PROVERB · FOLKTALE · SONG). The app scores each text with its rule base (Eugenio, 1993; Andress, 1985 — stored in
+(RIDDLE · PROVERB · FOLKTALE · SONG). The app scores each text with its rule base (Eugenio, 1993; Andres, 1985 — stored in
 the database and extended with rule terms discovered from verified entries) and combines those rule scores 50/50 with the
 probabilities of the model trained here, so the system keeps learning as more entries are verified.
 In this pipeline:
@@ -293,9 +293,9 @@ plt.legend(); plt.tight_layout(); plt.show()
 
 md(r"""
 ## 🏷️ 6b. Themes — learned from verified entries (multi-label)
-Each entry can have several themes (Andress, 1985). With few examples per theme, a **k-nearest-neighbour memory**
+Each entry can have several themes (Andres, 1985). With few examples per theme, a **k-nearest-neighbour memory**
 works best: a new text receives the themes of the most similar *verified* entries, weighted by similarity.
-The app combines this k-NN memory with its Andress (1985) theme rules (a theme is assigned if the rules or the
+The app combines this k-NN memory with its Andres (1985) theme rules (a theme is assigned if the rules or the
 nearest verified entries indicate it), so it improves automatically as more entries are verified. Compared below (leave-one-out, micro-averaged) with a one-vs-rest Logistic Regression and a
 "most frequent theme" baseline.
 """)
@@ -527,7 +527,7 @@ md(r"""
 ### How the app uses this model
 * The web app stores the uploaded model in the database (`MLModelRegistry`) and uses it, together with the rule base, for every genre prediction.
 * The app's source code contains **no vocabulary or weights** — only the generic math to apply a scikit-learn model.
-* The app's decision is **rule-based + machine learning**: its Eugenio (1993) / Andress (1985) rule base (stored in the database, grown with reviewer-approved rule terms discovered from verified entries) is combined 50/50 with this model's probabilities.
+* The app's decision is **rule-based + machine learning**: its Eugenio (1993) / Andres (1985) rule base (stored in the database, grown with reviewer-approved rule terms discovered from verified entries) is combined 50/50 with this model's probabilities.
 """)
 
 

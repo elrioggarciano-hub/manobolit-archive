@@ -11,7 +11,7 @@ import { getBaseLexicon } from '@/lib/translation/lexiconStore'
 import { dialectVariantGroups } from '@/lib/translation/lexicon'
 
 // POST /api/classify
-// Rule-based genre/theme classification (Eugenio 1993 / Andress 1985 rule base stored in the database)
+// Rule-based genre/theme classification (Eugenio 1993 / Andres 1985 rule base stored in the database)
 // combined with machine learning: rule scores are blended with the Colab-trained model's probabilities
 // (or with the in-app learned models when no Colab model is uploaded). Gemini, if configured, only narrates
 // the explanation of the system's decision (see lib/classification/explain.ts).
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
       activeModels
     )
 
-    // 1c. Rule-based classification (Eugenio 1993 / Andress 1985 rule base from the database)
+    // 1c. Rule-based classification (Eugenio 1993 / Andres 1985 rule base from the database)
     const ruleOnly = classifyEntry(entryLike, additionalContext || '', 'ALL', 'RULE_BASED', activeModels)
 
     // Final local decision: rule scores combined with the Colab-trained model's probabilities
@@ -129,8 +129,8 @@ export async function POST(request: NextRequest) {
         .map(r => ({ title: r.title, genre: r.genre })),
       themes: result.themes.map(t => t.value),
       method: blended
-        ? 'rule-based classification (Eugenio 1993 / Andress 1985) combined with a machine-learning model trained on verified entries'
-        : 'rule-based classification (Eugenio 1993 / Andress 1985) combined with learned models',
+        ? 'rule-based classification (Eugenio 1993 / Andres 1985) combined with a machine-learning model trained on verified entries'
+        : 'rule-based classification (Eugenio 1993 / Andres 1985) combined with learned models',
       usesTrainedModel: Boolean(blended),
     }
     const explanation = await explainClassification(evidence, toExplainLang(body.lang))
@@ -190,8 +190,8 @@ export async function POST(request: NextRequest) {
 
       // Truthful Architecture Provenance
       algorithm: trained
-        ? `Rule-based classification (Eugenio 1993 / Andress 1985) + ${trainedModel!.artifact.algorithm} trained in Google Colab on human-verified entries`
-        : 'Rule-based classification (Eugenio 1993 / Andress 1985) + in-app learned models (Naive Bayes, TF-IDF, Char N-gram, k-NN)',
+        ? `Rule-based classification (Eugenio 1993 / Andres 1985) + ${trainedModel!.artifact.algorithm} trained in Google Colab on human-verified entries`
+        : 'Rule-based classification (Eugenio 1993 / Andres 1985) + in-app learned models (Naive Bayes, TF-IDF, Char N-gram, k-NN)',
       ruleWeight: 0.5,
       ruleNames: ruleIndex(activeModels.rules),
       algorithmMode,

@@ -851,7 +851,7 @@
       "id": "T001",
       "name": "Creation Myths Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "CREATION_MYTHS",
       "keywords": [
         "creation",
@@ -889,7 +889,7 @@
       "id": "T002",
       "name": "Heroic Deeds Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "HEROIC_DEEDS",
       "keywords": [
         "brave",
@@ -925,7 +925,7 @@
       "id": "T003",
       "name": "Courtship and Marriage Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "COURTSHIP_AND_MARRIAGE",
       "keywords": [
         "love",
@@ -977,7 +977,7 @@
       "id": "T004",
       "name": "Agricultural Cycles Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "AGRICULTURAL_CYCLES",
       "keywords": [
         "harvest",
@@ -1015,7 +1015,7 @@
       "id": "T005",
       "name": "Hunting and Fishing Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "HUNTING_AND_FISHING",
       "keywords": [
         "hunt",
@@ -1053,7 +1053,7 @@
       "id": "T006",
       "name": "Death and Afterlife Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "DEATH_AND_AFTERLIFE",
       "keywords": [
         "death",
@@ -1104,7 +1104,7 @@
       "id": "T007",
       "name": "Spirit World Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "SPIRIT_WORLD",
       "keywords": [
         "spirit",
@@ -1151,7 +1151,7 @@
       "id": "T008",
       "name": "Nature and Environment Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "NATURE_AND_ENVIRONMENT",
       "keywords": [
         "river",
@@ -1202,7 +1202,7 @@
       "id": "T009",
       "name": "Social Customs Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "SOCIAL_CUSTOMS",
       "keywords": [
         "tradition",
@@ -1251,7 +1251,7 @@
       "id": "T010",
       "name": "Moral Lessons Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "MORAL_LESSONS",
       "keywords": [
         "lesson",
@@ -1305,7 +1305,7 @@
       "id": "T011",
       "name": "Historical Events Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "HISTORICAL_EVENTS",
       "keywords": [
         "battle",
@@ -1356,7 +1356,7 @@
       "id": "T012",
       "name": "Supernatural Beings Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "SUPERNATURAL_BEINGS",
       "keywords": [
         "creature",
@@ -1397,7 +1397,7 @@
       "id": "T013",
       "name": "Identity & Self-Discovery Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "IDENTITY_AND_SELF_DISCOVERY",
       "keywords": [
         "identity",
@@ -1446,7 +1446,7 @@
       "id": "T014",
       "name": "Conflict & Resolution Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "CONFLICT_AND_RESOLUTION",
       "keywords": [
         "conflict",
@@ -1480,7 +1480,7 @@
       "id": "T015",
       "name": "Love & Relationships Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "LOVE_AND_RELATIONSHIPS",
       "keywords": [
         "love",
@@ -1515,7 +1515,7 @@
       "id": "T016",
       "name": "Social Justice & Inequality Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "SOCIAL_JUSTICE_AND_INEQUALITY",
       "keywords": [
         "social justice",
@@ -1549,7 +1549,7 @@
       "id": "T017",
       "name": "Courage & Resilience Theme",
       "type": "THEME",
-      "framework": "ANDRESS_1985",
+      "framework": "ANDRES_1985",
       "value": "COURAGE_AND_RESILIENCE",
       "keywords": [
         "courage",

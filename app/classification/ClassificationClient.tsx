@@ -187,36 +187,36 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
     },
   ]
 
-  const andressCards = [
+  const andresCards = [
     {
       num: '01',
-      title: t('andress_01_title'),
-      description: <>{t('andress_01_desc')}</>,
+      title: t('andres_01_title'),
+      description: <>{t('andres_01_desc')}</>,
     },
     {
       num: '02',
-      title: t('andress_02_title'),
-      description: <>{t('andress_02_desc')}</>,
+      title: t('andres_02_title'),
+      description: <>{t('andres_02_desc')}</>,
     },
     {
       num: '03',
-      title: t('andress_03_title'),
-      description: <>{t('andress_03_desc')}</>,
+      title: t('andres_03_title'),
+      description: <>{t('andres_03_desc')}</>,
     },
     {
       num: '04',
-      title: t('andress_04_title'),
-      description: <>{t('andress_04_desc')}</>,
+      title: t('andres_04_title'),
+      description: <>{t('andres_04_desc')}</>,
     },
     {
       num: '05',
-      title: t('andress_05_title'),
-      description: <>{t('andress_05_desc')}</>,
+      title: t('andres_05_title'),
+      description: <>{t('andres_05_desc')}</>,
     },
     {
       num: '06',
-      title: t('andress_06_title'),
-      description: <>{t('andress_06_desc')}</>,
+      title: t('andres_06_title'),
+      description: <>{t('andres_06_desc')}</>,
     },
   ]
 
@@ -401,7 +401,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
               </div>
             </section>
 
-            {/* SECTION 2: ANDRESS THEMATIC GRID */}
+            {/* SECTION 2: ANDRES THEMATIC GRID */}
             <section style={{ marginBottom: '60px' }}>
 
               {/* Header with Horizontal Lines */}
@@ -417,7 +417,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                     textAlign: 'center'
                   }}
                 >
-                  {t('class_andress_title')}
+                  {t('class_andres_title')}
                 </h2>
                 <div style={{ flex: 1, height: '1px', background: 'var(--border-color)' }} />
               </div>
@@ -431,14 +431,14 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                   textAlign: 'center'
                 }}
               >
-                {t('class_andress_desc')}
+                {t('class_andres_desc')}
               </p>
 
-              {/* Grid of Andress Cards */}
+              {/* Grid of Andres Cards */}
               <div
                 className="grid grid-cols-1 md:grid-cols-3 gap-6"
               >
-                {andressCards.map(card => (
+                {andresCards.map(card => (
                   <div
                     key={card.num}
                     className="stagger-item card-hover"
@@ -1364,7 +1364,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                       </div>
                     </div>
 
-                    {/* Card 2: Taxonomy description of the predicted genre (Eugenio 1993 / Andress 1985) */}
+                    {/* Card 2: Taxonomy description of the predicted genre (Eugenio 1993 / Andres 1985) */}
                     <div style={{ background: '#18181b', border: '1px solid #27272a', borderRadius: '6px', padding: '16px' }}>
                       <div style={{ fontSize: '11px', fontWeight: 800, color: '#38bdf8', letterSpacing: '0.04em', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <span>📜</span>

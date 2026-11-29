@@ -45,7 +45,7 @@ const getProcessedDashboardData = unstable_cache(
         accuracy: c.accuracy, precision: c.macroPrecision, recall: c.macroRecall, f1: c.macroF1,
         sampleSize: trained.artifact.trainedSamples, trainedSamples: trained.artifact.trainedSamples, vocabularySize: vocab,
         lastRetrainTime: trained.artifact.createdAt,
-        method: 'Rule-based (Eugenio/Andress) + machine learning',
+        method: 'Rule-based (Eugenio/Andres) + machine learning',
         coverage: c.coverageAtThreshold, answeredAccuracy: c.accuracyOnAnswered ?? undefined,
         rulesOnlyAccuracy: tm.rulesOnly?.accuracy, mlOnlyAccuracy: tm.accuracy,
       }

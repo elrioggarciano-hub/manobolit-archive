@@ -52,8 +52,8 @@ interface Entry {
 }
 
 const SOURCE_LABELS: Record<string, string> = {
-  RULES_PLUS_COLAB_MODEL: 'the rule-based engine (Eugenio 1993 / Andress 1985) combined with the machine-learning model trained in Google Colab',
-  RULES_PLUS_LEARNED_ENSEMBLE: 'the rule-based engine (Eugenio 1993 / Andress 1985) combined with the in-app learned models',
+  RULES_PLUS_COLAB_MODEL: 'the rule-based engine (Eugenio 1993 / Andres 1985) combined with the machine-learning model trained in Google Colab',
+  RULES_PLUS_LEARNED_ENSEMBLE: 'the rule-based engine (Eugenio 1993 / Andres 1985) combined with the in-app learned models',
   COLAB_TRAINED_MODEL: 'the machine-learning model trained in Google Colab on human-verified entries',
   TS_LEARNED_ENSEMBLE: 'the in-app learned ensemble (Naive Bayes, TF-IDF, character n-grams, k-NN)',
   TYPESCRIPT_HYBRID_ENGINE: 'the in-app learned ensemble (Naive Bayes, TF-IDF, character n-grams, k-NN)',
@@ -275,7 +275,7 @@ export default function EntryDetail({ entry, locationStats }: { entry: Entry; lo
 
             {/* Themes */}
             <div style={{ marginBottom: '16px' }}>
-              <div style={{ fontSize: '9px', fontWeight: 800, color: 'var(--text-muted)', marginBottom: '6px', letterSpacing: '0.05em' }}>THEMES (ANDRESS)</div>
+              <div style={{ fontSize: '9px', fontWeight: 800, color: 'var(--text-muted)', marginBottom: '6px', letterSpacing: '0.05em' }}>THEMES (ANDRES)</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                 {entry.themes.map(t => (
                   <span

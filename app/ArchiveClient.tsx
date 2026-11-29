@@ -389,10 +389,10 @@ export default function ArchiveClient({ entries }: { entries: Entry[] }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                   <div style={{ width: '32px', height: '32px', border: '1.5px solid #8F000D', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--brand-accent)', fontWeight: 700, borderRadius: '0px', fontSize: '13px' }}>2</div>
-                  <h3 style={{ margin: 0, fontSize: '22px', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'Cormorant Garamond, Georgia, serif' }}>{t('sec3_andress_title')}</h3>
+                  <h3 style={{ margin: 0, fontSize: '22px', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'Cormorant Garamond, Georgia, serif' }}>{t('sec3_andres_title')}</h3>
                 </div>
                 <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-secondary)', fontFamily: "'Inter', sans-serif", lineHeight: 1.6 }}>
-                  {t('sec3_andress_desc')}
+                  {t('sec3_andres_desc')}
                 </p>
               </div>
             </div>

@@ -165,7 +165,7 @@ export default function DatasetManagement() {
               📦 Dataset Provenance & Taxonomy Maintenance
             </h2>
             <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
-              Export verified training sets, validate record provenance on import, and maintain official Eugenio & Andress category definitions.
+              Export verified training sets, validate record provenance on import, and maintain official Eugenio & Andres category definitions.
             </p>
           </div>
 

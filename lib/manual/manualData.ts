@@ -46,7 +46,7 @@ export const MANUAL_METADATA = {
   format: 'A4 Portrait, Modern Sans (Inter / Cormorant Garamond)',
   systemUrl: 'http://localhost:3000',
   corpusBaseline: '17 Oral Literature Selections (Catipay & Curato, 2024) and 5 Folk Songs (Maravilla, 2024)',
-  taxonomies: 'Damiana L. Eugenio (1993) & George C. Andress (1985)',
+  taxonomies: 'Damiana L. Eugenio (1993) & George C. Andres (1985)',
   lexiconCorpus: 'SIL International Webonary (ISO 639-3: msm), ManoboLit Archive Lexicon & Agusan Manobo Bible (Kasuyatan to Diyus, 7,825 verses)',
 }
 
@@ -83,7 +83,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         title: 'About the ManoboLit Archive System',
         role: 'ALL',
         whoUsesIt: 'All users.',
-        description: 'The ManoboLit Archive is an advanced digital repository and computational linguistics platform dedicated to the preservation, classification, and retrieval of the oral literature and folk songs of the Agusan Manobo people of Agusan del Sur, Philippines. Genres (Eugenio, 1993) and themes (Andress, 1985) are classified by a rule-based engine whose rule base is stored in the database and grows through rule terms discovered from verified entries, combined 50/50 with machine-learning models that learn from human-verified entries (a Logistic Regression classifier trained in Google Colab, and a k-nearest-neighbour memory for themes). Translation and lexical validation combine a database lexicon, finite-state morphological validation against the SIL International Webonary dictionary, and word translations learned from verified texts.',
+        description: 'The ManoboLit Archive is an advanced digital repository and computational linguistics platform dedicated to the preservation, classification, and retrieval of the oral literature and folk songs of the Agusan Manobo people of Agusan del Sur, Philippines. Genres (Eugenio, 1993) and themes (Andres, 1985) are classified by a rule-based engine whose rule base is stored in the database and grows through rule terms discovered from verified entries, combined 50/50 with machine-learning models that learn from human-verified entries (a Logistic Regression classifier trained in Google Colab, and a k-nearest-neighbour memory for themes). Translation and lexical validation combine a database lexicon, finite-state morphological validation against the SIL International Webonary dictionary, and word translations learned from verified texts.',
         goodToKnow: [
           'Baseline corpus: 17 authentic oral literature pieces collected by Catipay & Curato (2024) and 5 folk songs collected by Maravilla (2024).',
           'Geographic provenance of the baseline corpus: Bunawan (Brgy. San Andres) and Trento (Brgy. Tudela and Sta. Maria), Agusan del Sur.',
@@ -220,7 +220,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         whoUsesIt: 'Cultural researchers, students, educators, and the public.',
         capabilities: [
           'Filter entries by Literary Form (Oral Literature vs Folk Song)',
-          'Filter by Eugenio (1993) and Andress (1985) Genres (Myth, Legend, Folktale, Epic, Song, etc.)',
+          'Filter by Eugenio (1993) and Andres (1985) Genres (Myth, Legend, Folktale, Epic, Song, etc.)',
           'Filter by geographic provenance (the municipalities and barangays recorded in the archive)',
           'Search across titles, storytellers, collectors, and keywords in real time',
           'Launch audio playback directly from entry cards',
@@ -245,7 +245,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           {
             number: 3,
             label: 'Genre Taxonomy Filter Chips',
-            instruction: 'Click any genre chip (Myth, Legend, Folktale, Epic, Song, Chant) to filter the entries based on Eugenio and Andress criteria.',
+            instruction: 'Click any genre chip (Myth, Legend, Folktale, Epic, Song, Chant) to filter the entries based on Eugenio and Andres criteria.',
           },
           {
             number: 4,
@@ -306,7 +306,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           {
             number: 5,
             label: 'Linguistic & Taxonomic Metadata Panel',
-            instruction: 'Inspect the classification provenance, including the assigned Eugenio/Andress genre, confidence score, and model verification status.',
+            instruction: 'Inspect the classification provenance, including the assigned Eugenio/Andres genre, confidence score, and model verification status.',
           },
         ],
         goodToKnow: [
@@ -322,7 +322,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
     title: 'Hybrid Classification Engine Workbench',
     subtitle: 'Pattern-based rules combined with supervised machine learning',
     role: 'ALL',
-    summary: 'A complete guide to the classification module: the rule-based engine (Eugenio and Andress) combined with machine learning, the individual rule and model views shown for comparison, and how to interpret model diagnostics.',
+    summary: 'A complete guide to the classification module: the rule-based engine (Eugenio and Andres) combined with machine learning, the individual rule and model views shown for comparison, and how to interpret model diagnostics.',
     sections: [
       {
         id: '4.1',
@@ -338,7 +338,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           'Inspect exact pattern rule triggers, morphological markers, and TF-IDF term weights',
         ],
         menuLocation: ['Header -> CLASSIFICATION (/classification)'],
-        description: 'The Hybrid Classification Workbench (/classification) is an experimental and analytical tool that tests raw text against computational taxonomic models based on Damiana Eugenio (1993) and Andress (1985).',
+        description: 'The Hybrid Classification Workbench (/classification) is an experimental and analytical tool that tests raw text against computational taxonomic models based on Damiana Eugenio (1993) and Andres (1985).',
         figureNumber: 4,
         figureTitle: 'Hybrid Classification Engine Workbench with Archive Selector and Evidence Breakdown',
         figureImage: '/manual/screenshots/fig4_classification.png',
@@ -631,7 +631,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
           {
             number: 2,
             label: 'Literary Form and Genre Classification',
-            instruction: 'Select whether the work is Oral Literature or Folk Song, then choose the Eugenio/Andress genre.',
+            instruction: 'Select whether the work is Oral Literature or Folk Song, then choose the Eugenio/Andres genre.',
           },
           {
             number: 3,
@@ -708,7 +708,7 @@ export const MANUAL_CHAPTERS: ManualChapter[] = [
         title: 'Taxonomic and Indigenous Literary Genres',
         role: 'ALL',
         whoUsesIt: 'All users.',
-        description: 'Key genres defined by Damiana L. Eugenio (1993) and George C. Andress (1985) as represented in the Agusan del Sur baseline corpus:',
+        description: 'Key genres defined by Damiana L. Eugenio (1993) and George C. Andres (1985) as represented in the Agusan del Sur baseline corpus:',
         goodToKnow: [
           'Folktale (Kuwit / Sugilanun): Prose narratives recounting adventures of clever characters (e.g., Pilanduk), animal tricksters, or everyday moral lessons.',
           'Folk Song (Gakit / Baybayanon): Traditional vocal melodies sung during community gatherings, courtship, harvest, or river navigation.',
