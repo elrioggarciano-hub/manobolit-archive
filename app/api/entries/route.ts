@@ -136,6 +136,7 @@ export async function POST(request: NextRequest) {
         culturalElements: JSON.stringify(body.culturalElements || []),
         createdBy: body.createdBy || null,
         isPinned: body.isPinned === true,
+        sourceOrder: body.sourceOrder ? Number(body.sourceOrder) : null,
         reviewStatus: 'PENDING',
         contentHash,
       },

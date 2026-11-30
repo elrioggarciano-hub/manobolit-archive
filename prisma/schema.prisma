@@ -24,6 +24,7 @@ model LiteratureEntry {
   audioDuration     Int?
   transcriptSync    String?   // JSON [{ start: seconds, text }] — line timings set by a reviewer for synchronized playback
   isPinned          Boolean  @default(false) // set by an admin: listed first in the Archive Explorer
+  sourceOrder       Int?     // set by an admin: number of the piece in its source study; orders pieces of the same type
   source            String
   yearCollected     Int?
   narrator          String?

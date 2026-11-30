@@ -28,6 +28,7 @@ interface Entry {
   barangay?: string | null
   province?: string | null
   isPinned?: boolean
+  sourceOrder?: number | null
 }
 
 interface FilterOption {
@@ -350,10 +351,20 @@ export default function ExploreClient({
       return true
     })
 
-    // Pinned entries (set by an admin) first, then entries with an audio recording;
-    // the stable sort keeps the original order otherwise.
+    // Pinned entries (set by an admin) first, then entries with an audio recording. Pieces of the same type
+    // stay together (types in the order they first appear) and follow their number in the source study
+    // (sourceOrder, set by an admin); otherwise the original (newest first) order is kept.
+    const position = new Map(sorted.map((e, i) => [e.id, i]))
+    const typeRank = new Map<string, number>()
+    sorted.forEach(e => { if (!typeRank.has(e.type)) typeRank.set(e.type, typeRank.size) })
+    const order = (e: Entry) => e.sourceOrder ?? Number.MAX_SAFE_INTEGER
     return sorted.sort(
-      (a, b) => Number(!!b.isPinned) - Number(!!a.isPinned) || Number(!!b.audioFile) - Number(!!a.audioFile)
+      (a, b) =>
+        Number(!!b.isPinned) - Number(!!a.isPinned) ||
+        Number(!!b.audioFile) - Number(!!a.audioFile) ||
+        typeRank.get(a.type)! - typeRank.get(b.type)! ||
+        order(a) - order(b) ||
+        position.get(a.id)! - position.get(b.id)!
     )
   }, [initialEntries, searchInput, appliedGenres, appliedThemes, appliedLocations, validKeys])
 

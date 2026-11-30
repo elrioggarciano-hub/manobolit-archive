@@ -297,23 +297,27 @@ export default function EntryDetail({ entry, locationStats }: { entry: Entry; lo
               </div>
             </div>
 
-            {/* Singer / Cultural Bearer (Only shown for folk songs or when a singer is recorded) */}
-            {(entry.type === 'FOLK_SONG' || entry.singer) && (
+            {/* Singer: for a folk song the singer is also the cultural bearer and the informant */}
+            {entry.singer && (
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '9px', fontWeight: 800, color: 'var(--brand-accent)', marginBottom: '4px', letterSpacing: '0.05em' }}>🎤 SINGER / CULTURAL BEARER</div>
+                <div style={{ fontSize: '9px', fontWeight: 800, color: 'var(--brand-accent)', marginBottom: '4px', letterSpacing: '0.05em' }}>
+                  {entry.type === 'FOLK_SONG' ? '🎤 SINGER / CULTURAL BEARER / INFORMANT' : '🎤 SINGER / CULTURAL BEARER'}
+                </div>
                 <div style={{ fontSize: '13px', color: 'var(--brand-accent)', fontWeight: 700 }}>
-                  {entry.singer || 'Manobo Folk Singer (Elder)'}
+                  {entry.singer}
                 </div>
               </div>
             )}
 
-            {/* Narrator */}
-            <div style={{ marginBottom: '16px' }}>
-              <div style={{ fontSize: '9px', fontWeight: 800, color: 'var(--text-muted)', marginBottom: '4px', letterSpacing: '0.05em' }}>NARRATOR / INFORMANT</div>
-              <div style={{ fontSize: '13px', color: 'var(--text-primary)', fontWeight: 700 }}>
-                {entry.narrator || 'Manobo Elder (Informant - Anonymous)'}
+            {/* Narrator: only a recorded narrator who is not already credited as the singer of a folk song */}
+            {entry.narrator && !(entry.type === 'FOLK_SONG' && entry.singer) && (
+              <div style={{ marginBottom: '16px' }}>
+                <div style={{ fontSize: '9px', fontWeight: 800, color: 'var(--text-muted)', marginBottom: '4px', letterSpacing: '0.05em' }}>NARRATOR / INFORMANT</div>
+                <div style={{ fontSize: '13px', color: 'var(--text-primary)', fontWeight: 700 }}>
+                  {entry.narrator}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Academic Source / Reference */}
             <div>
