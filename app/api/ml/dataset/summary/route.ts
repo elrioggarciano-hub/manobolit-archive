@@ -1,14 +1,12 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/database/prisma'
 import { computeContentHash } from '@/lib/classification/contentHash'
+import { loadGenreTaxonomy } from '@/lib/classification/corpusStore'
 
 // Always query the database at request time (never prerender a snapshot at build time)
 export const dynamic = 'force-dynamic'
 
-const OFFICIAL_GENRES = [
-  'MYTH', 'LEGEND', 'FOLKTALE', 'EPIC',
-  'RIDDLE', 'PROVERB', 'SONG', 'CHANT'
-]
+// The official genres are those of the taxonomy table (CategoryDefinition, type GENRE)
 
 export async function GET() {
   try {
@@ -27,6 +25,7 @@ export async function GET() {
       },
     })
 
+    const OFFICIAL_GENRES = await loadGenreTaxonomy()
     const verifiedCounts: Record<string, number> = {}
     for (const g of OFFICIAL_GENRES) verifiedCounts[g] = 0
 

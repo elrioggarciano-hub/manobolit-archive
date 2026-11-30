@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
+import { genreColor } from '@/lib/genreTaxonomy'
 import DeleteButton from '@/components/DeleteButton'
 import LogoutButton from '@/components/LogoutButton'
 import ReviewQueue from '@/components/admin/ReviewQueue'
@@ -25,18 +26,7 @@ export interface AdminEntry {
   createdAt: string | Date
 }
 
-const GENRE_COLORS: Record<string, string> = {
-  MYTH: '#8b5cf6',
-  LEGEND: '#3b82f6',
-  FOLKTALE: '#10b981',
-  EPIC: '#f59e0b',
-  RIDDLE: '#ec4899',
-  PROVERB: '#14b8a6',
-  SONG: '#f97316',
-  CHANT: '#6366f1',
-  PRAYER: '#84cc16',
-  INCANTATION: '#e11d48',
-}
+// Genre colors come from lib/genreTaxonomy (computed from the genre code, no genre named here)
 
 interface Props {
   initialEntries: AdminEntry[]
@@ -500,7 +490,7 @@ export default function AdminClient({ initialEntries }: Props) {
                   {uniqueGenres.map(genre => {
                     const count = genreCounts[genre] || 0
                     const isSelected = filterGenre === genre
-                    const color = GENRE_COLORS[genre] || '#6366f1'
+                    const color = genreColor(genre)
                     return (
                       <button
                         key={genre}
@@ -683,7 +673,7 @@ export default function AdminClient({ initialEntries }: Props) {
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {filteredEntries.map(entry => {
-                  const color = GENRE_COLORS[entry.genre] || '#6366f1'
+                  const color = genreColor(entry.genre)
                   return (
                     <div
                       key={entry.id}

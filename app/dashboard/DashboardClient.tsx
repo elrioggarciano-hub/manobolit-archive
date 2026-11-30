@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic'
 import CountUp from '@/components/CountUp'
 import { useLanguage } from '@/lib/context/LanguageContext'
+import { prettyCode, pluralTitle } from '@/lib/genreTaxonomy'
 
 import type { LocationStat } from '@/lib/geo'
 export type { LocationStat }
@@ -72,25 +73,8 @@ const TYPE_LABELS: Record<string, string> = {
   FOLK_SONG: 'Folk Song',
 }
 
-// Singular, per-entry genre labels for the records export — GENRE_LABELS
-// below is aggregate/plural phrasing meant for dashboard chart legends
-// ("Riddles: 8"), which reads oddly on a single record's own row. Matches
-// the same Eugenio (1993) genre names already shown in Explore/Classification.
-const EXPORT_GENRE_LABELS: Record<string, string> = {
-  MYTH: 'Myth (Oggayam)', LEGEND: 'Legend (Tudtul)', EPIC: 'Epic (Ulaging)', FOLKTALE: 'Folktale',
-  RIDDLE: 'Riddle', PROVERB: 'Proverb', SONG: 'Folk Song', CHANT: 'Chant',
-  PRAYER: 'Prayer', INCANTATION: 'Incantation',
-}
-
-const GENRE_LABELS: Record<string, string> = {
-  MYTH: 'Myths', LEGEND: 'Legends', FOLKTALE: 'Folktales', EPIC: 'Epics',
-  RIDDLE: 'Riddles', PROVERB: 'Proverbs', SONG: 'Folk Songs', CHANT: 'Chants',
-  PRAYER: 'Prayers', INCANTATION: 'Incantations',
-}
-
-function formatGenreLabel(genre: string): string {
-  return GENRE_LABELS[genre] || genre.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase())
-}
+// Genre names come from the taxonomy table (passed in as genreTitles); none is listed in the code.
+// Charts and counts use the plural ("Riddles: 8"); the records export uses the full singular title.
 
 function formatThemeLabel(theme: string): string {
   return theme
@@ -115,6 +99,7 @@ export default function DashboardClient({
   themeFrequency = [],
   accuracyMetrics = null,
   exportRecords = [],
+  genreTitles = {},
 }: {
   totalEntries?: number
   locationStats?: LocationStat[]
@@ -124,7 +109,10 @@ export default function DashboardClient({
   themeFrequency?: ThemeStat[]
   accuracyMetrics?: AccuracyMetrics | null
   exportRecords?: ExportRecord[]
+  genreTitles?: Record<string, string>
 }) {
+  const exportGenreLabel = (genre: string) => genreTitles[genre] || prettyCode(genre)
+  const formatGenreLabel = (genre: string) => pluralTitle(exportGenreLabel(genre))
   const { t } = useLanguage()
   // Same brand palette as the rest of the dashboard, cycled if there are ever
   // more genres archived than colors — never a hardcoded set of genres/shares.
@@ -172,7 +160,7 @@ export default function DashboardClient({
     record.manoboTitle,
     record.englishTitle,
     TYPE_LABELS[record.type] || record.type,
-    EXPORT_GENRE_LABELS[record.genre] || formatGenreLabel(record.genre),
+    exportGenreLabel(record.genre),
     record.themes.split('; ').filter(Boolean).map(formatThemeLabel).join('; '),
     record.culturalElements,
     record.transcription,
@@ -223,7 +211,7 @@ export default function DashboardClient({
         englishTitle: r.englishTitle,
         type: TYPE_LABELS[r.type] || r.type,
         genre: r.genre,
-        genreLabel: EXPORT_GENRE_LABELS[r.genre] || formatGenreLabel(r.genre),
+        genreLabel: exportGenreLabel(r.genre),
         themes: split(r.themes),
         culturalElements: split(r.culturalElements),
         transcription: r.transcription,

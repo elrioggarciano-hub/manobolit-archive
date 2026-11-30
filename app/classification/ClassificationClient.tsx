@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/lib/context/LanguageContext'
+import { useGenreTaxonomy } from '@/lib/genreTaxonomy'
 import type { ClassificationResult, ModelComparisonReport } from '@/lib/classification'
 
 // Every result on this page comes from the server (database rule base + models trained on the live corpus
@@ -42,9 +43,6 @@ interface ClassificationClientProps {
 
 function formatName(val: string): string {
   if (!val) return 'None'
-  if (val === 'MYTH') return 'Myth (Oggayam)'
-  if (val === 'LEGEND') return 'Legend (Tudtul)'
-  if (val === 'EPIC') return 'Epic (Ulaging)'
   return val.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase())
 }
 
@@ -78,6 +76,8 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
   }
 
   const { t, language } = useLanguage()
+  // Genre names from the taxonomy table (Admin → Dataset & Taxonomies)
+  const { titleOf: genreTitle } = useGenreTaxonomy()
   const [selectedEntryId, setSelectedEntryId] = useState<string>(initialEntry?.id || 'custom')
   const [inputText, setInputText] = useState(initialEntry ? getEntryClassificationText(initialEntry) : '')
   const [inputTranscription, setInputTranscription] = useState(initialEntry ? (initialEntry.transcription || '') : '')
@@ -634,14 +634,9 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                       }}
                     >
                       <option value="ALL">{t('diag_all_genres')}</option>
-                      {entriesList.some(e => e.genre === 'MYTH') && <option value="MYTH">{t('eug_myths_title')}</option>}
-                      {entriesList.some(e => e.genre === 'LEGEND') && <option value="LEGEND">Legend (Tudtul)</option>}
-                      {entriesList.some(e => e.genre === 'FOLKTALE') && <option value="FOLKTALE">{t('eug_folktales_title')}</option>}
-                      {entriesList.some(e => e.genre === 'EPIC') && <option value="EPIC">{t('eug_epics_title')}</option>}
-                      {entriesList.some(e => e.genre === 'RIDDLE') && <option value="RIDDLE">Riddle (Antoka)</option>}
-                      {entriesList.some(e => e.genre === 'PROVERB') && <option value="PROVERB">Proverb (Panultihon)</option>}
-                      {entriesList.some(e => e.genre === 'SONG') && <option value="SONG">{t('stat_folk_songs')}</option>}
-                      {entriesList.some(e => e.genre === 'CHANT') && <option value="CHANT">Chant (Tudtul/Ritwal)</option>}
+                      {Array.from(new Set(entriesList.map(e => e.genre).filter(Boolean))).map(g => (
+                        <option key={g} value={g}>{genreTitle(g)}</option>
+                      ))}
                     </select>
                   </div>
 
@@ -1160,7 +1155,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '6px' }}>
                               <span style={{ fontSize: '18px', fontWeight: 700, color: '#ffffff' }}>
-                                {formatName(serverResult?.genre?.value || classificationResult.genre.value)}
+                                {genreTitle(serverResult?.genre?.value || classificationResult.genre.value)}
                               </span>
                               <span style={{ fontSize: '15px', fontWeight: 700, color }}>
                                 {activePct}%
@@ -1371,7 +1366,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                         <span>{t('rat_card2_title')}</span>
                       </div>
                       <p style={{ fontSize: '11px', color: '#a1a1aa', lineHeight: 1.5, margin: '0 0 8px 0' }}>
-                        {t('rat_card2_prefix')} <strong>{serverResult?.explanation?.evidence?.genreLabel || formatName(classificationResult.genre.value)}</strong> {t('rat_card2_suffix')}
+                        {t('rat_card2_prefix')} <strong>{serverResult?.explanation?.evidence?.genreLabel || genreTitle(classificationResult.genre.value)}</strong> {t('rat_card2_suffix')}
                       </p>
                       {/* Genre definition from the database (Eugenio 1993), not text written in code */}
                       {serverResult?.explanation?.evidence?.definition && (

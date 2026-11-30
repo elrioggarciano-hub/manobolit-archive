@@ -24,20 +24,6 @@ interface Entry {
   yearCollected?: number | null
 }
 
-const GENRE_COLORS: Record<string, string> = {
-  MYTH: '#B22222',
-  LEGEND: '#d97706',
-  FOLKTALE: '#16a34a',
-  EPIC: '#4f46e5',
-  RIDDLE: '#db2777',
-  PROVERB: '#0d9488',
-  SONG: '#ea580c',
-  CHANT: '#9333ea',
-  PRAYER: '#65a30d',
-  INCANTATION: '#e11d48',
-}
-
-const ALL_GENRES = ['MYTH', 'LEGEND', 'FOLKTALE', 'EPIC', 'RIDDLE', 'PROVERB', 'SONG', 'CHANT', 'PRAYER', 'INCANTATION']
 const ALL_TYPES = ['ORAL_LITERATURE', 'FOLK_SONG']
 
 export default function ArchiveClient({ entries }: { entries: Entry[] }) {

@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
   if (!(await isAdmin(request))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
     const body = await request.json()
-    const invalid = validateTrainingDocInput(body)
+    const invalid = await validateTrainingDocInput(body)
     if (invalid) return NextResponse.json({ error: invalid }, { status: 400 })
 
     const id = `tr-${String(body.genre).toLowerCase()}-${Date.now().toString(36)}`

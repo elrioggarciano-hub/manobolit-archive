@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { requestAutoRetrain, describeRetrain } from '@/lib/classification/autoRetrainClient'
+import { genreColor as colorOfGenre } from '@/lib/genreTaxonomy'
 
 export interface ReviewEntry {
   id: string
@@ -53,25 +54,12 @@ export interface CategoryDef {
   isDraft: boolean
 }
 
-const ALL_GENRES = [
-  'MYTH', 'LEGEND', 'FOLKTALE', 'EPIC',
-  'RIDDLE', 'PROVERB', 'SONG', 'CHANT'
-]
-
-const GENRE_COLORS: Record<string, string> = {
-  MYTH: '#8b5cf6',
-  LEGEND: '#3b82f6',
-  FOLKTALE: '#10b981',
-  EPIC: '#f59e0b',
-  RIDDLE: '#ec4899',
-  PROVERB: '#14b8a6',
-  SONG: '#f97316',
-  CHANT: '#6366f1',
-}
+// Genres and their colors come from the taxonomy table (categories below) and lib/genreTaxonomy.
 
 export default function ReviewQueue() {
   const [entries, setEntries] = useState<ReviewEntry[]>([])
   const [categories, setCategories] = useState<CategoryDef[]>([])
+  const taxonomyGenres = categories.filter(c => c.type === 'GENRE' && !c.isDraft)
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState<'ALL' | 'PENDING' | 'VERIFIED' | 'UNCERTAIN'>('PENDING')
   const [selectedEntry, setSelectedEntry] = useState<ReviewEntry | null>(null)
@@ -269,7 +257,7 @@ export default function ReviewQueue() {
             </div>
           ) : (
             entries.map(entry => {
-              const genreColor = GENRE_COLORS[entry.genre] || '#6366f1'
+              const genreColor = colorOfGenre(entry.genre)
               const isSelected = selectedEntry?.id === entry.id
 
               return (
@@ -540,9 +528,9 @@ export default function ReviewQueue() {
                             fontWeight: 600,
                           }}
                         >
-                          {ALL_GENRES.map(g => (
-                            <option key={g} value={g}>
-                              {g}
+                          {taxonomyGenres.map(c => (
+                            <option key={c.code} value={c.code}>
+                              {c.title}
                             </option>
                           ))}
                         </select>
@@ -641,7 +629,7 @@ export default function ReviewQueue() {
               {categories
                 .filter(c => c.type === 'GENRE')
                 .map(cat => {
-                  const color = GENRE_COLORS[cat.code] || '#6366f1'
+                  const color = colorOfGenre(cat.code)
                   return (
                     <div
                       key={cat.id}

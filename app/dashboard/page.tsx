@@ -12,14 +12,17 @@ export const revalidate = 60
 
 const getProcessedDashboardData = unstable_cache(
   async () => {
-    const [genreGrouped, themeRows, allEntries] = await Promise.all([
+    const [genreGrouped, themeRows, allEntries, genreDefs] = await Promise.all([
       prisma.literatureEntry.groupBy({
         by: ['genre'],
         _count: { _all: true },
       }),
       prisma.literatureEntry.findMany({ select: { themes: true } }),
       prisma.literatureEntry.findMany({ orderBy: { createdAt: 'desc' } }),
+      // genre names from the taxonomy table (Admin → Dataset & Taxonomies)
+      prisma.categoryDefinition.findMany({ where: { type: 'GENRE' }, select: { code: true, title: true } }),
     ])
+    const genreTitles: Record<string, string> = Object.fromEntries(genreDefs.map(d => [d.code.toUpperCase(), d.title]))
 
     const totalEntries = allEntries.length
 
@@ -132,9 +135,10 @@ const getProcessedDashboardData = unstable_cache(
       themeFrequency,
       accuracyMetrics,
       exportRecords,
+      genreTitles,
     }
   },
-  ['dashboard-processed-v9'],
+  ['dashboard-processed-v10'],
   // Refreshed when entries change (tag) and at least every 5 minutes, so model activations and other
   // database updates always reach the dashboard.
   { tags: ['entries'], revalidate: 300 }
@@ -153,6 +157,7 @@ export default async function DashboardPage() {
       themeFrequency={data.themeFrequency}
       accuracyMetrics={data.accuracyMetrics}
       exportRecords={data.exportRecords}
+      genreTitles={data.genreTitles}
     />
   )
 }

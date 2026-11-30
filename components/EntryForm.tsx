@@ -6,16 +6,12 @@ import ClassificationViewer from '@/components/ClassificationViewer'
 import { useToast } from '@/lib/context/ToastContext'
 import { requestAutoRetrain } from '@/lib/classification/autoRetrainClient'
 import { supabase } from '@/lib/supabase/client'
+import { useGenreTaxonomy, fetchThemeOptions, prettyCode, GenreDef } from '@/lib/genreTaxonomy'
 
 const AUDIO_BUCKET = 'audio'
 const ALLOWED_AUDIO_TYPES = ['audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav', 'audio/ogg', 'audio/mp4', 'audio/x-m4a', 'audio/aac']
 
-const GENRES = ['MYTH', 'LEGEND', 'FOLKTALE', 'EPIC', 'RIDDLE', 'PROVERB', 'SONG', 'CHANT', 'PRAYER', 'INCANTATION']
-const THEMES = [
-  'CREATION_MYTHS', 'HEROIC_DEEDS', 'COURTSHIP_AND_MARRIAGE', 'AGRICULTURAL_CYCLES',
-  'HUNTING_AND_FISHING', 'DEATH_AND_AFTERLIFE', 'SPIRIT_WORLD', 'NATURE_AND_ENVIRONMENT',
-  'SOCIAL_CUSTOMS', 'MORAL_LESSONS', 'HISTORICAL_EVENTS', 'SUPERNATURAL_BEINGS',
-]
+// Genre and theme options come from the database (lib/genreTaxonomy): no genre or theme is listed here.
 const PROVINCES = ['Agusan del Norte', 'Agusan del Sur', 'Surigao del Norte', 'Surigao del Sur', 'Davao de Oro']
 
 interface FormData {
@@ -35,7 +31,7 @@ const EMPTY: FormData = {
   content: '', transcription: '', translation: '', bisayaTranslation: '', audioFile: '',
   audioDuration: '', source: '', yearCollected: '', narrator: '', singer: '',
   communityLocation: '', province: 'Agusan del Sur', municipality: '', barangay: '',
-  genre: 'MYTH', themes: [], culturalElements: '', isPinned: false, sourceOrder: '',
+  genre: '', themes: [], culturalElements: '', isPinned: false, sourceOrder: '',
 }
 
 interface Props {
@@ -58,6 +54,22 @@ export default function EntryForm({ initialData, mode }: Props) {
   const [activeSection, setActiveSection] = useState<'basic' | 'content' | 'location' | 'classification'>('basic')
 
   const set = (key: keyof FormData, value: any) => setForm(prev => ({ ...prev, [key]: value }))
+
+  // Genre and theme choices from the taxonomy and the rule base in the database
+  const { genres: taxonomyGenres } = useGenreTaxonomy()
+  const [themeOptions, setThemeOptions] = useState<GenreDef[]>([])
+  useEffect(() => { fetchThemeOptions().then(setThemeOptions) }, [])
+  useEffect(() => {
+    if (!form.genre && taxonomyGenres.length > 0) set('genre', taxonomyGenres[0].code)
+  }, [taxonomyGenres, form.genre])
+  // keep a value already on the entry visible even if it is not (or no longer) in the lists
+  const genreChoices: GenreDef[] = form.genre && !taxonomyGenres.some(g => g.code === form.genre)
+    ? [...taxonomyGenres, { code: form.genre, title: prettyCode(form.genre) }]
+    : taxonomyGenres
+  const themeChoices: GenreDef[] = [
+    ...themeOptions,
+    ...form.themes.filter(t => !themeOptions.some(o => o.code === t)).map(t => ({ code: t, title: prettyCode(t) })),
+  ]
 
   const raiseError = (msg: string) => {
     setError(msg)
@@ -239,7 +251,7 @@ export default function EntryForm({ initialData, mode }: Props) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!form.title || !form.content || !form.source || !form.province || !form.municipality || !form.communityLocation) {
+    if (!form.title || !form.content || !form.source || !form.province || !form.municipality || !form.communityLocation || !form.genre) {
       raiseError('Please fill all required fields.')
       return
     }
@@ -599,10 +611,10 @@ export default function EntryForm({ initialData, mode }: Props) {
             <div>
               <label style={labelStyle}>GENRE (EUGENIO 1993) *</label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {GENRES.map(g => (
+                {genreChoices.map(({ code: g, title }) => (
                   <label key={g} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '14px', color: form.genre === g ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
                     <input type="radio" name="genre" value={g} checked={form.genre === g} onChange={() => set('genre', g)} style={{ accentColor: 'var(--primary-red)' }} />
-                    {g}
+                    {title}
                   </label>
                 ))}
               </div>
@@ -610,10 +622,10 @@ export default function EntryForm({ initialData, mode }: Props) {
             <div>
               <label style={labelStyle}>THEMES (ANDRES 1985)</label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                {THEMES.map(t => (
+                {themeChoices.map(({ code: t, title }) => (
                   <label key={t} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13px', color: form.themes.includes(t) ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
                     <input type="checkbox" checked={form.themes.includes(t)} onChange={() => toggleTheme(t)} style={{ accentColor: 'var(--primary-red)' }} />
-                    {t.replace(/_/g, ' ')}
+                    {title}
                   </label>
                 ))}
               </div>

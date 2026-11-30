@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { genreColor as colorOfGenre } from '@/lib/genreTaxonomy'
 
 interface ClassificationScore {
   genre: string
@@ -32,18 +33,7 @@ interface Props {
   onClose?: () => void
 }
 
-const GENRE_COLORS: Record<string, string> = {
-  MYTH: '#8b5cf6',
-  LEGEND: '#3b82f6',
-  FOLKTALE: '#10b981',
-  EPIC: '#f59e0b',
-  RIDDLE: '#ec4899',
-  PROVERB: '#14b8a6',
-  SONG: '#f97316',
-  CHANT: '#6366f1',
-  PRAYER: '#84cc16',
-  INCANTATION: '#e11d48',
-}
+// Genre colors come from lib/genreTaxonomy (computed from the genre code, no genre named here)
 
 function ConfidenceBar({ value, color }: { value: number; color: string }) {
   return (
@@ -72,7 +62,7 @@ function ConfidenceBar({ value, color }: { value: number; color: string }) {
 
 export default function ClassificationViewer({ result, onAccept, onClose }: Props) {
   const topGenre = result.genre.value
-  const genreColor = GENRE_COLORS[topGenre] || '#6366f1'
+  const genreColor = colorOfGenre(topGenre)
   const topThemes = result.themes.slice(0, 4)
 
   return (
@@ -137,7 +127,7 @@ export default function ClassificationViewer({ result, onAccept, onClose }: Prop
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#94a3b8', marginBottom: '2px' }}>
                   <span>{s.genre}</span>
                 </div>
-                <ConfidenceBar value={s.confidence} color={GENRE_COLORS[s.genre] || '#6366f1'} />
+                <ConfidenceBar value={s.confidence} color={colorOfGenre(s.genre)} />
               </div>
             ))}
           </div>

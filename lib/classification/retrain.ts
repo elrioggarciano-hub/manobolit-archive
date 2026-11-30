@@ -300,11 +300,19 @@ export async function retrainFromDatabase(
       if (archiveEntriesForLOOCV.length > 0) {
         loocvReport = runLOOCV(archiveEntriesForLOOCV, { textConfig: 'both', stripAnswer: true, baseCorpus: corpus.docs, rules: rules.ruleSet })
       } else {
+        // No archive entries to evaluate: report the majority class of the training data itself
+        const counts: Record<string, number> = {}
+        for (const d of combinedTrainingSet) counts[d.genre] = (counts[d.genre] || 0) + 1
+        const [majorityGenre, majorityCount] = Object.entries(counts).sort((a, b) => b[1] - a[1])[0] ?? ['UNCLASSIFIED', 0]
         loocvReport = {
           sampleSize: combinedTrainingSet.length,
           textConfig: 'both',
           stripAnswer: true,
-          majorityBaseline: { genre: 'RIDDLE', count: 8, proportion: 0.364 },
+          majorityBaseline: {
+            genre: majorityGenre,
+            count: majorityCount,
+            proportion: combinedTrainingSet.length ? Math.round((majorityCount / combinedTrainingSet.length) * 1000) / 1000 : 0,
+          },
           modes: {} as any,
           winner: 'HYBRID_ENSEMBLE',
           academicDefenseSummary: `Retrained on ${combinedTrainingSet.length} samples with vocabulary size of ${vocabularySize}.`,

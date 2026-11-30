@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import { useGenreTaxonomy } from '@/lib/genreTaxonomy'
 
-const GENRES = ['RIDDLE', 'PROVERB', 'FOLKTALE', 'SONG', 'MYTH', 'LEGEND', 'EPIC', 'CHANT'] as const
+// Genres come from the taxonomy table (lib/genreTaxonomy); none is listed in the code.
 const SOURCES = ['archive-verbatim', 'author-written'] as const
 
 interface CorpusDoc {
@@ -32,7 +33,7 @@ interface FormState {
 
 const EMPTY_FORM: FormState = {
   text: '',
-  genre: 'RIDDLE',
+  genre: '',
   themes: '',
   provenance: '',
   source: 'archive-verbatim',
@@ -89,6 +90,8 @@ export default function TrainingCorpusManagement() {
   // Genres the classifier currently predicts — derived on the server from the verified entries
   const [activeGenres, setActiveGenres] = useState<Set<string>>(new Set())
   const ACTIVE = activeGenres
+  const { genres: taxonomyGenres, titleOf } = useGenreTaxonomy()
+  const GENRES = taxonomyGenres.map(g => g.code)
 
   const load = async () => {
     setLoading(true)
@@ -197,7 +200,7 @@ export default function TrainingCorpusManagement() {
             database; every change retrains the models immediately.
           </p>
         </div>
-        <button type="button" style={primaryBtn} onClick={() => setForm({ ...EMPTY_FORM })}>
+        <button type="button" style={primaryBtn} onClick={() => setForm({ ...EMPTY_FORM, genre: GENRES[0] || '' })}>
           + Add training document
         </button>
       </div>
@@ -251,7 +254,7 @@ export default function TrainingCorpusManagement() {
               <select style={input} value={form.genre} onChange={e => setForm({ ...form, genre: e.target.value })}>
                 {GENRES.map(g => (
                   <option key={g} value={g}>
-                    {g}
+                    {titleOf(g)}
                     {ACTIVE.has(g) ? '' : ' (inactive in predictions)'}
                   </option>
                 ))}

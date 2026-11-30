@@ -23,7 +23,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
       provenance: body.provenance ?? existing.provenance,
       themes: body.themes ?? JSON.parse(existing.themes || '[]'),
     }
-    const invalid = validateTrainingDocInput(merged)
+    const invalid = await validateTrainingDocInput(merged)
     if (invalid) return NextResponse.json({ error: invalid }, { status: 400 })
 
     const doc = await prisma.trainingCorpusDocument.update({

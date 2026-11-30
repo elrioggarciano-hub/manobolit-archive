@@ -4,7 +4,7 @@
 // seed source and the fallback when the database is unreachable or not yet seeded.
 
 import { prisma } from '../database/prisma'
-import { TRAINING_CORPUS, TrainingDocument, ALL_GENRES } from './trainingCorpus'
+import { TRAINING_CORPUS, TrainingDocument, setTaxonomyOrder } from './trainingCorpus'
 
 export type CorpusOrigin = 'database' | 'fallback-json'
 
@@ -41,7 +41,22 @@ export function rowToTrainingDocument(row: any): TrainingDocument {
  * Loads active training documents from the database, falling back to the bundled JSON
  * when the table is empty (not seeded yet) or the database cannot be reached.
  */
+/** Genre codes of the taxonomy (CategoryDefinition, type GENRE), in the order they were defined. */
+export async function loadGenreTaxonomy(): Promise<string[]> {
+  const rows = await prisma.categoryDefinition.findMany({
+    where: { type: 'GENRE' },
+    select: { code: true },
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+  })
+  return rows.map(r => r.code.toUpperCase())
+}
+
 export async function loadTrainingCorpus(): Promise<LoadedCorpus> {
+  try {
+    setTaxonomyOrder(await loadGenreTaxonomy())
+  } catch (err: any) {
+    console.warn('[Corpus] Genre taxonomy unavailable; genres keep their order of appearance:', err.message)
+  }
   try {
     const [rows, agg] = await Promise.all([
       prisma.trainingCorpusDocument.findMany({ where: { isActive: true }, orderBy: { id: 'asc' } }),
@@ -60,11 +75,12 @@ export async function loadTrainingCorpus(): Promise<LoadedCorpus> {
   return { docs: TRAINING_CORPUS, origin: 'fallback-json', fingerprint: `json:${TRAINING_CORPUS.length}` }
 }
 
-/** Validates admin input for a training document. Returns an error message or null. */
-export function validateTrainingDocInput(body: any): string | null {
+/** Validates admin input for a training document against the genre taxonomy. Returns an error message or null. */
+export async function validateTrainingDocInput(body: any): Promise<string | null> {
   if (!body || typeof body !== 'object') return 'Invalid request body'
   if (!body.text || typeof body.text !== 'string' || body.text.trim().length < 3) return 'Text is required'
-  if (!(ALL_GENRES as readonly string[]).includes(body.genre)) return `Genre must be one of: ${ALL_GENRES.join(', ')}`
+  const genres = await loadGenreTaxonomy()
+  if (!genres.includes(String(body.genre || '').toUpperCase())) return `Genre must be one of: ${genres.join(', ')}`
   if (!(TRAINING_SOURCES as readonly string[]).includes(body.source)) return `Source must be one of: ${TRAINING_SOURCES.join(', ')}`
   if (!body.provenance || typeof body.provenance !== 'string') return 'Provenance is required'
   if (body.themes !== undefined && !Array.isArray(body.themes)) return 'Themes must be an array'
