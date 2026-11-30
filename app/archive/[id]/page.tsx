@@ -37,7 +37,7 @@ const getCachedEntry = unstable_cache(
       })),
     }
   },
-  ['entry-detail-v6'],
+  ['entry-detail-v7'],
   // Refreshed when entries change (tag) and at least every 5 minutes, so database updates always show
   { tags: ['entries'], revalidate: 300 }
 )
