@@ -41,7 +41,7 @@ const getParsedExploreEntries = unstable_cache(
       }
     })
   },
-  ['explore-entries-v10'],
+  ['explore-entries-v11'],
   { tags: ['entries'] }
 )
 
