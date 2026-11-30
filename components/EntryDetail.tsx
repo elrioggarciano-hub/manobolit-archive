@@ -297,20 +297,18 @@ export default function EntryDetail({ entry, locationStats }: { entry: Entry; lo
               </div>
             </div>
 
-            {/* Singer: for a folk song the singer is also the cultural bearer and the informant */}
+            {/* Singer / Cultural Bearer (only when a singer is recorded) */}
             {entry.singer && (
               <div style={{ marginBottom: '16px' }}>
-                <div style={{ fontSize: '9px', fontWeight: 800, color: 'var(--brand-accent)', marginBottom: '4px', letterSpacing: '0.05em' }}>
-                  {entry.type === 'FOLK_SONG' ? '🎤 SINGER / CULTURAL BEARER / INFORMANT' : '🎤 SINGER / CULTURAL BEARER'}
-                </div>
+                <div style={{ fontSize: '9px', fontWeight: 800, color: 'var(--brand-accent)', marginBottom: '4px', letterSpacing: '0.05em' }}>🎤 SINGER / CULTURAL BEARER</div>
                 <div style={{ fontSize: '13px', color: 'var(--brand-accent)', fontWeight: 700 }}>
                   {entry.singer}
                 </div>
               </div>
             )}
 
-            {/* Narrator: only a recorded narrator who is not already credited as the singer of a folk song */}
-            {entry.narrator && !(entry.type === 'FOLK_SONG' && entry.singer) && (
+            {/* Narrator / Informant (only when a narrator is recorded) */}
+            {entry.narrator && (
               <div style={{ marginBottom: '16px' }}>
                 <div style={{ fontSize: '9px', fontWeight: 800, color: 'var(--text-muted)', marginBottom: '4px', letterSpacing: '0.05em' }}>NARRATOR / INFORMANT</div>
                 <div style={{ fontSize: '13px', color: 'var(--text-primary)', fontWeight: 700 }}>
