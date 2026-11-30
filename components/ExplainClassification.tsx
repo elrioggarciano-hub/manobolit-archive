@@ -60,7 +60,7 @@ export default function ExplainClassification(props: Props) {
             letterSpacing: '0.03em',
           }}
         >
-          {loading ? 'Analysing…' : '🧠 WHY THIS GENRE?'}
+          {loading ? 'Analyzing…' : '🧠 WHY THIS GENRE?'}
         </button>
         {error && <div style={{ fontSize: '11px', color: '#ef4444', marginTop: '6px' }}>{error}</div>}
       </div>

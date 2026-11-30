@@ -214,8 +214,8 @@ export const translations = {
     rat_card2_prefix: 'Classified as',
     rat_card2_suffix: 'according to the folkloric taxonomies of Eugenio (1993) and Andres (1985).',
     rat_card3_title: '3. DIALECT AND SPELLING TOLERANCE',
-    rat_card3_desc: 'Recognises the different spellings used by narrators in Agusan del Sur:',
-    rat_card3_match_a: 'Recognised',
+    rat_card3_desc: 'Recognizes the different spellings used by narrators in Agusan del Sur:',
+    rat_card3_match_a: 'Recognized',
     rat_card3_match_b: 'as a variant of',
     rat_card3_none: 'Standard Agusan Manobo spelling is used in this text; no variants needed.',
 
