@@ -58,7 +58,7 @@ Figure 14 shows the Admin Panel, the digital archiving module used by the author
 **Answers:** item 2.
 
 ::: revised
-The classification analysis (7) gives the genre that the system assigned, its final score, and the rule score and machine-learning score that make up the final score, and the "Why this genre?" button explains the decision. The final score is a blend of the two scores, not a probability that the genre is correct.
+The classification analysis (7) gives the genre that the system assigned, its final score, and the rule score and machine-learning score that make up the final score, and the "Why this genre?" button explains the decision. When the system did not assign a genre, as for the entry in Figure 15, the analysis says so and gives the scores of the closest genre and the minimum it did not reach; the genre confirmed by the reviewer is shown separately. The final score is a blend of the two scores, not a probability that the genre is correct.
 :::
 
 **Figure to update:** new screenshot (guide: evidence/minutes-fixes/entry-final-score.png).
