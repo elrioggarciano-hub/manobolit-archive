@@ -62,7 +62,7 @@ At the final defense, the panel required that every classification show how it w
 3. Develop a rule-based classification engine based on the taxonomies of Eugenio (1993) and Andres (1985), supported by a machine-learning model trained on the verified entries, evaluate it with records that state the data, date, and results of each test, and develop a lexical validation engine using Finite-State Affix Decomposition against the SIL Webonary Agusan Manobo Dictionary (ISO 639-3: msm) and the Agusan Manobo Bible.
 :::
 
-**Note:** "Bisaya (Cebuano)" depends on decision Q1: the minutes list English, Bisaya, and Cebuano separately, and the system treats Bisaya and Cebuano as one language. [TO VERIFY: decision Q1.]
+**Note:** the minutes list English, Bisaya, and Cebuano separately. "Bisaya" and "Binisaya" are recorded names of Cebuano (ISO 639-3: ceb) in the Glottolog catalogue of languages (Hammarström et al., n.d.), so the study treats them as one target language and writes "Bisaya (Cebuano)". The same explanation is given in Chapter 3 (Translation). Reference entry: see the Chapter 2 change document.
 
 ### Change 1.4 — Scope of the Study (pp. 8–9), replace the list
 
@@ -139,5 +139,4 @@ Transcription Provenance. This refers to the record of how a transcription was p
 |---|---|---|---|
 | Title | Start | Keep the title or request a change | Panel approval |
 | Objectives | 1.3 | Whether the objectives may be reworded | Adviser |
-| Bisaya and Cebuano | 1.3 | Whether "Bisaya" means Cebuano | Q1 |
 | Independent test; subgenres | 1.2, 1.5 | New labelled pieces; subgenre labels | Q3, Q5 |

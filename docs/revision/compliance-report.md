@@ -372,9 +372,7 @@ Ten items are complied, four are partly complied, and two are not yet complied. 
 
 **Remaining:**
 - none of them is a result on a separate test set; this depends on item 1;
-- the 0.79 figure must be identified. The stored values closest to it are 0.792 (macro precision of the rules alone), 0.794 (macro recall of the rules alone), and 0.795 (macro F1-score of the rules alone).
-
-[TO VERIFY: state which value the manuscript reported as 0.79.]
+- the 0.79 figure, cited in the minutes, does not appear in the defended manuscript or the defense slides, and no stored figure equals it. The closest stored values are three measures of the rules alone: 0.792 (macro precision), 0.794 (macro recall), and 0.795 (macro F1-score). All three are now reported in Chapter 4, Table 9a, with their data and date.
 
 ## Points in the panel's summary
 
@@ -385,7 +383,7 @@ Ten items are complied, four are partly complied, and two are not yet complied. 
 | More specific Manobo folk song classifications | Not done. The source study describes the five folk songs by theme, not by kind of song, so there are no subgenre labels to train or test on. Stated in Chapter 1, Delimitation, and Chapter 5, Recommendation 15 | Not yet complied [TO VERIFY: decision on subgenres] |
 | Phrase-level translation | Verified phrases are matched before single words (item 5) | Complied |
 | Integrating existing Manobo dictionaries | The SIL Webonary Agusan Manobo dictionary (158 entries) is integrated. An importer for further dictionaries, with source and licence, is ready. No further dictionary has been imported yet | Partly complied |
-| Translation from Manobo to English, Bisaya, and Cebuano | The system translates to English and to Bisaya, treated as the same language as Cebuano. Chapters 1 and 3 explain this [TO VERIFY: confirm with the adviser that Bisaya and Cebuano may be treated as one target language] | Complied, subject to confirmation |
+| Translation from Manobo to English, Bisaya, and Cebuano | The system translates between Agusan Manobo and English and between Agusan Manobo and Bisaya. "Bisaya" and "Binisaya" are recorded names of Cebuano (ISO 639-3: ceb) in the Glottolog catalogue of languages, so Bisaya and Cebuano are one target language. Chapters 1 and 3 explain this with the citation | Complied |
 | Source of the 7,355-word vocabulary | Identified: 7,355 is the number of features of the trained model (character sequences of three to five letters), not a count of Manobo words. The Dashboard and Chapter 4, Table 9 now say so | Complied |
 
 ## Testing of the revised system

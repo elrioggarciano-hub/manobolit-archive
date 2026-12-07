@@ -6,19 +6,20 @@ Base document: Manuscript_Chapter_1-5_Final nagud.pdf (30 November 2026), the ve
 
 Each change gives its location, the revised text to paste into your Word file, and the minutes item it answers. Text marked **[TO VERIFY: …]** needs a decision or data from the proponents; all marks are listed at the end.
 
-**New references.** The changes cite seven published works that are not yet in the reference list. They are standard works on the topics the panel raised, and their details are given below in APA style. Read each one, check that it says what the text attributes to it, and confirm the publication details against the original before adding it to the reference list. Do not cite a work you have not read.
+**New references.** The change documents cite eight works that are not yet in the reference list. Their publication details were checked on December 7, 2026 against Crossref (the DOI registry) and the official JMLR citation records, and are given below in APA 7 style, ready to add to the reference list. Read at least the abstract of each before citing it, so that you can answer questions about it.
 
 | Reference | Used for |
 |---|---|
-| Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research, 11*, 2079–2107. | Selecting settings on the evaluation data inflates the results |
-| Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. *ACM Transactions on Knowledge Discovery from Data, 6*(4), Article 15. | Information leakage |
+| Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research, 11*(70), 2079–2107. http://jmlr.org/papers/v11/cawley10a.html | Selecting settings on the evaluation data inflates the results |
+| Hammarström, H., Forkel, R., Haspelmath, M., & Bank, S. (Eds.). (n.d.). Cebuano (cebu1242). In *Glottolog 5.4*. Retrieved December 7, 2026, from https://glottolog.org/resource/languoid/id/cebu1242 | Bisaya is another name of Cebuano (Chapters 1 and 3) |
+| Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. *ACM Transactions on Knowledge Discovery from Data, 6*(4), Article 15. https://doi.org/10.1145/2382577.2382579 | Information leakage |
 | Levenshtein, V. I. (1966). Binary codes capable of correcting deletions, insertions, and reversals. *Soviet Physics Doklady, 10*(8), 707–710. | Spelling similarity for duplicate detection |
-| Niculescu-Mizil, A., & Caruana, R. (2005). Predicting good probabilities with supervised learning. In *Proceedings of the 22nd International Conference on Machine Learning* (pp. 625–632). | Scores are not calibrated probabilities |
-| Pratap, V., Tjandra, A., Shi, B., Tomasello, P., Babu, A., Kundu, S., … Auli, M. (2024). Scaling speech technology to 1,000+ languages. *Journal of Machine Learning Research, 25*(97), 1–52. | Speech recognition coverage (MMS) |
-| Sokolova, M., & Lapalme, G. (2009). A systematic analysis of performance measures for classification tasks. *Information Processing & Management, 45*(4), 427–437. | Precision, recall, F1, macro averaging |
-| Varma, S., & Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. *BMC Bioinformatics, 7*, 91. | Nested cross-validation |
+| Niculescu-Mizil, A., & Caruana, R. (2005). Predicting good probabilities with supervised learning. In *Proceedings of the 22nd International Conference on Machine Learning* (pp. 625–632). Association for Computing Machinery. https://doi.org/10.1145/1102351.1102430 | Scores are not calibrated probabilities |
+| Pratap, V., Tjandra, A., Shi, B., Tomasello, P., Babu, A., Kundu, S., Elkahky, A., Ni, Z., Vyas, A., Fazel-Zarandi, M., Baevski, A., Adi, Y., Zhang, X., Hsu, W.-N., Conneau, A., & Auli, M. (2024). Scaling speech technology to 1,000+ languages. *Journal of Machine Learning Research, 25*(97), 1–52. http://jmlr.org/papers/v25/23-1318.html | Speech recognition coverage (MMS) |
+| Sokolova, M., & Lapalme, G. (2009). A systematic analysis of performance measures for classification tasks. *Information Processing & Management, 45*(4), 427–437. https://doi.org/10.1016/j.ipm.2009.03.002 | Precision, recall, F1, macro averaging |
+| Varma, S., & Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. *BMC Bioinformatics, 7*, Article 91. https://doi.org/10.1186/1471-2105-7-91 | Nested cross-validation |
 
-[TO VERIFY: confirm each reference against the original, including the full author list of Pratap et al. (2024), before adding it to the reference list.]
+Note. Levenshtein (1966) is the English translation of a 1965 Russian article; it has no DOI. Kaufman et al. also published a shorter conference version in 2011; the 2012 journal article above is the one cited.
 
 ## Minutes items answered in this chapter
 
@@ -137,6 +138,5 @@ Automatic speech recognition could turn a new recording into a draft transcripti
 
 | Mark | Change | What is needed | Decision |
 |---|---|---|---|
-| New references | Start | Read and confirm all seven before adding them | — |
 | Genre markers (Table A) | 2.1 | Features, sources, and pages per genre; citations in the keyword repository | Item 3, D4 |
 | Folk-song subgenres | 2.1 | Eugenio's folk-song classification; whether subgenres are added | Q5 |

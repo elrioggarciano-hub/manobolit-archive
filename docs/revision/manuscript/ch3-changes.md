@@ -199,7 +199,7 @@ The same quantities (the rule score, the model score, both weighted contribution
 ::: revised
 Translation
 
-Translation runs automatically while the user types: one request is sent when the user stops typing for a short moment (400 milliseconds on the Translator page and 600 milliseconds on the Classification page and the entry form), and a newer request cancels an older one. Agusan Manobo is translated to English or to Bisaya (Cebuano, ISO 639-3 code ceb), and English or Bisaya to Agusan Manobo. [TO VERIFY: the minutes list "English, Bisaya, and Cebuano" separately. The system treats Bisaya and Cebuano as one language. Either state here that "Bisaya" in this study means Cebuano, or note that a separate Cebuano translation requires a source of Cebuano translations that the study does not have.]
+Translation runs automatically while the user types: one request is sent when the user stops typing for a short moment (400 milliseconds on the Translator page and 600 milliseconds on the Classification page and the entry form), and a newer request cancels an older one. Agusan Manobo is translated to English or to Bisaya (Cebuano, ISO 639-3 code ceb), and English or Bisaya to Agusan Manobo. The panel listed English, Bisaya, and Cebuano; in this study "Bisaya" and "Cebuano" are one target language, because "Bisaya" and "Binisaya" are recorded names of Cebuano (ISO 639-3: ceb) in the Glottolog catalogue of languages (Hammarström et al., n.d.).
 
 Each input passes through the following steps, and each word is counted once:
 
@@ -412,7 +412,6 @@ To ensure data security and continuous operation, database changes are applied t
 | Keyword citations | 3.5 | Source and page for each genre and theme term, or reclassify the term | Item 3, D4 |
 | Weight and threshold | 3.7 | Keep w = 0.5 and τ = 0.35, or adopt w = 0.2 and τ = 0 | D1 |
 | Author-written training texts | 3.10 | Their number at submission, and whether to keep them | — |
-| Bisaya and Cebuano | 3.12 | Whether "Bisaya" means Cebuano in this study | Q1 |
 | Dictionary sources | 3.13 | Sources imported, with licenses; final counts | Q4 |
 | MMS reference | 3.15 | Add the reference or cite the page with its access date | — |
 | Speech recognition | 3.15 | Whether a related-variety model is tested | Q6 |

@@ -178,7 +178,7 @@ Table 9a. Source of the Figures Reported Before the Revision
 | 72.7% | Accuracy of the trained model alone | Leave-one-out on the 22 entries, recorded when the model was trained |
 | 77.3% ("77%") | Accuracy of the rules alone, with the rule scores normalized over eight genres; the same value is also the share of entries answered by the combined engine at the threshold of 0.35 | Same 22 entries; the rule keywords were partly written from these entries |
 | 90.9% | Accuracy of the rules and the model combined (w = 0.5), without abstention | Same 22 entries; the weight was checked on the same entries |
-| 0.79 | [TO VERIFY: decision D5. The stored figures closest to 0.79 are the macro precision (0.792) and macro recall (0.794) of the rules alone recorded with the model, and the macro F1-score of the rules alone (0.795) in the saved evaluation of December 4, 2026. State which one the manuscript reported.] | Same 22 entries |
+| 0.79 | Cited in the minutes of the defense, but not found in the defended manuscript or the defense slides. No stored figure equals 0.79. The closest are three measures of the rules alone: macro precision 0.792 and macro recall 0.794 (recorded with the model) and macro F1-score 0.795 (saved evaluation of December 4, 2026). | Same 22 entries |
 
 None of these four figures comes from a separate test set. The rule keywords were partly taken from the same 22 entries, and the weight and the threshold were checked on them, so the figures describe how well the engine fits the archive, not how well it classifies new texts.
 
@@ -317,7 +317,6 @@ Not tested: the upload of a new recording to storage and the creation of an entr
 
 | Mark | Change | What is needed | Decision |
 |---|---|---|---|
-| "0.79" | 4.11 (Table 9a) | Which figure the manuscript reported | D5 |
 | Independent test | 4.11 | New expert-labelled pieces and the hold-out test | Q3 |
 | Lexicon counts and sources | 4.12 | Counts at submission; imported dictionaries | Q4 |
 | Full demonstration | 4.13 | Upload a new recording and show the result | P7-3, item 13 |
