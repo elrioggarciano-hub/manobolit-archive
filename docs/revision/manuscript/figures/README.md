@@ -15,4 +15,26 @@ Captured from https://manobolit-archive.vercel.app after the revised system was 
 | fig18a-vocabulary-review.png | Figure 18a | 4.7 | Lexicon dashboard (1) and vocabulary review queue (2): 198 forms, 266 rows, 0 approved, 406 waiting. Number the parts on the image |
 | fig20-dashboard.png | Figure 20, Analytics Dashboard | 4.8 | In-sample label, "Model features (not words)", and the stricter estimate |
 
+## Labelled copies (used in the revised manuscript)
+
+Copies of the screenshots above with red numbered labels at the parts that the Chapter 4 text cites as (1), (2), … The unlabelled files are kept because Figures 9 and 10 of Chapter 3 reuse them. In fig15-entry-labelled.png, 22 px were added at the top so that label 1 can sit beside "Back to Explorer", which the capture cuts at the top edge.
+
+| File | Labels |
+|---|---|
+| fig14-admin-panel-labelled.png | (1) tabs, (2) filter cards, (3) search, (4) view / edit / delete, (5) New Entry, (6) Log Out |
+| fig15-entry-labelled.png | (1) Back to Explorer, (2) titles, (3) audio player, (4) transcription, (5) recording details, (6) archive classification, (7) classification analysis |
+| fig18-translator-labelled.png | (1) source language, (2) swap, (3) target language, (4) input, (5) translation, (6) Verified Literary Vocabulary |
+| fig18a-vocabulary-review-labelled.png | (1) lexicon dashboard, (2) vocabulary review queue |
+| fig20-dashboard-labelled.png | (1) CSV export, (2) total entries, (3) most common genre, (4) most frequent theme |
+
+## Redrawn diagrams (Chapters 1 and 3)
+
+Drawn with Pillow in the style of the defended figures (Bookman Old Style, black on white).
+
+| File | Figure | Change | Content |
+|---|---|---|---|
+| fig01-ipo.png | Figure 1, IPO Model | 1.6 | Defended Input column unchanged; Process adds the score card, vocabulary review, manual transcription and the evaluation of the engine; Output adds score cards, the reviewed lexicon, recordings with transcriptions and saved evaluation records |
+| fig04-process.png | Figure 4, Processing Sequence | 3.16 | The nine steps, Formulas 1–12, the decision F ≥ 0.35 with at least 3 words, the location step, and saving with the score card in both branches |
+| fig05-erd.png | Figure 5, ERD | 3.17 | 17 of the 20 tables of prisma/schema.prisma (MLTrainingJob, ClassifierSnapshot and SystemManual not shown), selected columns. Solid lines: foreign keys; dashed line: RuleTerm.ruleId, kept by the program |
+
 Note on Figure 15: the entry was saved again on 7 December 2026 with its stored values unchanged, so that its classification is produced by the current engine with a score card. Its two earlier classification rows (from colab-20261123-013323 and an earlier Gemini version) were replaced; they are backed up in docs/revision/backups/Kahayag-cmvnxgp23000lawurh0cascmz-pre-resave-20261207.json.
