@@ -315,7 +315,7 @@ export default function TrainingCorpusManagement() {
                   <strong style={{ color: 'var(--text-primary)' }}>{d.genre}</strong>
                   <span style={{ color: 'var(--text-secondary)' }}>{d.id}</span>
                   <span style={{ color: 'var(--text-secondary)' }}>· {d.source}</span>
-                  {d.overlapsArchive && <span style={{ color: '#d97706' }}>· overlaps archive (not trained)</span>}
+                  {d.overlapsArchive && <span style={{ color: 'color-mix(in srgb, #d97706 45%, var(--text-primary))' }}>· overlaps archive (not trained)</span>}
                   {!d.isActive && <span style={{ color: '#ef4444' }}>· disabled</span>}
                 </div>
                 <div style={{ display: 'flex', gap: '6px' }}>
@@ -325,7 +325,7 @@ export default function TrainingCorpusManagement() {
                   <button type="button" style={ghostBtn} onClick={() => toggleActive(d)}>
                     {d.isActive ? 'Disable' : 'Enable'}
                   </button>
-                  <button type="button" style={{ ...ghostBtn, color: '#ef4444' }} onClick={() => remove(d)}>
+                  <button type="button" style={{ ...ghostBtn, color: 'color-mix(in srgb, #ef4444 55%, var(--text-primary))' }} onClick={() => remove(d)}>
                     Delete
                   </button>
                 </div>

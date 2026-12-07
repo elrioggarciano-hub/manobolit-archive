@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { prisma } from '@/lib/database/prisma'
-import { classifyEntry } from '@/lib/classification'
-import { ensureActiveModels } from '@/lib/classification/retrain'
 import { predictWithML } from '@/lib/classification/mlClient'
+import { serializeScoreCard } from '@/lib/classification/decide'
 import { computeContentHash } from '@/lib/classification/contentHash'
-import { translateText } from '@/lib/translation'
-import { getLexicon } from '@/lib/translation/lexiconStore'
+import { recordAudit } from '@/lib/audit/auditLog'
+import { scanEntryForVocabulary } from '@/lib/lexicon/vocabularyStore'
+import { parseProvenance } from '@/lib/transcription/provenance'
 
 // Home/Explore/Classification/Dashboard cache their entry queries under the
 // 'entries' tag, so every mutation must invalidate that tag; the entry detail
@@ -69,40 +69,20 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
 
-    let manoboTitle = body.manoboTitle || null
-    let englishTitle = body.englishTitle || body.title || null
-    let transcription = body.transcription || null
-    let translation = body.translation || null
-    const lex = await getLexicon()
+    // Text fields are stored exactly as entered. The server no longer fills a missing Manobo title,
+    // transcription or translation with a word-by-word dictionary gloss: a generated gloss is not source
+    // data (final-defense revision). Use the Auto-Translate buttons in the entry form to draft a
+    // translation that the administrator reviews before saving.
+    const manoboTitle = body.manoboTitle || null
+    const englishTitle = body.englishTitle || body.title || null
+    const transcription = body.transcription || null
+    const translation = body.translation || null
+    const bisayaTranslation = body.bisayaTranslation || null
 
-    // Auto-translate missing Manobo title from title using ManoboLit Reference Lexicon
-    if (!manoboTitle && (body.title || englishTitle)) {
-      const res = translateText(body.title || englishTitle, 'en', 'msm', lex)
-      manoboTitle = res.translatedText
-    }
-
-    // Auto-translate missing transcription (Manobo text) from content (English text)
-    if (!transcription && (body.content || translation)) {
-      const res = translateText(body.content || translation, 'en', 'msm', lex)
-      transcription = res.translatedText
-    }
-
-    // Auto-translate missing English translation from transcription
-    if (!translation && transcription) {
-      const res = translateText(transcription, 'msm', 'en', lex)
-      translation = res.translatedText
-    }
-
-    let bisayaTranslation = body.bisayaTranslation || null
-
-    // Auto-translate missing Bisaya (Cebuano) translation from transcription or content
-    if (!bisayaTranslation && transcription) {
-      const res = translateText(transcription, 'msm', 'ceb', lex)
-      bisayaTranslation = res.translatedText
-    } else if (!bisayaTranslation && (body.content || translation)) {
-      const res = translateText(body.content || translation, 'en', 'ceb', lex)
-      bisayaTranslation = res.translatedText
-    }
+    // Transcription provenance: validated, and stored only when the form sends it (other callers leave it unchanged)
+    const sendsProvenance = ['transcriptionSource', 'transcribedBy', 'transcribedAt', 'transcriptionNotes'].some(k => k in body)
+    const prov = sendsProvenance ? parseProvenance(body, !!transcription) : null
+    if (prov && 'error' in prov) return NextResponse.json({ error: prov.error }, { status: 400 })
 
     const contentHash = computeContentHash({
       title: body.title,
@@ -123,6 +103,7 @@ export async function POST(request: NextRequest) {
         bisayaTranslation: bisayaTranslation || null,
         audioFile: body.audioFile || null,
         audioDuration: body.audioDuration ? Number(body.audioDuration) : null,
+        ...(prov && 'data' in prov ? prov.data : {}),
         source: body.source,
         yearCollected: body.yearCollected ? Number(body.yearCollected) : null,
         narrator: body.narrator || null,
@@ -143,24 +124,27 @@ export async function POST(request: NextRequest) {
     })
 
     // Rule-based classification combined with the Colab-trained model (or the in-app learned models)
+    // Same decision as the Classification page (rule score, ML score, final score and abstention);
+    // the full score card is stored so the Review Queue can show how the result was reached.
     const mlResult = await predictWithML(entry)
-    // Themes are predicted by the learned k-NN memory over human-verified entries (not keyword rules)
-    const ruleFallback = classifyEntry(entry, '', 'ALL', 'HYBRID_ENSEMBLE', await ensureActiveModels())
 
     await prisma.classification.create({
       data: {
         entryId: entry.id,
         classifiedGenre: mlResult.predictedGenre,
-        classifiedThemes: JSON.stringify(ruleFallback.themes.map(t => t.value)),
+        classifiedThemes: JSON.stringify(mlResult.themes),
         confidenceScore: mlResult.confidence,
-        rulesApplied: JSON.stringify(ruleFallback.rulesApplied),
+        rulesApplied: JSON.stringify(mlResult.rulesApplied),
         predictionSource: mlResult.predictionSource,
         modelVersion: mlResult.modelVersion,
         probabilities: JSON.stringify(mlResult.probabilities),
+        scoreCard: serializeScoreCard(mlResult.scoreCard),
       },
     })
 
     revalidateEntryPages(entry.id)
+    await recordAudit({ action: 'CREATE', entityType: 'LiteratureEntry', entityId: entry.id, summary: `Created entry "${entry.title}" (${entry.type}, ${entry.genre})`, after: entry })
+    await scanEntryForVocabulary(entry.id)
 
     return NextResponse.json({
       entry: {

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
 
@@ -53,6 +54,7 @@ export async function POST(request: NextRequest) {
       },
     })
 
+    await recordAudit({ action: 'UPDATE', entityType: 'CategoryDefinition', entityId: category.code, summary: `Saved ${category.type} definition ${category.code} (${category.title})`, after: category })
     return NextResponse.json({ category })
   } catch (error) {
     console.error('POST /api/ml/categories error:', error)

@@ -33,11 +33,12 @@ const getCachedEntry = unstable_cache(
         classifiedThemes: JSON.parse(c.classifiedThemes || '[]'),
         rulesApplied: JSON.parse(c.rulesApplied || '[]'),
         probabilities: c.probabilities ? JSON.parse(c.probabilities) : null,
+        scoreCard: c.scoreCard ? JSON.parse(c.scoreCard) : null,
         timestamp: new Date(c.timestamp).toISOString(),
       })),
     }
   },
-  ['entry-detail-v7'],
+  ['entry-detail-v8'],
   // Refreshed when entries change (tag) and at least every 5 minutes, so database updates always show
   { tags: ['entries'], revalidate: 300 }
 )

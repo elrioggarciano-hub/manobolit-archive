@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
 import { validateTrainingDocInput } from '@/lib/classification/corpusStore'
@@ -41,6 +42,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
       },
     })
     await ensureActiveModels(true)
+    await recordAudit({ action: 'UPDATE', entityType: 'TrainingCorpusDocument', entityId: doc.id, summary: `Updated training document ${doc.id}`, after: doc })
     return NextResponse.json({ doc: { ...doc, themes: JSON.parse(doc.themes) } })
   } catch (error) {
     console.error('PUT /api/ml/training-corpus/[id] error:', error)
@@ -52,7 +54,9 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
   if (!(await isAdmin(request))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
+    const before = await prisma.trainingCorpusDocument.findUnique({ where: { id: params.id } })
     await prisma.trainingCorpusDocument.delete({ where: { id: params.id } })
+    await recordAudit({ action: 'DELETE', entityType: 'TrainingCorpusDocument', entityId: params.id, summary: `Deleted training document ${params.id}`, before })
     await ensureActiveModels(true)
     return NextResponse.json({ success: true })
   } catch (error) {

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
 import { validateLexiconRowInput, lexiconDataFromBody } from '@/lib/translation/lexicon'
@@ -20,7 +21,8 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     if (onlyToggle) {
       const row = await prisma.lexiconEntry.update({ where: { id: params.id }, data: { isActive: Boolean(body.isActive) } })
       invalidateLexiconCache()
-      return NextResponse.json({ row })
+      await recordAudit({ action: 'UPDATE', entityType: 'LexiconEntry', entityId: row.id, summary: `Updated lexicon ${row.kind} "${row.manobo}"`, after: row })
+    return NextResponse.json({ row })
     }
 
     const merged = { ...existing, ...body }
@@ -35,6 +37,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
       },
     })
     invalidateLexiconCache()
+    await recordAudit({ action: 'UPDATE', entityType: 'LexiconEntry', entityId: row.id, summary: `Updated lexicon ${row.kind} "${row.manobo}"`, after: row })
     return NextResponse.json({ row })
   } catch (error) {
     console.error('PUT /api/ml/lexicon/[id] error:', error)
@@ -46,7 +49,9 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
   if (!(await isAdmin(request))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
+    const before = await prisma.lexiconEntry.findUnique({ where: { id: params.id } })
     await prisma.lexiconEntry.delete({ where: { id: params.id } })
+    await recordAudit({ action: 'DELETE', entityType: 'LexiconEntry', entityId: params.id, summary: `Deleted lexicon entry "${before?.manobo ?? params.id}"`, before })
     invalidateLexiconCache()
     return NextResponse.json({ success: true })
   } catch (error) {

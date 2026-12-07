@@ -1,0 +1,15 @@
+# npm run eval (offline LOOCV on prisma/seed.ts), 2026-12-04T14:05:14+08:00
+> manobolit-archive@0.1.0 eval
+> ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/eval-loocv.ts
+
+N=22  majority=RIDDLE 36.4%
+ruleBasedStrict      acc= 40.9%  macroF1=0.435  cov=55%
+ruleBasedFramework   acc= 72.7%  macroF1=0.818  cov=77%
+ruleBasedFull        acc= 95.5%  macroF1=0.983  cov=96%
+naiveBayes           acc= 36.4%  macroF1=0.404  cov=55%
+tfidfVsm             acc= 50.0%  macroF1=0.606  cov=59%
+charNgram            acc= 50.0%  macroF1=0.558  cov=73%
+knnMemory            acc= 68.2%  macroF1=0.686  cov=100%
+hybridEnsemble       acc= 81.8%  macroF1=0.821  cov=100%
+winner: HYBRID_ENSEMBLE (Macro-F1=0.821)
+THEMES (micro, LOOCV) rules only F1=0.17 | k-NN only F1=0.364 | rules + k-NN (system) P=0.322 R=0.528 F1=0.4

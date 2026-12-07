@@ -1,0 +1,22 @@
+# npm run test:vocabulary — 2026-12-06T17:29:52+08:00
+Vocabulary extraction tests
+  seed lexicon: 158 WEBONARY, 108 WORD, 7 variants, 12 prefixes, 3 suffixes
+  PASS V1 Webonary word is known; unknown word becomes a candidate (never a lexicon entry)
+  PASS V2 archive WORD entry (not in Webonary) is known
+  PASS V3 dialect variant and affix + listed root are known
+  PASS V4 counts repeated words once per form; accents and case folded
+  PASS V5 riddle answers, digits and single letters are not candidates
+  PASS V6 context line is kept for the reviewer
+Duplicate / variant hint tests
+  PASS D1 o/u alternation and doubled letters → SPELLING_VARIANT
+  PASS D2 known prefix/suffix + form → AFFIXED_FORM
+  PASS D3 Levenshtein ≥ 0.8 → SIMILAR_SPELLING; dissimilar → no hint
+  PASS D4 identical form is not its own duplicate; hints point at pending items too
+  PASS D5 hints only — the input form list is not modified (no auto-merge)
+Re-scan merge tests
+  PASS M1 re-scanning the same source twice does not double count
+  PASS M2 other sources are kept; an edited source replaces its own count
+  PASS M3 word removed from a re-scanned source → that context is dropped
+
+14 tests passed
+# exit code: 0

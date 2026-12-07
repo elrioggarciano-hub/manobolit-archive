@@ -1,0 +1,16 @@
+# Connectivity from the test PC to the Supabase transaction pooler (port 6543), 2026-12-06
+# Plain TCP connects with Node's net module; no credentials sent. Host name omitted.
+
+DNS: 3 IPv4 addresses
+35.79.125.133  ETIMEDOUT(21032 ms) ok(92 ms) ok(1100 ms) ok(88 ms)
+52.68.3.1      ok(91) ok(100) ok(89) ok(94)
+54.64.190.72   ok(88) ok(98) ok(87) ok(101)
+
+A raw query on an open connection: SELECT 1 in 90 ms; all 7,825 BibleVerse rows (1.6 MB) in 0.8 s.
+
+Reading: some connection attempts lose their SYN and Windows gives up after 21 s (ETIMEDOUT).
+This is the "Invalid prisma.X invocation ... code ETIMEDOUT" error seen in the test runs. It is a network fault
+between this PC and the database host, not a code fault, but the code must survive it:
+- most loaders fall back to cached or bundled data (logged as "Database lexicon unavailable; using data/lexicon.json");
+- before this phase, one hung query could block the translation API until the server restarted
+  (server-log-translate-hang.txt). Fixed by connection and query timeouts in lib/database/prisma.ts.

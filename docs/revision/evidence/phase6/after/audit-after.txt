@@ -1,0 +1,40 @@
+1400  /                                        overflow    0px  unnamed  0  unlabelled  0  contrast   1/62   tiny<11px 3
+1400  /dashboard                               overflow    0px  unnamed  0  unlabelled  0  contrast   0/96   tiny<11px 14
+1400  /explore                                 overflow    0px  unnamed  0  unlabelled  0  contrast   0/80   tiny<11px 26
+1400  /archive/cmvnxgp23000lawurh0cascmz       overflow    0px  unnamed  0  unlabelled  0  contrast   0/64   tiny<11px 19
+1400  /classification                          overflow    0px  unnamed  0  unlabelled  0  contrast   0/94   tiny<11px 25
+1400  /translator                              overflow    0px  unnamed  0  unlabelled  0  contrast   0/168  tiny<11px 12
+1400  /about                                   overflow    0px  unnamed  0  unlabelled  0  contrast   2/61   tiny<11px 9
+1400  /manual                                  overflow    0px  unnamed  0  unlabelled  0  contrast   1/78   tiny<11px 4
+1400  /admin                                   overflow    0px  unnamed  0  unlabelled  0  contrast   0/307  tiny<11px 5
+1400  /admin › 📚 Archive Entries              overflow    0px  unnamed  0  unlabelled  0  contrast   0/307  tiny<11px 5
+1400  /admin › 📋 Review Queue                 overflow    0px  unnamed  0  unlabelled  0  contrast   0/74   tiny<11px 0
+1400  /admin › ⚡ Trained Model                 overflow    0px  unnamed  0  unlabelled  0  contrast   0/75   tiny<11px 0
+1400  /admin › 📦 Dataset & Taxonomies         overflow    0px  unnamed  0  unlabelled  0  contrast   3/188  tiny<11px 18
+1400  /admin › 📏 Classification Rules         overflow    0px  unnamed  0  unlabelled  0  contrast   0/545  tiny<11px 104
+1400  /admin › 🧠 Training Corpus              overflow    0px  unnamed  0  unlabelled  0  contrast   0/201  tiny<11px 0
+1400  /admin › 📖 Lexicon & Dictionary         overflow    0px  unnamed  0  unlabelled  0  contrast   0/484  tiny<11px 0
+1400  /admin › 🆕 Vocabulary Review            overflow    0px  unnamed  0  unlabelled  0  contrast   0/262  tiny<11px 0
+1400  /admin › 📊 Evaluation History           overflow    0px  unnamed  0  unlabelled  0  contrast   0/667  tiny<11px 0
+1400  /admin › 🕘 Audit Log                    overflow    0px  unnamed  0  unlabelled  0  contrast   0/87   tiny<11px 0
+1400  /admin › 📄 User Manual & PDF            overflow    0px  unnamed  0  unlabelled  0  contrast   0/78   tiny<11px 0
+390   /                                        overflow    0px  unnamed  0  unlabelled  0  contrast   1/55   tiny<11px 3
+390   /dashboard                               overflow    0px  unnamed  0  unlabelled  0  contrast   5/95   tiny<11px 14
+390   /explore                                 overflow    0px  unnamed  0  unlabelled  0  contrast   0/44   tiny<11px 10
+390   /archive/cmvnxgp23000lawurh0cascmz       overflow    0px  unnamed  0  unlabelled  0  contrast   3/61   tiny<11px 19
+390   /classification                          overflow    0px  unnamed  0  unlabelled  0  contrast   0/87   tiny<11px 25
+390   /translator                              overflow    0px  unnamed  0  unlabelled  0  contrast   0/37   tiny<11px 5
+390   /about                                   overflow    0px  unnamed  0  unlabelled  0  contrast   2/54   tiny<11px 9
+390   /manual                                  overflow    0px  unnamed  0  unlabelled  0  contrast   1/71   tiny<11px 4
+390   /admin                                   overflow    0px  unnamed  0  unlabelled  0  contrast   0/300  tiny<11px 5
+390   /admin › 📚 Archive Entries              overflow    0px  unnamed  0  unlabelled  0  contrast   0/300  tiny<11px 5
+390   /admin › 📋 Review Queue                 overflow    0px  unnamed  0  unlabelled  0  contrast   0/67   tiny<11px 0
+390   /admin › ⚡ Trained Model                 overflow    0px  unnamed  0  unlabelled  0  contrast   0/68   tiny<11px 0
+390   /admin › 📦 Dataset & Taxonomies         overflow    0px  unnamed  0  unlabelled  0  contrast   3/181  tiny<11px 18
+390   /admin › 📏 Classification Rules         overflow    0px  unnamed  0  unlabelled  0  contrast   0/538  tiny<11px 104
+390   /admin › 🧠 Training Corpus              overflow    0px  unnamed  0  unlabelled  0  contrast   0/194  tiny<11px 0
+390   /admin › 📖 Lexicon & Dictionary         overflow    0px  unnamed  0  unlabelled  0  contrast   0/477  tiny<11px 0
+390   /admin › 🆕 Vocabulary Review            overflow    0px  unnamed  0  unlabelled  0  contrast   0/255  tiny<11px 0
+390   /admin › 📊 Evaluation History           overflow    0px  unnamed  0  unlabelled  0  contrast   0/660  tiny<11px 0
+390   /admin › 🕘 Audit Log                    overflow    0px  unnamed  0  unlabelled  0  contrast   0/80   tiny<11px 0
+390   /admin › 📄 User Manual & PDF            overflow    0px  unnamed  0  unlabelled  0  contrast   0/71   tiny<11px 0

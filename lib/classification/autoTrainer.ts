@@ -14,6 +14,8 @@ import { loadVerifiedDataset } from './verifiedDataset'
 import { trainGenreModel, usableRows, DEFAULT_TRAINER_CONFIG, TrainerConfig, TrainingRow } from './genreTrainer'
 import { compileArtifact, runParityTests, getActiveTrainedModel, invalidateTrainedModelCache } from './trainedModel'
 import { RULE_WEIGHT } from './hybrid'
+import { saveEvaluationRun } from '../evaluation/store'
+import { recordAudit } from '../audit/auditLog'
 
 export type RetrainTrigger = 'AUTO' | 'MANUAL'
 
@@ -68,9 +70,23 @@ export function autoRetrainGenreModel(trigger: RetrainTrigger = 'AUTO', { force 
   return inflight
 }
 
+// A serverless call can be killed mid-training (time limit), leaving its job RUNNING forever.
+const STALE_JOB_MS = 15 * 60 * 1000
+async function closeStaleJobs() {
+  try {
+    await prisma.mLTrainingJob.updateMany({
+      where: { status: 'RUNNING', startedAt: { lt: new Date(Date.now() - STALE_JOB_MS) } },
+      data: { status: 'FAILED', errorMessage: 'Did not finish within 15 minutes (likely a serverless time limit)', completedAt: new Date() },
+    })
+  } catch (err: any) {
+    console.warn('[AutoRetrain] Could not close stale jobs:', err.message)
+  }
+}
+
 async function run(trigger: RetrainTrigger, force: boolean): Promise<AutoRetrainResult> {
   const started = Date.now()
   let jobId: string | undefined
+  await closeStaleJobs()
   try {
     const { dataset } = await loadVerifiedDataset()
     const active = await getActiveTrainedModel()
@@ -114,7 +130,7 @@ async function run(trigger: RetrainTrigger, force: boolean): Promise<AutoRetrain
 
     jobId = await logJob({ status: 'RUNNING', trigger, datasetSize: usable.length, newRecordsCount: Math.max(0, usable.length - (active?.artifact.trainedSamples || 0)) })
 
-    const { artifact, durationMs } = trainGenreModel(rows, cfg)
+    const { artifact, durationMs, cv } = trainGenreModel(rows, cfg)
     artifact.datasetFingerprint = fingerprint
     const m = artifact.metrics
 
@@ -167,6 +183,37 @@ async function run(trigger: RetrainTrigger, force: boolean): Promise<AutoRetrain
       jobId
     )
     console.log(`[AutoRetrain] ${decision} ${artifact.version} in ${durationMs} ms — ${reason}`)
+
+    // Evaluation history: the LOOCV predictions of this training run (development evaluation on the
+    // verified archive; NOT an independent test — see docs/revision/01-phase1-audit.md §4)
+    try {
+      const byId = new Map(rows.map(r => [r.id, r]))
+      const records = cv.ids.map((id, i) => ({ id: id || `row-${i}`, title: byId.get(id || '')?.title, label: cv.yTrue[i], contentHash: byId.get(id || '')?.contentHash }))
+      const majority = Object.entries(artifact.classCounts).sort((a, b) => b[1] - a[1])[0][0]
+      await saveEvaluationRun({
+        task: 'GENRE',
+        protocol: 'LOOCV',
+        datasetDescription: `Human-verified archive entries usable for training (${records.length})`,
+        records,
+        modelVersion: artifact.version,
+        trainSize: records.length - 1,
+        testSize: 1,
+        config: { algorithm: artifact.algorithm, C: cfg.C, ngramRange: cfg.ngramRange, ruleWeight: cfg.ruleWeight, threshold: cfg.unclassifiedThreshold, rulesProfile: 'framework-only', promotion: decision },
+        notes: 'Leave-one-out on the verified archive. Rule terms were partly written from these same entries, so RULES_FRAMEWORK and HYBRID are optimistic; this is a development estimate, not an independent test.',
+        triggeredBy: trigger === 'AUTO' ? 'auto-retrain' : 'admin',
+        durationMs,
+        labelOrder: artifact.classes,
+        systems: [
+          { system: 'MAJORITY', predicted: cv.yTrue.map(() => majority) },
+          { system: 'ML_ONLY', predicted: cv.mlPred, scores: cv.mlTop },
+          ...(cv.rulePred ? [{ system: 'RULES_FRAMEWORK', predicted: cv.rulePred }] : []),
+          ...(cv.blendPred ? [{ system: 'HYBRID', predicted: cv.blendPred, scores: cv.blendTop }] : []),
+        ],
+      })
+    } catch (err: any) {
+      console.warn('[AutoRetrain] Could not save evaluation run:', err.message)
+    }
+    await recordAudit({ action: 'RETRAIN', entityType: 'MLModelRegistry', entityId: artifact.version, summary: `${decision}: ${reason}`, actor: trigger === 'AUTO' ? 'system' : 'admin' })
 
     return {
       status: decision,

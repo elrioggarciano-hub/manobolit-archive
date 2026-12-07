@@ -226,9 +226,9 @@ export default function TranslatorClient() {
             <div style={{ flex: '1 1 220px' }}>
               <label
                 style={{
-                  fontSize: '9px',
+                  fontSize: '10.5px',
                   fontWeight: 800,
-                  color: '#71717a',
+                  color: '#a1a1aa',
                   letterSpacing: '0.05em',
                   display: 'block',
                   marginBottom: '6px',
@@ -237,6 +237,7 @@ export default function TranslatorClient() {
                 {t('translator_source_label')}
               </label>
               <select
+                aria-label={t('translator_source_label')}
                 value={sourceLang}
                 onChange={(e) => changeSourceLang(e.target.value as TranslationLang)}
                 className="input-anim"
@@ -300,9 +301,9 @@ export default function TranslatorClient() {
             <div style={{ flex: '1 1 220px' }}>
               <label
                 style={{
-                  fontSize: '9px',
+                  fontSize: '10.5px',
                   fontWeight: 800,
-                  color: '#71717a',
+                  color: '#a1a1aa',
                   letterSpacing: '0.05em',
                   display: 'block',
                   marginBottom: '6px',
@@ -311,6 +312,7 @@ export default function TranslatorClient() {
                 {t('translator_target_label')}
               </label>
               <select
+                aria-label={t('translator_target_label')}
                 value={targetLang}
                 onChange={(e) => {
                   setTargetLang(e.target.value as TranslationLang)
@@ -353,9 +355,9 @@ export default function TranslatorClient() {
             >
               <label
                 style={{
-                  fontSize: '9px',
+                  fontSize: '10.5px',
                   fontWeight: 800,
-                  color: '#71717a',
+                  color: '#a1a1aa',
                   letterSpacing: '0.05em',
                 }}
               >
@@ -368,8 +370,8 @@ export default function TranslatorClient() {
                   style={{
                     background: 'none',
                     border: 'none',
-                    color: '#71717a',
-                    fontSize: '9px',
+                    color: '#a1a1aa',
+                    fontSize: '10.5px',
                     fontWeight: 800,
                     letterSpacing: '0.05em',
                     cursor: 'pointer',
@@ -381,6 +383,7 @@ export default function TranslatorClient() {
               )}
             </div>
             <textarea
+              aria-label={`Text to translate (${LANG_LABELS[sourceLang]})`}
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               placeholder={`Type any ${LANG_LABELS[sourceLang]} sentence, word, or select from the vocabulary below...`}
@@ -416,9 +419,9 @@ export default function TranslatorClient() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <label
                   style={{
-                    fontSize: '9px',
+                    fontSize: '10.5px',
                     fontWeight: 800,
-                    color: '#71717a',
+                    color: '#a1a1aa',
                     letterSpacing: '0.05em',
                   }}
                 >
@@ -427,7 +430,7 @@ export default function TranslatorClient() {
                 {liveResult && (
                   <span
                     style={{
-                      fontSize: '9px',
+                      fontSize: '10.5px',
                       fontWeight: 700,
                       padding: '2px 6px',
                       borderRadius: '3px',
@@ -459,13 +462,19 @@ export default function TranslatorClient() {
               {liveResult && (
                 <span
                   style={{
-                    fontSize: '9px',
+                    fontSize: '10.5px',
                     fontWeight: 700,
                     color: '#f1b80d',
                     letterSpacing: '0.04em',
                   }}
                 >
-                  {isTranslating ? 'TRANSLATING...' : liveResult.engineType === 'COLAB_NEURAL_NMT' ? `${Math.round(liveResult.confidence * 100)}% CONFIDENCE` : `${Math.round(liveResult.confidence * 100)}% WORDS FOUND`}
+                  {isTranslating
+                    ? 'TRANSLATING...'
+                    : liveResult.engineType === 'COLAB_NEURAL_NMT'
+                      ? `${Math.round(liveResult.confidence * 100)}% CONFIDENCE`
+                      : liveResult.coverage
+                        ? `${liveResult.coverage.translatedWords}/${liveResult.coverage.totalWords} WORDS TRANSLATED (${Math.round(liveResult.coverage.coverage * 100)}%)`
+                        : `${Math.round(liveResult.confidence * 100)}% WORDS FOUND`}
                 </span>
               )}
             </div>
@@ -488,7 +497,7 @@ export default function TranslatorClient() {
                   liveResult.translatedText || (
                     <span
                       style={{
-                        color: '#71717a',
+                        color: '#a1a1aa',
                         fontStyle: 'italic',
                         fontFamily: 'Inter, sans-serif',
                         fontSize: '13px',
@@ -512,7 +521,7 @@ export default function TranslatorClient() {
               ) : (
                 <span
                   style={{
-                    color: '#71717a',
+                    color: '#a1a1aa',
                     fontStyle: 'italic',
                     fontFamily: 'Inter, sans-serif',
                     fontSize: '13px',
@@ -523,13 +532,57 @@ export default function TranslatorClient() {
               )}
             </div>
 
+            {liveResult?.coverage && liveResult.coverage.totalWords > 0 && !isTranslating && (
+              <div
+                style={{ marginTop: '12px', background: '#1a1a1f', border: '1px solid #27272a', borderRadius: '4px', padding: '10px 12px', fontFamily: 'Inter, sans-serif' }}
+                aria-label="Translation coverage"
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <span
+                    style={{
+                      fontSize: '10px',
+                      fontWeight: 800,
+                      letterSpacing: '0.05em',
+                      color: { VERIFIED_PHRASE: '#4ade80', HIGH_COVERAGE: '#86efac', PARTIAL: '#facc15', LOW: '#fb923c', NONE: '#a1a1aa' }[liveResult.coverage.quality.level],
+                    }}
+                  >
+                    {liveResult.coverage.quality.label.toUpperCase()}
+                  </span>
+                  <span style={{ fontSize: '10.5px', color: '#a1a1aa' }}>
+                    {[
+                      liveResult.coverage.phraseWords ? `${liveResult.coverage.phraseWords} in verified phrases` : '',
+                      liveResult.coverage.lexiconWords ? `${liveResult.coverage.lexiconWords} from the lexicon` : '',
+                      liveResult.coverage.morphologyWords ? `${liveResult.coverage.morphologyWords} via affix + root` : '',
+                      liveResult.coverage.untranslatedWords ? `${liveResult.coverage.untranslatedWords} not found` : '',
+                    ].filter(Boolean).join(' · ')}
+                  </span>
+                </div>
+                <div style={{ fontSize: '10.5px', color: '#a1a1aa', marginTop: '6px', lineHeight: 1.45 }}>{liveResult.coverage.quality.note}</div>
+                {liveResult.coverage.untranslatedList.length > 0 && (
+                  <div style={{ marginTop: '8px', display: 'flex', flexWrap: 'wrap', gap: '4px', alignItems: 'center' }}>
+                    <span style={{ fontSize: '10px', fontWeight: 700, color: '#a1a1aa', marginRight: '4px' }}>NOT IN THE LEXICON:</span>
+                    {liveResult.coverage.untranslatedList.map(u => (
+                      <span key={u.normalized} style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '3px', background: '#2a1f1f', color: '#fca5a5' }}>
+                        {u.word}{u.count > 1 ? ` ×${u.count}` : ''}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {liveResult.coverage.learnedSuggestionWords > 0 && (
+                  <div style={{ fontSize: '10.5px', color: '#c084fc', marginTop: '6px' }}>
+                    {liveResult.coverage.learnedSuggestionWords} word(s) filled with unverified learned suggestions (not counted as translated).
+                  </div>
+                )}
+              </div>
+            )}
+
             {liveResult && liveResult.matchedPhrases.length > 0 && (
               <div style={{ marginTop: '14px' }}>
                 <div
                   style={{
-                    fontSize: '9px',
+                    fontSize: '10.5px',
                     fontWeight: 800,
-                    color: '#71717a',
+                    color: '#a1a1aa',
                     letterSpacing: '0.05em',
                     marginBottom: '8px',
                   }}
@@ -605,7 +658,7 @@ export default function TranslatorClient() {
                   </div>
                   <span
                     style={{
-                      fontSize: '9px',
+                      fontSize: '10.5px',
                       fontWeight: 700,
                       padding: '2px 8px',
                       borderRadius: '12px',
@@ -690,7 +743,7 @@ export default function TranslatorClient() {
                         <span style={{ fontWeight: 700, color: '#ffffff' }}>{vw.word}</span>
                         <span
                           style={{
-                            fontSize: '9px',
+                            fontSize: '10.5px',
                             fontWeight: 600,
                             padding: '1px 4px',
                             borderRadius: '2px',
@@ -711,8 +764,8 @@ export default function TranslatorClient() {
 
                 <div
                   style={{
-                    fontSize: '9.5px',
-                    color: '#71717a',
+                    fontSize: '10.5px',
+                    color: '#a1a1aa',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -730,7 +783,7 @@ export default function TranslatorClient() {
                   </span>
                 </div>
                 {liveResult.webonaryValidation.lexicalAuthority.includes('Bible') && (
-                  <div style={{ fontSize: '9px', color: '#71717a', marginTop: '6px' }}>
+                  <div style={{ fontSize: '10.5px', color: '#a1a1aa', marginTop: '6px' }}>
                     Bible attestation: Kasuyatan to Diyus — The New Testament in Agusan Manobo © 1999 Wycliffe Bible Translators, Inc.
                     (CC BY-NC-ND 4.0, via eBible.org).
                   </div>
@@ -754,7 +807,7 @@ export default function TranslatorClient() {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '9.5px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.04em' }}>
+                  <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.04em' }}>
                     DUAL VALIDATING CORPUS:
                   </span>
                   <span

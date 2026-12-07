@@ -1,0 +1,1145 @@
+[
+ {
+  "page": "/",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search by title, folk genre, or Manobo keyword...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 62,
+  "contrastFails": 7,
+  "worst": [
+   "1<4.5 9px rgba(255, 255, 255, 0.9) on rgb(255, 255, 255) \"Wikimedia Commons\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\""
+  ],
+  "tinyText": 3,
+  "tinySamples": [
+   "10px \"SINCE\"",
+   "9px \"Photo: Valenzuela400 /\"",
+   "9px \"Wikimedia Commons\""
+  ]
+ },
+ {
+  "page": "/dashboard",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 96,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 14,
+  "tinySamples": [
+   "9px \"TOTAL ENTRIES\"",
+   "10px \"Preserved oral narratives\"",
+   "9px \"MOST COMMON GENRE\"",
+   "10px \"Representing 36% of archive (8\"",
+   "9px \"MOST FREQUENT THEME\"",
+   "10px \"Tagged in 7 entries\""
+  ]
+ },
+ {
+  "page": "/explore",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [
+   "button",
+   "button"
+  ],
+  "unnamedCount": 2,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]",
+   "input[placeholder=\"Search entries by title, content, themes, keywords...\"]"
+  ],
+  "unlabelledCount": 2,
+  "contrastChecked": 80,
+  "contrastFails": 0,
+  "worst": [],
+  "tinyText": 26,
+  "tinySamples": [
+   "10px \"GENRES\"",
+   "10px \"ACTIVE GENRES\"",
+   "10px \"THEMES\"",
+   "9px \"IDENTITY & SELF-DISCOVERY (7)\"",
+   "9px \"COURAGE & RESILIENCE (4)\"",
+   "9px \"LOVE & RELATIONSHIPS (4)\""
+  ]
+ },
+ {
+  "page": "/archive/cmvnxgp23000lawurh0cascmz",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 65,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 19,
+  "tinySamples": [
+   "9px \"MANOBO ORAL TRADITION\"",
+   "10px \"0:00\"",
+   "10px \"AUDIO ARCHIVE #\"",
+   "10px \"TRANSCRIPTION (MANOBO)\"",
+   "9px \"RECORDING YEAR\"",
+   "9px \"PROVINCE\""
+  ]
+ },
+ {
+  "page": "/classification",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]",
+   "select[placeholder=\"\"]",
+   "select[placeholder=\"\"]"
+  ],
+  "unlabelledCount": 3,
+  "contrastChecked": 96,
+  "contrastFails": 15,
+  "worst": [
+   "1.79<4.5 20px rgb(63, 63, 70) on rgb(18, 18, 20) \"→\"",
+   "1.79<4.5 20px rgb(63, 63, 70) on rgb(18, 18, 20) \"→\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\""
+  ],
+  "tinyText": 25,
+  "tinySamples": [
+   "9px \"EUG-01\"",
+   "9px \"CREATION\"",
+   "9px \"DEITY\"",
+   "9px \"CELESTIAL\"",
+   "9px \"EUG-04\"",
+   "9px \"HERO\""
+  ]
+ },
+ {
+  "page": "/translator",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]",
+   "select[placeholder=\"\"]",
+   "select[placeholder=\"\"]",
+   "textarea[placeholder=\"Type any Agusan Manobo sentence, word, or select from the vocabulary below...\"]"
+  ],
+  "unlabelledCount": 4,
+  "contrastChecked": 168,
+  "contrastFails": 11,
+  "worst": [
+   "3.67<4.5 9px rgb(113, 113, 122) on rgb(24, 24, 27) \"SOURCE LANGUAGE\"",
+   "3.67<4.5 9px rgb(113, 113, 122) on rgb(24, 24, 27) \"TARGET LANGUAGE\"",
+   "3.67<4.5 9px rgb(113, 113, 122) on rgb(24, 24, 27) \"AGUSAN MANOBO\"",
+   "3.67<4.5 9px rgb(113, 113, 122) on rgb(24, 24, 27) \"ENGLISH\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\""
+  ],
+  "tinyText": 12,
+  "tinySamples": [
+   "9px \"SOURCE LANGUAGE\"",
+   "9px \"TARGET LANGUAGE\"",
+   "9px \"AGUSAN MANOBO\"",
+   "9px \"ENGLISH\"",
+   "10px \"PARALLEL LITERATURE PHRASES\"",
+   "10px \"NATURE & LAND\""
+  ]
+ },
+ {
+  "page": "/about",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 61,
+  "contrastFails": 10,
+  "worst": [
+   "1.05<3 36px rgb(255, 255, 255) on rgb(250, 249, 246) \"Ancestral Domain\"",
+   "1.72<3 52px rgb(241, 184, 13) on rgb(250, 249, 246) \"05\"",
+   "1.72<4.5 11px rgb(241, 184, 13) on rgb(250, 249, 246) \"Folk Songs Documented\"",
+   "1.72<4.5 12px rgb(241, 184, 13) on rgb(250, 249, 246) \"AGUSAN DEL SUR\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\""
+  ],
+  "tinyText": 9,
+  "tinySamples": [
+   "9px \"Photo: Valenzuela400 /\"",
+   "9px \"Wikimedia Commons\"",
+   "9px \"Photo: Herbert Kikoy /\"",
+   "9px \"Wikimedia Commons\"",
+   "10px \"SOURCE RESEARCH & ACKNOWLEDGME\"",
+   "10px \"AGUSAN DEL SUR STATE COLLEGE O\""
+  ]
+ },
+ {
+  "page": "/manual",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 78,
+  "contrastFails": 11,
+  "worst": [
+   "2.42<3 34px rgb(156, 163, 175) on rgb(248, 250, 249) \"—\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\""
+  ],
+  "tinyText": 4,
+  "tinySamples": [
+   "9px \"ADMIN\"",
+   "9px \"ADMIN\"",
+   "9px \"ADMIN\"",
+   "9px \"ADMIN\""
+  ]
+ },
+ {
+  "page": "/admin",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]",
+   "input[placeholder=\"Search entries by title, genre, municipality...\"]"
+  ],
+  "unlabelledCount": 2,
+  "contrastChecked": 240,
+  "contrastFails": 50,
+  "worst": [
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\""
+  ],
+  "tinyText": 5,
+  "tinySamples": [
+   "9px \"ACTIVE\"",
+   "10px \"Show all archive items\"",
+   "10px \"Riddles, Folktales, Proverbs\"",
+   "10px \"Audio tracks & verses\"",
+   "10px \"▼ Click to filter by genre\""
+  ]
+ },
+ {
+  "page": "/admin › 📚 Archive Entries",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]",
+   "input[placeholder=\"Search entries by title, genre, municipality...\"]"
+  ],
+  "unlabelledCount": 2,
+  "contrastChecked": 240,
+  "contrastFails": 50,
+  "worst": [
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\""
+  ],
+  "tinyText": 5,
+  "tinySamples": [
+   "9px \"ACTIVE\"",
+   "10px \"Show all archive items\"",
+   "10px \"Riddles, Folktales, Proverbs\"",
+   "10px \"Audio tracks & verses\"",
+   "10px \"▼ Click to filter by genre\""
+  ]
+ },
+ {
+  "page": "/admin › 📋 Review Queue",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 72,
+  "contrastFails": 14,
+  "worst": [
+   "1.83<4.5 13px rgb(132, 204, 22) on rgb(248, 246, 240) \"Proverb (Panultihon)\"",
+   "2.35<4.5 13px rgb(16, 185, 129) on rgb(248, 246, 240) \"Folktale (Sugilanon)\"",
+   "3.26<4.5 13px rgb(236, 72, 153) on rgb(248, 246, 240) \"Myth (Oggayam / Origin Narratives)\"",
+   "3.4<4.5 13px rgb(59, 130, 246) on rgb(248, 246, 240) \"Riddle (Tigmo)\"",
+   "3.66<4.5 13px rgb(168, 85, 247) on rgb(248, 246, 240) \"Folk Song (Lyrical Tradition)\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › ⚡ Trained Model",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 53,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📦 Dataset & Taxonomies",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 51,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📏 Classification Rules",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 63,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 🧠 Training Corpus",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 51,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📖 Lexicon & Dictionary",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]",
+   "input[placeholder=\"Search…\"]"
+  ],
+  "unlabelledCount": 2,
+  "contrastChecked": 60,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 🆕 Vocabulary Review",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]",
+   "input[placeholder=\"Search word or context…\"]",
+   "select[placeholder=\"\"]"
+  ],
+  "unlabelledCount": 3,
+  "contrastChecked": 68,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📊 Evaluation History",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 51,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 🕘 Audit Log",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 58,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📄 User Manual & PDF",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]",
+   "input[placeholder=\"ManoboLit Archive — Official User Manual\"]",
+   "input[placeholder=\"1.0\"]"
+  ],
+  "unlabelledCount": 3,
+  "contrastChecked": 66,
+  "contrastFails": 7,
+  "worst": [
+   "1.23<4.5 13px rgb(255, 255, 255) on rgb(226, 232, 240) \"📤 Upload & Publish User Manual\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📚ACTIVE22Total EntriesShow all archive items",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]",
+   "input[placeholder=\"ManoboLit Archive — Official User Manual\"]",
+   "input[placeholder=\"1.0\"]"
+  ],
+  "unlabelledCount": 3,
+  "contrastChecked": 66,
+  "contrastFails": 7,
+  "worst": [
+   "1.23<4.5 13px rgb(255, 255, 255) on rgb(226, 232, 240) \"📤 Upload & Publish User Manual\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📖17Oral LiteratureRiddles, Folktales, Proverbs",
+  "width": 1400,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search archive...\"]",
+   "input[placeholder=\"ManoboLit Archive — Official User Manual\"]",
+   "input[placeholder=\"1.0\"]"
+  ],
+  "unlabelledCount": 3,
+  "contrastChecked": 66,
+  "contrastFails": 7,
+  "worst": [
+   "1.23<4.5 13px rgb(255, 255, 255) on rgb(226, 232, 240) \"📤 Upload & Publish User Manual\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search by title, folk genre, or Manobo keyword...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 55,
+  "contrastFails": 7,
+  "worst": [
+   "1<4.5 9px rgba(255, 255, 255, 0.9) on rgb(255, 255, 255) \"Wikimedia Commons\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\""
+  ],
+  "tinyText": 3,
+  "tinySamples": [
+   "10px \"SINCE\"",
+   "9px \"Photo: Valenzuela400 /\"",
+   "9px \"Wikimedia Commons\""
+  ]
+ },
+ {
+  "page": "/dashboard",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [],
+  "unlabelledCount": 0,
+  "contrastChecked": 89,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 14,
+  "tinySamples": [
+   "9px \"TOTAL ENTRIES\"",
+   "10px \"Preserved oral narratives\"",
+   "9px \"MOST COMMON GENRE\"",
+   "10px \"Representing 36% of archive (8\"",
+   "9px \"MOST FREQUENT THEME\"",
+   "10px \"Tagged in 7 entries\""
+  ]
+ },
+ {
+  "page": "/explore",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [
+   "button",
+   "button"
+  ],
+  "unnamedCount": 2,
+  "unlabelled": [
+   "input[placeholder=\"Search entries by title, content, themes, keywords...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 44,
+  "contrastFails": 0,
+  "worst": [],
+  "tinyText": 10,
+  "tinySamples": [
+   "9px \"RIDDLE\"",
+   "9px \"IDENTITY_AND_SELF_DISCOVERY\"",
+   "9px \"RIDDLE\"",
+   "9px \"SOCIAL_JUSTICE_AND_INEQUALITY\"",
+   "9px \"RIDDLE\"",
+   "9px \"IDENTITY_AND_SELF_DISCOVERY\""
+  ]
+ },
+ {
+  "page": "/archive/cmvnxgp23000lawurh0cascmz",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [],
+  "unlabelledCount": 0,
+  "contrastChecked": 58,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 19,
+  "tinySamples": [
+   "9px \"MANOBO ORAL TRADITION\"",
+   "10px \"0:00\"",
+   "10px \"AUDIO ARCHIVE #\"",
+   "10px \"TRANSCRIPTION (MANOBO)\"",
+   "9px \"RECORDING YEAR\"",
+   "9px \"PROVINCE\""
+  ]
+ },
+ {
+  "page": "/classification",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "select[placeholder=\"\"]",
+   "select[placeholder=\"\"]"
+  ],
+  "unlabelledCount": 2,
+  "contrastChecked": 89,
+  "contrastFails": 15,
+  "worst": [
+   "1.79<4.5 20px rgb(63, 63, 70) on rgb(18, 18, 20) \"↓\"",
+   "1.79<4.5 20px rgb(63, 63, 70) on rgb(18, 18, 20) \"↓\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\""
+  ],
+  "tinyText": 25,
+  "tinySamples": [
+   "9px \"EUG-01\"",
+   "9px \"CREATION\"",
+   "9px \"DEITY\"",
+   "9px \"CELESTIAL\"",
+   "9px \"EUG-04\"",
+   "9px \"HERO\""
+  ]
+ },
+ {
+  "page": "/translator",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "select[placeholder=\"\"]",
+   "select[placeholder=\"\"]",
+   "textarea[placeholder=\"Type any Agusan Manobo sentence, word, or select from the vocabulary below...\"]"
+  ],
+  "unlabelledCount": 3,
+  "contrastChecked": 161,
+  "contrastFails": 11,
+  "worst": [
+   "3.67<4.5 9px rgb(113, 113, 122) on rgb(24, 24, 27) \"SOURCE LANGUAGE\"",
+   "3.67<4.5 9px rgb(113, 113, 122) on rgb(24, 24, 27) \"TARGET LANGUAGE\"",
+   "3.67<4.5 9px rgb(113, 113, 122) on rgb(24, 24, 27) \"AGUSAN MANOBO\"",
+   "3.67<4.5 9px rgb(113, 113, 122) on rgb(24, 24, 27) \"ENGLISH\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\""
+  ],
+  "tinyText": 12,
+  "tinySamples": [
+   "9px \"SOURCE LANGUAGE\"",
+   "9px \"TARGET LANGUAGE\"",
+   "9px \"AGUSAN MANOBO\"",
+   "9px \"ENGLISH\"",
+   "10px \"PARALLEL LITERATURE PHRASES\"",
+   "10px \"NATURE & LAND\""
+  ]
+ },
+ {
+  "page": "/about",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [],
+  "unlabelledCount": 0,
+  "contrastChecked": 54,
+  "contrastFails": 10,
+  "worst": [
+   "1.05<3 36px rgb(255, 255, 255) on rgb(250, 249, 246) \"Ancestral Domain\"",
+   "1.72<3 52px rgb(241, 184, 13) on rgb(250, 249, 246) \"05\"",
+   "1.72<4.5 11px rgb(241, 184, 13) on rgb(250, 249, 246) \"Folk Songs Documented\"",
+   "1.72<4.5 12px rgb(241, 184, 13) on rgb(250, 249, 246) \"AGUSAN DEL SUR\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\""
+  ],
+  "tinyText": 9,
+  "tinySamples": [
+   "9px \"Photo: Valenzuela400 /\"",
+   "9px \"Wikimedia Commons\"",
+   "9px \"Photo: Herbert Kikoy /\"",
+   "9px \"Wikimedia Commons\"",
+   "10px \"SOURCE RESEARCH & ACKNOWLEDGME\"",
+   "10px \"AGUSAN DEL SUR STATE COLLEGE O\""
+  ]
+ },
+ {
+  "page": "/manual",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [],
+  "unlabelledCount": 0,
+  "contrastChecked": 71,
+  "contrastFails": 11,
+  "worst": [
+   "2.42<4.5 22px rgb(156, 163, 175) on rgb(248, 250, 249) \"—\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\""
+  ],
+  "tinyText": 4,
+  "tinySamples": [
+   "9px \"ADMIN\"",
+   "9px \"ADMIN\"",
+   "9px \"ADMIN\"",
+   "9px \"ADMIN\""
+  ]
+ },
+ {
+  "page": "/admin",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search entries by title, genre, municipality...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 233,
+  "contrastFails": 50,
+  "worst": [
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\""
+  ],
+  "tinyText": 5,
+  "tinySamples": [
+   "9px \"ACTIVE\"",
+   "10px \"Show all archive items\"",
+   "10px \"Riddles, Folktales, Proverbs\"",
+   "10px \"Audio tracks & verses\"",
+   "10px \"▼ Click to filter by genre\""
+  ]
+ },
+ {
+  "page": "/admin › 📚 Archive Entries",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search entries by title, genre, municipality...\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 233,
+  "contrastFails": 50,
+  "worst": [
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\"",
+   "1.98<4.5 11px rgb(132, 204, 22) on rgb(255, 255, 255) \"PROVERB\""
+  ],
+  "tinyText": 5,
+  "tinySamples": [
+   "9px \"ACTIVE\"",
+   "10px \"Show all archive items\"",
+   "10px \"Riddles, Folktales, Proverbs\"",
+   "10px \"Audio tracks & verses\"",
+   "10px \"▼ Click to filter by genre\""
+  ]
+ },
+ {
+  "page": "/admin › 📋 Review Queue",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [],
+  "unlabelledCount": 0,
+  "contrastChecked": 67,
+  "contrastFails": 14,
+  "worst": [
+   "1.83<4.5 13px rgb(132, 204, 22) on rgb(248, 246, 240) \"Proverb (Panultihon)\"",
+   "2.35<4.5 13px rgb(16, 185, 129) on rgb(248, 246, 240) \"Folktale (Sugilanon)\"",
+   "3.26<4.5 13px rgb(236, 72, 153) on rgb(248, 246, 240) \"Myth (Oggayam / Origin Narratives)\"",
+   "3.4<4.5 13px rgb(59, 130, 246) on rgb(248, 246, 240) \"Riddle (Tigmo)\"",
+   "3.66<4.5 13px rgb(168, 85, 247) on rgb(248, 246, 240) \"Folk Song (Lyrical Tradition)\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › ⚡ Trained Model",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [],
+  "unlabelledCount": 0,
+  "contrastChecked": 68,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📦 Dataset & Taxonomies",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "textarea[placeholder=\"[ { \"title\": \"Example\", \"content\": \"Narrative...\", \"type\": \"ORAL_LITERATURE\", \"source\": \"Fieldwork 2024\" } ]\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 181,
+  "contrastFails": 20,
+  "worst": [
+   "2.15<4.5 13px rgb(245, 158, 11) on rgb(255, 255, 255) \"Pending Review:\"",
+   "2.15<4.5 13px rgb(245, 158, 11) on rgb(255, 255, 255) \"0\"",
+   "2.54<4.5 13px rgb(16, 185, 129) on rgb(255, 255, 255) \"Human-Verified (Eligible for ML):\"",
+   "2.54<4.5 13px rgb(16, 185, 129) on rgb(255, 255, 255) \"22\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\""
+  ],
+  "tinyText": 18,
+  "tinySamples": [
+   "10px \"CHANT\"",
+   "10px \"EPIC\"",
+   "10px \"FOLKTALE\"",
+   "10px \"LEGEND\"",
+   "10px \"MYTH\"",
+   "10px \"PROVERB\""
+  ]
+ },
+ {
+  "page": "/admin › 📏 Classification Rules",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [],
+  "unlabelledCount": 0,
+  "contrastChecked": 119,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 🧠 Training Corpus",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [],
+  "unlabelledCount": 0,
+  "contrastChecked": 194,
+  "contrastFails": 30,
+  "worst": [
+   "3.19<4.5 12px rgb(217, 119, 6) on rgb(255, 255, 255) \"· overlaps archive (not trained)\"",
+   "3.19<4.5 12px rgb(217, 119, 6) on rgb(255, 255, 255) \"· overlaps archive (not trained)\"",
+   "3.19<4.5 12px rgb(217, 119, 6) on rgb(255, 255, 255) \"· overlaps archive (not trained)\"",
+   "3.19<4.5 12px rgb(217, 119, 6) on rgb(255, 255, 255) \"· overlaps archive (not trained)\"",
+   "3.19<4.5 12px rgb(217, 119, 6) on rgb(255, 255, 255) \"· overlaps archive (not trained)\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📖 Lexicon & Dictionary",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search…\"]"
+  ],
+  "unlabelledCount": 1,
+  "contrastChecked": 477,
+  "contrastFails": 66,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 🆕 Vocabulary Review",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"Search word or context…\"]",
+   "select[placeholder=\"\"]"
+  ],
+  "unlabelledCount": 2,
+  "contrastChecked": 255,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📊 Evaluation History",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [],
+  "unlabelledCount": 0,
+  "contrastChecked": 492,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 🕘 Audit Log",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [],
+  "unlabelledCount": 0,
+  "contrastChecked": 80,
+  "contrastFails": 6,
+  "worst": [
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Terms of Service\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📄 User Manual & PDF",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"ManoboLit Archive — Official User Manual\"]",
+   "input[placeholder=\"1.0\"]"
+  ],
+  "unlabelledCount": 2,
+  "contrastChecked": 59,
+  "contrastFails": 7,
+  "worst": [
+   "1.23<4.5 13px rgb(255, 255, 255) on rgb(226, 232, 240) \"📤 Upload & Publish User Manual\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📚ACTIVE22Total EntriesShow all archive items",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"ManoboLit Archive — Official User Manual\"]",
+   "input[placeholder=\"1.0\"]"
+  ],
+  "unlabelledCount": 2,
+  "contrastChecked": 71,
+  "contrastFails": 7,
+  "worst": [
+   "1.23<4.5 13px rgb(255, 255, 255) on rgb(226, 232, 240) \"📤 Upload & Publish User Manual\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ },
+ {
+  "page": "/admin › 📖17Oral LiteratureRiddles, Folktales, Proverbs",
+  "width": 390,
+  "overflowPx": 0,
+  "offenders": [],
+  "unnamed": [],
+  "unnamedCount": 0,
+  "unlabelled": [
+   "input[placeholder=\"ManoboLit Archive — Official User Manual\"]",
+   "input[placeholder=\"1.0\"]"
+  ],
+  "unlabelledCount": 2,
+  "contrastChecked": 71,
+  "contrastFails": 7,
+  "worst": [
+   "1.23<4.5 13px rgb(255, 255, 255) on rgb(226, 232, 240) \"📤 Upload & Publish User Manual\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 11px rgb(100, 116, 139) on rgb(24, 24, 27) \"(\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"©\"",
+   "3.72<4.5 12px rgb(100, 116, 139) on rgb(24, 24, 27) \"Privacy Policy\""
+  ],
+  "tinyText": 0,
+  "tinySamples": []
+ }
+]

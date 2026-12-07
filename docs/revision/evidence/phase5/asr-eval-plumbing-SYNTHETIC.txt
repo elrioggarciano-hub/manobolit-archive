@@ -1,0 +1,83 @@
+################################################################################
+# PLUMBING TEST ONLY — NOT A SPEECH-RECOGNITION RESULT. DO NOT REPORT THESE RATES.
+# The 'service' was a local mock (127.0.0.1:3901) that ignores the audio and returns the fixed
+# string 'xsynthetic mock output' for every recording. This shows only that eval:asr reads the
+# 21-recording set, calls the service once per recording (21 requests logged by the mock),
+# and computes/prints pooled and per-recording WER/CER. ~100% WER is the expected outcome.
+################################################################################
+# ASR evaluation set: 21 recordings with a human transcription (of 21 entries with audio)
+# Reference = the entry's transcription with editorial "Answer: …" removed; transcription provenance: {"NOT_RECORDED":21}
+  FOLK_SONG       Ka nilugdang iyan on usab paibabow                145 words  228 s
+  FOLK_SONG       Kapoit to Kanak Kahimtang                          97 words  142 s
+  FOLK_SONG       Kasaysayan tu Katribuhan                          128 words  141 s
+  FOLK_SONG       Opaw on tu Kabubunganan                           114 words  138 s
+  ORAL_LITERATURE Anino (Shadow)                                      4 words  10 s
+  ORAL_LITERATURE Batong (Beans)                                     11 words  10 s
+  ORAL_LITERATURE Damgo (Dream)                                      11 words  10 s
+  ORAL_LITERATURE Diwata duun tu wuhig (The Fairy of the Stream)    142 words  56 s
+  ORAL_LITERATURE Gitanom na tabako (Planted Tobacco)                11 words  9 s
+  ORAL_LITERATURE Kahayag (Light)                                    12 words  11 s
+  ORAL_LITERATURE Kan isda diya tu sapa (The Fish in the Stream)     89 words  34 s
+  ORAL_LITERATURE Lubi (Coconut)                                      6 words  9 s
+  ORAL_LITERATURE Panultihon (Attitude matters most)                 13 words  7 s
+  ORAL_LITERATURE Panultihon (Change your life)                       8 words  5 s
+  ORAL_LITERATURE Panultihon (Life is hard)                          25 words  10 s
+  ORAL_LITERATURE Panultihon (Peace and cure loneliness)             11 words  7 s
+  ORAL_LITERATURE Panultihon (Trust slowly)                          12 words  7 s
+  ORAL_LITERATURE Tagbanwa tu Batasan (The Fairy of Misfortune)     165 words  76 s
+  ORAL_LITERATURE Tubo (Sugar Cane)                                   8 words  8 s
+  ORAL_LITERATURE Uling (Charcoal)                                    7 words  8 s
+  ORAL_LITERATURE Yumad diya tu bubungan (The Mountain Native)       67 words  32 s
+
+# Service: http://127.0.0.1:3901  model: MOCK  run: 2026-12-04T08:30:54.489Z
+
+# Pooled over 21 recordings: WER 100.0% (S 63, D 1023, I 0, 1086 reference words)  CER 95.6%
+#   FOLK_SONG: WER 100.0%  CER 97.3%  (4 recordings)
+#   ORAL_LITERATURE: WER 100.0%  CER 94.2%  (17 recordings)
+
+# Per recording (WER / CER), then the recogniser output
+  Ka nilugdang iyan on usab paibabow                100.0%   97.7%  | xsynthetic mock output
+  Kapoit to Kanak Kahimtang                         100.0%   96.3%  | xsynthetic mock output
+  Kasaysayan tu Katribuhan                          100.0%   97.6%  | xsynthetic mock output
+  Opaw on tu Kabubunganan                           100.0%   97.0%  | xsynthetic mock output
+  Anino (Shadow)                                    100.0%   85.2%  | xsynthetic mock output
+  Batong (Beans)                                    100.0%   85.0%  | xsynthetic mock output
+  Damgo (Dream)                                     100.0%   80.7%  | xsynthetic mock output
+  Diwata duun tu wuhig (The Fairy of the Stream)    100.0%   97.3%  | xsynthetic mock output
+  Gitanom na tabako (Planted Tobacco)               100.0%   84.3%  | xsynthetic mock output
+  Kahayag (Light)                                   100.0%   84.6%  | xsynthetic mock output
+  Kan isda diya tu sapa (The Fish in the Stream)    100.0%   96.1%  | xsynthetic mock output
+  Lubi (Coconut)                                    100.0%   83.3%  | xsynthetic mock output
+  Panultihon (Attitude matters most)                100.0%   87.5%  | xsynthetic mock output
+  Panultihon (Change your life)                     100.0%   79.5%  | xsynthetic mock output
+  Panultihon (Life is hard)                         100.0%   89.9%  | xsynthetic mock output
+  Panultihon (Peace and cure loneliness)            100.0%   86.0%  | xsynthetic mock output
+  Panultihon (Trust slowly)                         100.0%   87.1%  | xsynthetic mock output
+  Tagbanwa tu Batasan (The Fairy of Misfortune)     100.0%   97.7%  | xsynthetic mock output
+  Tubo (Sugar Cane)                                 100.0%   83.7%  | xsynthetic mock output
+  Uling (Charcoal)                                  100.0%   83.8%  | xsynthetic mock output
+  Yumad diya tu bubungan (The Mountain Native)      100.0%   95.2%  | xsynthetic mock output
+
+# Mock service log
+[mock] listening
+[mock] POST /transcribe language=msm audio=1795094355965-7qv042.mp3
+[mock] POST /transcribe language=msm audio=1795092669543-sqifu6.mp3
+[mock] POST /transcribe language=msm audio=1795094104062-3a5rku.mp3
+[mock] POST /transcribe language=msm audio=1795085384257-iinvuq.mp3
+[mock] POST /transcribe language=msm audio=1795092006419-tur32o.mp3
+[mock] POST /transcribe language=msm audio=1795092197213-x8nzd6.mp3
+[mock] POST /transcribe language=msm audio=1795092037534-95vjhq.mp3
+[mock] POST /transcribe language=msm audio=1795092314208-5o5whi.mp3
+[mock] POST /transcribe language=msm audio=1795092170329-p2q3j5.mp3
+[mock] POST /transcribe language=msm audio=1795091828564-cztqcf.mp3
+[mock] POST /transcribe language=msm audio=1795099308843-20r1q1.m4a
+[mock] POST /transcribe language=msm audio=1795092087760-jm34gg.mp3
+[mock] POST /transcribe language=msm audio=1795098873689-zu123j.mp3
+[mock] POST /transcribe language=msm audio=1795098902007-zhq5gc.mp3
+[mock] POST /transcribe language=msm audio=1795099063022-t01hwb.mp3
+[mock] POST /transcribe language=msm audio=1795099192576-7a2nc5.m4a
+[mock] POST /transcribe language=msm audio=1795099031481-5hp2eg.mp3
+[mock] POST /transcribe language=msm audio=1795092252148-tikri3.mp3
+[mock] POST /transcribe language=msm audio=1795092125341-30dhht.mp3
+[mock] POST /transcribe language=msm audio=1795091961778-cdf6my.mp3
+[mock] POST /transcribe language=msm audio=1795092286876-z2ling.mp3

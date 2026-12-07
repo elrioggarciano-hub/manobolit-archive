@@ -1,0 +1,43 @@
+# npm run scan:vocabulary (re-scan after the duplicate-hint fix) — 2026-12-04T06:48Z
+Scan finished in 7.6 s (Bible attestation check: on)
+{
+  "sourcesScanned": 22,
+  "totalWords": 1297,
+  "knownWords": 524,
+  "candidateForms": 406,
+  "created": 0,
+  "updated": 406
+}
+
+Queue
+  total rows: 406
+  PENDING: 406
+  attested in the Bible corpus: 110
+  with possible-duplicate hints: 116
+
+Most frequent candidates (occurrences / sources / Bible / duplicate hints)
+  nu                  42  11  yes  no(SPELLING_VARIANT)
+  pig                 21   9   -   
+  SI                  15   7  yes  
+  soe                 15   4   -   
+  pag                 13   6   -   
+  no                  11   4  yes  nu(SPELLING_VARIANT)
+  din                 10   4  yes  
+  ko                  10   6  yes  
+  mgo                 10   5  yes  
+  Man                  9   2  yes  
+  Mga                  9   3   -   
+  Kay                  7   4  yes  
+  Kuna                 7   5   -   kunag(SIMILAR_SPELLING), kunad(SIMILAR_SPELLING)
+  diyat                6   2   -   diya(SIMILAR_SPELLING), diya(SIMILAR_SPELLING)
+  iyan                 6   5  yes  
+  iyo                  6   3   -   iyu(SPELLING_VARIANT)
+  Miduun               6   3   -   
+  Tig                  6   3   -   
+  Juan                 5   1  yes  
+  katuigan             5   2  yes  
+  kunag                5   5   -   kuna(SIMILAR_SPELLING), kunad(SIMILAR_SPELLING)
+  likat                5   3  yes  
+  mang                 5   1   -   
+  na                   5   4  yes  
+  naka                 5   4   -   

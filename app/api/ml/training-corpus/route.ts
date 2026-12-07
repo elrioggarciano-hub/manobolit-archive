@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
 import { validateTrainingDocInput } from '@/lib/classification/corpusStore'
@@ -54,6 +55,7 @@ export async function POST(request: NextRequest) {
       },
     })
     await ensureActiveModels(true)
+    await recordAudit({ action: 'CREATE', entityType: 'TrainingCorpusDocument', entityId: doc.id, summary: `Added training document ${doc.id} (${doc.genre}, ${doc.source})`, after: doc })
     return NextResponse.json({ doc: { ...doc, themes: JSON.parse(doc.themes) } }, { status: 201 })
   } catch (error) {
     console.error('POST /api/ml/training-corpus error:', error)

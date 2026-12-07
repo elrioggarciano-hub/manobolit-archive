@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
 
@@ -122,6 +123,7 @@ export async function POST(request: NextRequest) {
         version: customVersion,
       },
     })
+    await recordAudit({ action: 'UPDATE', entityType: 'SystemManual', entityId: saved.id, summary: `Uploaded user manual ${saved.fileName} (v${saved.version})` })
 
     const metadata = {
       fileName: saved.fileName,

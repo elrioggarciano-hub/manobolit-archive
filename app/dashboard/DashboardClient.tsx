@@ -36,6 +36,18 @@ export interface AccuracyMetrics {
   answeredAccuracy?: number
   rulesOnlyAccuracy?: number
   mlOnlyAccuracy?: number
+  /** Stricter saved evaluation (EvaluationRun): production rules with the held-out entry's own keywords removed */
+  strict?: StrictEstimate | null
+}
+
+export interface StrictEstimate {
+  runId: string
+  date: string
+  n: number
+  hybrid?: number
+  rulesOnly?: number
+  mlOnly?: number
+  coverage?: number
 }
 
 export interface ExportRecord {
@@ -728,7 +740,7 @@ export default function DashboardClient({
                       fontFamily: "'Playfair Display', Georgia, serif"
                     }}
                   >
-                    System Accuracy
+                    Accuracy on the Archive Entries
                   </h3>
                   <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 500, letterSpacing: '0.02em' }}>
                     {accuracyMetrics?.method || 'Not evaluated yet — upload a model trained in the Colab notebook'}
@@ -756,7 +768,7 @@ export default function DashboardClient({
                     />
                   </svg>
                   {/* Gauge value overlays */}
-                  <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', alignItems: 'center', transform: 'translateY(5px)' }}>
+                  <div style={{ position: 'absolute', top: '28px', left: 0, right: 0, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                     <span
                       style={{
                         fontSize: '34px',
@@ -772,19 +784,20 @@ export default function DashboardClient({
                         </>
                       ) : '—'}
                     </span>
-                    <span
-                      style={{
-                        fontSize: '9px',
-                        fontWeight: 800,
-                        color: 'var(--text-muted)',
-                        letterSpacing: '0.08em',
-                        marginTop: '4px',
-                        fontFamily: 'Inter, sans-serif'
-                      }}
-                    >
-                      {accuracyMetrics ? `LOOCV, N=${accuracyMetrics.sampleSize}` : 'NOT EVALUATED'}
-                    </span>
                   </div>
+                  {/* Below the arch (not inside it), so the longer label does not run into the marker */}
+                  <span
+                    style={{
+                      fontSize: '9px',
+                      fontWeight: 800,
+                      color: 'var(--text-muted)',
+                      letterSpacing: '0.08em',
+                      marginTop: '6px',
+                      fontFamily: 'Inter, sans-serif'
+                    }}
+                  >
+                    {accuracyMetrics ? `IN-SAMPLE · LOOCV, N=${accuracyMetrics.sampleSize}` : 'NOT EVALUATED'}
+                  </span>
                 </div>
 
                 <hr style={{ border: 'none', borderTop: '1px solid #f1f5f9', margin: '12px 0 8px 0' }} />
@@ -808,8 +821,8 @@ export default function DashboardClient({
                     <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>{accuracyMetrics?.trainedSamples ?? '—'}</span>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', fontWeight: 500 }}>
-                    <span style={{ color: 'var(--text-primary)' }}>Vocabulary Size</span>
-                    <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>{accuracyMetrics?.vocabularySize ?? '—'}</span>
+                    <span style={{ color: 'var(--text-primary)' }} title="Character 3–5-grams and words used by the model as features. Not a count of Manobo words.">Model features (not words)</span>
+                    <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>{accuracyMetrics?.vocabularySize?.toLocaleString('en-US') ?? '—'}</span>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-muted)' }}>
                     <span>Last Retrained</span>
@@ -817,14 +830,24 @@ export default function DashboardClient({
                       {accuracyMetrics?.lastRetrainTime ? new Date(accuracyMetrics.lastRetrainTime).toLocaleDateString() : '—'}
                     </span>
                   </div>
-                  <div style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '4px', fontStyle: 'italic' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px', fontStyle: 'italic', lineHeight: 1.5 }}>
                     {accuracyMetrics ? (
                       <>
-                        Out-of-sample Leave-One-Out Cross-Validation (LOOCV, N={accuracyMetrics.sampleSize}) on human-verified archive entries.
+                        Leave-one-out cross-validation on the {accuracyMetrics.sampleSize} verified archive entries, computed when the model was trained.
+                        {' '}<strong>Not an independent test:</strong> the rule keywords, the rule weight and the threshold were set using these same entries, so these figures are optimistic.
                         {accuracyMetrics.rulesOnlyAccuracy !== undefined && accuracyMetrics.mlOnlyAccuracy !== undefined &&
-                          ` Rules alone: ${(accuracyMetrics.rulesOnlyAccuracy * 100).toFixed(1)}% · ML alone: ${(accuracyMetrics.mlOnlyAccuracy * 100).toFixed(1)}%.`}
+                          ` On the same basis: rules alone ${(accuracyMetrics.rulesOnlyAccuracy * 100).toFixed(1)}% · ML alone ${(accuracyMetrics.mlOnlyAccuracy * 100).toFixed(1)}%.`}
                         {accuracyMetrics.coverage !== undefined && accuracyMetrics.answeredAccuracy !== undefined &&
-                          ` When confident (${Math.round(accuracyMetrics.coverage * 100)}% of entries) it is right ${Math.round(accuracyMetrics.answeredAccuracy * 100)}% of the time; the rest go to human review.`}
+                          ` It answers ${Math.round(accuracyMetrics.coverage * 100)}% of the entries (the rest go to human review) and is right on ${Math.round(accuracyMetrics.answeredAccuracy * 100)}% of those.`}
+                        {accuracyMetrics.strict && accuracyMetrics.strict.hybrid !== undefined && (
+                          <span data-testid="dashboard-strict-estimate" style={{ display: 'block', marginTop: '6px', fontStyle: 'normal', color: 'var(--text-secondary)' }}>
+                            <strong>Stricter estimate</strong> (saved evaluation run {accuracyMetrics.strict.runId}, {accuracyMetrics.strict.date.slice(0, 10)}; keywords that occur only in the held-out entry removed):
+                            {` rules + ML ${(accuracyMetrics.strict.hybrid * 100).toFixed(1)}%`}
+                            {accuracyMetrics.strict.rulesOnly !== undefined && ` · rules alone ${(accuracyMetrics.strict.rulesOnly * 100).toFixed(1)}%`}
+                            {accuracyMetrics.strict.mlOnly !== undefined && ` · ML alone ${(accuracyMetrics.strict.mlOnly * 100).toFixed(1)}%`}
+                            {`. Still the same ${accuracyMetrics.strict.n} entries; no independent test set exists yet.`}
+                          </span>
+                        )}
                       </>
                     ) : 'No evaluation has been recorded yet.'}
                   </div>

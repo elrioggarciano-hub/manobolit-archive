@@ -1,0 +1,10 @@
+Translation pipeline tests
+  PASS T1 exact verified phrase → VERIFIED_PHRASE, coverage 100%
+  PASS T2 phrase + unknown word → phrase counted once, unknown word listed
+  PASS T3 known single words → LEXICON hits, coverage 100% but not a verified phrase
+  PASS T4 unknown words only → coverage 0, quality NONE, all listed
+  PASS T5 invariant on every phrase in every direction: translated + untranslated = total, coverage ≤ 1
+  PASS T6 multiple sentences keep punctuation; repeated phrase matched twice
+  PASS T7 normalisation folds stress marks and case (Kapoít → kapoit)
+  PASS T8 a stored riddle answer ("Answer: …") is not output, and the English side still matches typed input
+8 translation tests passed

@@ -1,5 +1,5 @@
 import { ClassificationRule } from './rules'
-import { classifyHybrid, AlgorithmMode, HybridClassificationResult, InjectableModels } from './hybrid'
+import { classifyHybrid, AlgorithmMode, HybridClassificationResult, InjectableModels, ThemeResult } from './hybrid'
 import { normalizeText as baseNormalize } from './tokenizer'
 import { cleanClassificationText } from './textCleaning'
 
@@ -22,11 +22,7 @@ export interface ClassificationResult {
     allScores: { genre: string; confidence: number }[]
     isUnclassified?: boolean
   }
-  themes: {
-    value: string
-    confidence: number
-    ruleId: string
-  }[]
+  themes: ThemeResult[]
   location: {
     value: string
     confidence: number
@@ -79,10 +75,9 @@ export function classifyEntry(
   let locationInput: string | undefined
 
   if (typeof input === 'object' && input !== null) {
+    // Titles are NOT classified (they were written by the collectors and some contain genre words);
+    // this matches the training/evaluation text (extractEntryText 'both') and the policy above.
     const rawJoined = [
-      input.title,
-      input.manoboTitle,
-      input.englishTitle,
       input.transcription,
       input.translation,
       additionalContext,

@@ -1,0 +1,54 @@
+# Phase 5 live API checks against the dev server (GEMINI_API_KEY empty, ASR_URL unset) — 2026-12-04T16:32:07+08:00
+# All requests are rejected before any database write; no entry is modified.
+
+## L1 GET /api/ml/transcribe without a session → 401
+HTTP 401
+{"error":"Unauthorized"}
+
+## L2 GET /api/ml/transcribe as admin → configured:false with the reason
+HTTP 200
+{"configured":false,"reason":"No speech-recognition model for Agusan Manobo is configured. Meta MMS lists Agusan Manobo (msm) for language identification only, not for transcription. Transcribe the recording manually."}
+
+## L3 POST /api/ml/transcribe with an outside URL → 400
+HTTP 400
+{"error":"Only recordings stored in the archive's audio bucket can be transcribed"}
+
+## L4 POST /api/ml/transcribe with an archive recording but no ASR configured → 501
+HTTP 501
+{"error":"No speech-recognition model for Agusan Manobo is configured. Meta MMS lists Agusan Manobo (msm) for language identification only, not for transcription. Transcribe the recording manually."}
+
+## L5 POST /api/ml/transcribe without a session → 401
+HTTP 401
+{"error":"Unauthorized: Action requires authenticated reviewer session"}
+
+## L6 PUT /api/entries/<nonexistent> with MANUAL_FROM_RECORDING and no name → 400 (validated before any lookup)
+HTTP 400
+{"error":"Name the person who transcribed or reviewed the transcription"}
+
+## L7 PUT /api/entries/<nonexistent> with a source but no transcription → 400
+HTTP 400
+{"error":"A transcription source was given but the transcription is empty"}
+
+## L8 PUT /api/entries/<nonexistent> with valid provenance → passes validation, 404 (nothing written)
+HTTP 404
+{"error":"Entry not found"}
+
+## L9 POST /api/entries with an unknown source → 400 before creating anything
+HTTP 400
+{"error":"transcriptionSource must be one of SOURCE_DOCUMENT, MANUAL_FROM_RECORDING, AUTOMATIC_REVIEWED, AUTOMATIC_DRAFT"}
+
+## L10 GET /api/entries/<a real id> returns the new provenance fields (read only)
+HTTP 200 — fields from the response:
+"title":"Kahayag (Light)"
+"transcriptionSource":null
+"transcribedBy":null
+"transcribedAt":null
+"transcriptionNotes":null
+
+# Not run live, on purpose:
+#  - Review POST → 409 for an AUTOMATIC_DRAFT transcription: no entry has that source, and creating a test
+#    entry would write to the production database. The rule is covered by unit test P3
+#    (transcription-tests.txt) and the route calls it before any write (app/api/review/route.ts:115-117).
+#  - POST /api/ml/transcribe with a service configured: it records an audit-log entry, which a mock
+#    service would pollute. The adapter is covered by unit tests A2/A3, and eval:asr exercised it over
+#    HTTP against a mock (asr-eval-plumbing-SYNTHETIC.txt).

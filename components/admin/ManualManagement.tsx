@@ -446,6 +446,7 @@ export default function ManualManagement() {
                       fontSize: '12px',
                     }}
                     placeholder="ManoboLit Archive — Official User Manual"
+                    aria-label="Manual title"
                   />
                 </div>
 
@@ -467,6 +468,7 @@ export default function ManualManagement() {
                       fontSize: '12px',
                     }}
                     placeholder="1.0"
+                    aria-label="Manual version"
                   />
                 </div>
               </div>
@@ -481,7 +483,7 @@ export default function ManualManagement() {
                   background: !selectedFile || uploading
                     ? 'var(--border-color)'
                     : 'linear-gradient(135deg, var(--primary-red, #8F000D), var(--primary-red-dark, #5c000a))',
-                  color: '#ffffff',
+                  color: !selectedFile || uploading ? 'var(--text-secondary)' : '#ffffff',
                   fontSize: '13px',
                   fontWeight: 700,
                   border: 'none',

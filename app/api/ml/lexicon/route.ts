@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
 import { validateLexiconRowInput, lexiconDataFromBody } from '@/lib/translation/lexicon'
@@ -36,6 +37,7 @@ export async function POST(request: NextRequest) {
       data: { ...lexiconDataFromBody(body), sortOrder: (last._max.sortOrder ?? 0) + 1 },
     })
     invalidateLexiconCache()
+    await recordAudit({ action: 'CREATE', entityType: 'LexiconEntry', entityId: row.id, summary: `Added lexicon ${row.kind} "${row.manobo}"`, after: row })
     return NextResponse.json({ row }, { status: 201 })
   } catch (error) {
     console.error('POST /api/ml/lexicon error:', error)

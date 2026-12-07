@@ -131,13 +131,13 @@ export default function TrainedModelManagement() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '28px' }}>
       <div style={{ ...card, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-        <div style={{ maxWidth: '680px' }}>
+        <div style={{ maxWidth: '680px', minWidth: 0 }}>
           <h2 style={{ margin: 0, fontSize: '18px', color: 'var(--text-primary)' }}>🧪 Trained Model (Genre Classifier)</h2>
           <p style={{ margin: '6px 0 0', fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
             The model <b>retrains automatically</b> whenever the human-verified entries change (an entry is verified or
             corrected in the Review Queue, or a verified entry is edited, deleted or imported). Each new model is evaluated
             with leave-one-out cross-validation and becomes active only if it beats the majority-class baseline. You can
-            still train in <code>notebooks/ManoboLit_Genre_Classifier_Trainer.ipynb</code> (same algorithm) and upload the
+            still train in <code style={{ overflowWrap: 'anywhere' }}>notebooks/ManoboLit_Genre_Classifier_Trainer.ipynb</code> (same algorithm) and upload the
             model file here.
           </p>
         </div>

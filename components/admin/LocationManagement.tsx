@@ -176,7 +176,7 @@ export default function LocationManagement() {
                   <td style={{ padding: '9px 12px' }}>{l.sourceUrl ? <a href={l.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--brand-accent)' }}>PhilAtlas</a> : '—'}</td>
                   <td style={{ padding: '9px 12px', whiteSpace: 'nowrap', textAlign: 'right' }}>
                     <button type="button" style={ghost} onClick={() => setForm({ id: l.id, barangay: l.barangay, aliases: l.aliases.join(', '), municipality: l.municipality, province: l.province, lat: String(l.lat), lng: String(l.lng), sourceUrl: l.sourceUrl || '' })}>Edit</button>{' '}
-                    <button type="button" style={{ ...ghost, color: '#ef4444' }} onClick={() => remove(l)}>Remove</button>
+                    <button type="button" style={{ ...ghost, color: 'color-mix(in srgb, #ef4444 55%, var(--text-primary))' }} onClick={() => remove(l)}>Remove</button>
                   </td>
                 </tr>
               ))}

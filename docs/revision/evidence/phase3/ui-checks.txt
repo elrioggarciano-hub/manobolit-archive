@@ -1,0 +1,36 @@
+U1 Classification entry: Anino (Shadow)
+U1 DecisionDetails: {
+ "sections": [
+  "SCORE CARD",
+  "MATCHED RULE TERMS IN THE TEXT",
+  "LOCATION",
+  "WHY THESE THEMES"
+ ],
+ "formula": "final = 0.5 × rule score + 0.5 × ML score",
+ "table": "Genre | Rule score | ML score | 0.5 × rule | 0.5 × ML | Final",
+ "rows": 4,
+ "marks": 0,
+ "location": "Brgy. San Andres, Bunawan, Agusan del Sur — Recorded with the entry. Recorded with the entry by the researcher (no place is named in the text).",
+ "decisionLine": "Unclassified — No genre reached the minimum score; the entry is sent to a human reviewer. Highest score: Riddle (Tigmo) (33.1%)."
+}
+U2 Collapse hides score card: true
+U2 Expand shows score card again: true
+   (rules tab opened after 2 click(s))
+U3 Keyword repository (genre rules, default filter): {"shown":"444 terms shown","summary":"904 terms in rules (444 genre, 460 theme) | Language: manobo 85 · english 105 · bisaya 0 · unspecified 714 | Provenance: from the framework literature 0 · discovered from archive entries 0 · added by an administrator 0 · not recorded 904 | Genre terms used in production: 336; of these, found only in entries of their own genre: 42 (strict profile: 36)"}
+U4 Filter "only in its own genre" + "used in production": 42 terms shown
+U5 Citation/notes editor opened (nothing saved): true
+U6 Evaluation history: {"count":"8 runs","first":"GENRE · NESTED_CV · rules: framework-only-legacy8"}
+U7 Run detail: {"head":"true \\ predicted | FOLKTALE | PROVERB | RIDDLE | SONG","rows":["FOLKTALE 3 0 0 1","PROVERB 0 5 0 0","RIDDLE 0 1 7 0","SONG 0 0 0 5"],"predLine":"Predictions (20 correct, 2 wrong, 0 abstained)","system":"HYBRID_NESTED"}
+Browser errors: console: Failed to load resource: the server responded with a status of 404 (Not Found)
+  console: Warning: Extra attributes from the server: %s%s data-theme 
+  console: Warning: Extra attributes from the server: %s%s data-theme 
+
+# Notes (2026-12-04)
+# - Headless Chrome (system install), dev server on :3100 with GEMINI_API_KEY empty; admin session cookie created with lib/auth/session.createSessionToken().
+# - U5 only opens the citation editor; nothing was saved. No data was changed by this check.
+# - Browser messages are pre-existing: /favicon.ico returns 404 (no favicon in public/), and the 'data-theme' hydration
+#   warning comes from the inline theme script in app/layout.tsx (committed code, not changed in this revision).
+# - The first run failed at U3 because the dev server had been started before 'prisma generate' added RuleTerm
+#   (prisma.ruleTerm undefined → HTTP 500). After restarting the dev server: /api/ml/rules/terms 200, /api/ml/evaluations 200,
+#   both 401 without a session; /api/ml/evaluations/<unknown id> 404. Production builds run prisma generate, so this was dev-only.
+# - Screenshots: ui-decision-details.png, ui-keyword-repository.png, ui-evaluation-history.png

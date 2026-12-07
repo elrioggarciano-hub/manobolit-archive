@@ -90,13 +90,13 @@ export default function AboutClient() {
                     fontSize: '52px',
                     fontWeight: 400,
                     fontFamily: 'Cormorant Garamond, Georgia, serif',
-                    color: '#f1b80d',
+                    color: 'color-mix(in srgb, #f1b80d 50%, var(--text-primary))',
                     lineHeight: 1,
                     marginBottom: '4px',
                   }}>
                     05
                   </div>
-                  <div style={{ fontSize: '11px', fontWeight: 700, color: '#f1b80d', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                  <div style={{ fontSize: '11px', fontWeight: 700, color: 'color-mix(in srgb, #f1b80d 50%, var(--text-primary))', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                     {t('about_folk_songs')}
                   </div>
                 </div>

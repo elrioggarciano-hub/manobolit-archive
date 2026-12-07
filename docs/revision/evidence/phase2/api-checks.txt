@@ -1,0 +1,31 @@
+# Phase 2 API checks against a local dev server (next dev, live database) — 2026-12-04T06:50Z
+# The admin cookie is minted locally with lib/auth/session.createSessionToken(); it is not recorded here.
+
+A1 GET /api/ml/vocabulary without login → 401  (expect 401)
+A2 GET /api/ml/audit without login → 401  (expect 401)
+A3 PATCH /api/ml/vocabulary/x without login → 401  (expect 401)
+A4 GET /api/ml/vocabulary?status=PENDING&pageSize=5 (admin) → 200
+   total 406 counts {"PENDING":406} | first page: nu ×42, pig ×21, SI ×15, soe ×15, pag ×13
+A5 GET ...?duplicates=1&attested=1 (admin) → 200
+   total 38 | first page: nu [no:SPELLING_VARIANT], no [nu:SPELLING_VARIANT], su [so:SPELLING_VARIANT], Batasan [batadan:SIMILAR_SPELLING], Dan [daan:SPELLING_VARIANT]
+A6 GET ...?q=juan (admin, search) → 200
+   total 46 | pig, SI, din, ko, Kuna, diyat, Miduun, Juan, likat, mang, naka, ni, su, nug, pero, ad, at, batadan, Dan, gusto, kado, Piro, pudot, tapos, trabaho
+A7 GET /api/ml/vocabulary/stats (public) → 200
+   lexicon {"wordRows":266,"distinctWordForms":198} | baseline266 {"rows":266,"distinctForms":198} | reviewedAdditions 0 | queue {"pending":406,"approved":0,"rejected":0}
+A8 PATCH /api/ml/vocabulary/does-not-exist APPROVE (admin) → 404  (expect 404; nothing written)
+A9 PATCH APPROVE a pending word with no translation or definition (admin) → 400  (expect 400; nothing written)
+   message: Give at least an English or Bisaya translation, or a definition, before approving.
+A10 PATCH unknown action MERGE (admin) → 400  (expect 400 — there is no merge action)
+A11 POST /api/ml/vocabulary unknown action (admin) → 400  (expect 400)
+A12 POST /api/ml/vocabulary {action:'scan'} (admin, all entries; same as the Scan button) → 200
+   summary {"sourcesScanned":22,"totalWords":1297,"knownWords":524,"candidateForms":406,"created":0,"updated":406}
+A13 GET /api/ml/vocabulary/stats after scans (queue must still be 406 pending, lexicon unchanged) → 200
+   lexicon {"wordRows":266,"distinctWordForms":198} | queue {"pending":406,"approved":0,"rejected":0}
+A14 GET /api/ml/audit (admin) → 200
+   total 4 | types [{"entityType":"PendingVocabulary","count":4}]
+    2026-12-04T06:50:39.800Z SCAN PendingVocabulary by admin - Scanned 22 entries: 1297 words, 406 not in the lexicon (0 new, 406 updated)
+    2026-12-04T06:50:02.805Z SCAN PendingVocabulary by admin - Scanned 22 entries: 1297 words, 406 not in the lexicon (0 new, 406 updated)
+    2026-12-04T06:48:49.437Z SCAN PendingVocabulary by script - Archive vocabulary scan (script): 0 new, 406 updated
+    2026-12-04T06:48:17.348Z SCAN PendingVocabulary by script - Archive vocabulary scan (script): 406 new, 0 updated
+A15 GET /api/ml/audit?action=SCAN (admin, filter) → 200
+   total 4

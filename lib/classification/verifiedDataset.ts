@@ -7,6 +7,7 @@ import { computeContentHash } from './contentHash'
 import { ensureActiveModels } from './retrain'
 import { classifyHybrid } from './hybrid'
 import { extractEntryText } from './evaluation'
+import { deriveActiveGenres } from './trainingCorpus'
 
 export interface VerifiedRecord {
   id: string
@@ -37,6 +38,12 @@ export async function loadVerifiedDataset(): Promise<{ dataset: VerifiedRecord[]
   const { rules } = await ensureActiveModels()
   const dataset: VerifiedRecord[] = []
   let excludedMismatched = 0
+  // Rule scores are softmax-normalised over the genres that have verified data — the same genre list
+  // /api/classify uses — so the evaluated blend is the blend users get. (Before 2026-12-04 the fallback
+  // corpus's 8 genres were used here; see docs/revision/03-phase3-progress.md.)
+  const genres = deriveActiveGenres(
+    entries.filter(e => e.verifiedContentHash && e.verifiedContentHash === computeContentHash(e)).map(e => e.verifiedGenre || e.genre)
+  )
 
   for (const e of entries) {
     const currHash = computeContentHash(e)
@@ -56,7 +63,7 @@ export async function loadVerifiedDataset(): Promise<{ dataset: VerifiedRecord[]
       bisayaTranslation: e.bisayaTranslation,
       content: e.content,
       ruleScores: Object.fromEntries(
-        classifyHybrid(extractEntryText(e as any, 'both', true), 'ALL', 'RULE_BASED', { rules, rulesProfile: 'framework-only' })
+        classifyHybrid(extractEntryText(e as any, 'both', true), 'ALL', 'RULE_BASED', { rules, rulesProfile: 'framework-only', genres })
           .genre.allScores.map(s => [s.genre, s.confidence])
       ),
       verifiedGenre: e.verifiedGenre || e.genre,

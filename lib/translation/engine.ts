@@ -1,5 +1,7 @@
 import { prisma } from '@/lib/database/prisma'
-import { TranslationLang, TranslationResult, MatchedPhrase } from './types'
+import { TranslationLang, TranslationResult } from './types'
+import { runTranslationPipeline } from './pipeline'
+import { normalizeToken } from '../text/normalize'
 import { translateText } from './fallback'
 import { validateTextWithWebonary, lookupWebonaryTranslation } from './webonaryValidator'
 import { getLexicon } from './lexiconStore'
@@ -131,144 +133,77 @@ export async function translateTextDynamic(
       const sourceField = LANG_FIELD[sourceLang]
       const targetField = LANG_FIELD[targetLang]
 
-      const matchedPhrases: MatchedPhrase[] = []
-      const words = cleanedInput.split(/\s+/)
-      let matchedCount = 0
-      let learnedCount = 0
-      let textToProcess = cleanedInput
-
-      // Separate into multi-word phrases and single-word lexicon
-      const phrases = dbEntries
-        .filter((e) => {
-          const s = (e[sourceField] || '').trim()
-          return s.length > 0 && (s.includes(' ') || e.category === 'PHRASE' || e.category === 'SENTENCE')
-        })
-        .sort((a, b) => (b[sourceField] || '').length - (a[sourceField] || '').length)
-
-      let exactFullMatch = false
-      for (const phrase of phrases) {
-        const sourcePhrase = (phrase[sourceField] || '').trim()
-        const targetPhrase = (phrase[targetField] || '').trim()
-        if (!sourcePhrase || !targetPhrase) continue
-
-        if (sourcePhrase.toLowerCase() === cleanedInput.toLowerCase()) {
-          exactFullMatch = true
-        }
-
-        const regex = new RegExp(`\\b${sourcePhrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'gi')
-        if (regex.test(textToProcess)) {
-          matchedPhrases.push({
-            original: sourcePhrase,
-            translated: targetPhrase,
-            verseRef: phrase.sourceRef || 'Agusan Manobo Corpus (Supabase Database)',
-            sourceCorpus: 'BIBLE_CORPUS',
+      // Verified multi-word phrases/sentences: the parallel corpus plus the lexicon's phrase rows
+      const phrases = [
+        ...dbEntries
+          .filter(e => {
+            const src = (e[sourceField] || '').trim()
+            return src.length > 0 && (src.includes(' ') || e.category === 'PHRASE' || e.category === 'SENTENCE')
           })
-          textToProcess = textToProcess.replace(regex, targetPhrase)
-          const phraseWordCount = sourcePhrase.split(/\s+/).length
-          matchedCount += phraseWordCount
-        }
+          .map(e => ({
+            source: e[sourceField],
+            target: e[targetField],
+            ref: e.sourceRef || 'Agusan Manobo Corpus (Supabase Database)',
+            corpus: 'BIBLE_CORPUS' as const,
+          })),
+        ...lex.phrases.map(p => ({ source: p[sourceField], target: p[targetField], ref: p.verseRef, corpus: 'BIBLE_CORPUS' as const })),
+      ]
+
+      // Single-word map: verified parallel corpus first, then the archive word list
+      const wordMap = new Map<string, { target: string; ref?: string }>()
+      for (const e of dbEntries) {
+        const src = (e[sourceField] || '').trim()
+        const tgt = (e[targetField] || '').trim()
+        if (!src || !tgt || src.includes(' ')) continue
+        const key = normalizeToken(src)
+        if (key && !wordMap.has(key)) wordMap.set(key, { target: tgt, ref: e.sourceRef || undefined })
+      }
+      for (const w of lex.words) {
+        const key = normalizeToken(w[sourceField] || '')
+        const tgt = w[targetField]
+        if (key && tgt && !wordMap.has(key)) wordMap.set(key, { target: tgt, ref: 'ManoboLit Archive Lexicon' })
       }
 
-      // If full input was an exact match in the corpus database, return immediately
-      if (exactFullMatch && matchedPhrases.length > 0) {
-        const manoboTextToValidate = sourceLang === 'msm' ? cleanedInput : (targetLang === 'msm' ? textToProcess : '')
-        return {
-          translatedText: textToProcess,
-          confidence: 1.0, // the whole input is a verified corpus phrase
-          sourceLang,
-          targetLang,
-          matchedPhrases,
-          matchedWordsCount: words.length,
-          totalWordsCount: words.length,
-          corpusSource: 'Supabase PostgreSQL Parallel Corpus (Agusan Manobo)',
-          engineType: 'DATABASE_DYNAMIC',
-          webonaryValidation: manoboTextToValidate ? validateTextWithWebonary(manoboTextToValidate, lex, 'msm') : undefined,
-        }
-      }
-
-      // Lexicon map for individual word lookup
-      const lexiconMap = new Map<string, { target: string; sourceRef?: string }>()
-      for (const entry of dbEntries) {
-        const sourceWord = (entry[sourceField] || '').trim().toLowerCase()
-        const targetWord = (entry[targetField] || '').trim()
-        if (sourceWord && targetWord && !sourceWord.includes(' ')) {
-          lexiconMap.set(sourceWord, { target: targetWord, sourceRef: entry.sourceRef || undefined })
-        }
-      }
-
-      const processedTokens = textToProcess.split(/(\s+|[.,!?;:]+)/).map((token) => {
-        const cleanToken = token.toLowerCase().replace(/[^a-z0-9-]/g, '')
-        if (!cleanToken) return token
-
-        // Primary: database corpus (archive lexicon & SIL Webonary entries stored in PostgreSQL)
-        if (lexiconMap.has(cleanToken)) {
-          matchedCount++
-          const item = lexiconMap.get(cleanToken)!
-          matchedPhrases.push({
-            original: token,
-            translated: item.target,
-            verseRef: item.sourceRef || 'Agusan Manobo Corpus (Database)',
-            sourceCorpus: 'BIBLE_CORPUS',
-          })
-          if (token[0] === token[0].toUpperCase()) {
-            return item.target.charAt(0).toUpperCase() + item.target.slice(1)
+      const out = runTranslationPipeline(cleanedInput, {
+        phrases,
+        lookupWord: norm => {
+          const hit = wordMap.get(norm)
+          if (hit) return { target: hit.target, ref: hit.ref || 'Agusan Manobo Corpus (Database)', corpus: 'BIBLE_CORPUS', via: 'LEXICON' }
+          const web = lookupWebonaryTranslation(norm, sourceLang, targetLang, lex)
+          if (web) {
+            return {
+              target: web.translation,
+              ref: 'SIL International Webonary (ISO 639-3: msm)',
+              corpus: 'SIL_WEBONARY',
+              via: web.rootWord && web.rootWord.toLowerCase() !== norm ? 'MORPHOLOGY' : 'LEXICON',
+            }
           }
-          return item.target
-        }
-
-        // Secondary: Morphology check via Webonary validator
-        const webonaryMatch = lookupWebonaryTranslation(cleanToken, sourceLang, targetLang, lex)
-        if (webonaryMatch) {
-          matchedCount++
-          matchedPhrases.push({
-            original: token,
-            translated: webonaryMatch.translation,
-            verseRef: 'SIL International Webonary (ISO 639-3: msm)',
-            sourceCorpus: 'SIL_WEBONARY',
-          })
-          if (token[0] === token[0].toUpperCase()) {
-            return webonaryMatch.translation.charAt(0).toUpperCase() + webonaryMatch.translation.slice(1)
-          }
-          return webonaryMatch.translation
-        }
-
-        // Learned: IBM Model 1 alignment trained on verified archive texts (unverified, labelled)
-        const learned = learnedTranslation(learnedModels, sourceLang, targetLang, cleanToken)
-        if (learned) {
-          learnedCount++
-          matchedPhrases.push({
-            original: token,
-            translated: learned.target,
-            verseRef: `Learned from verified archive texts (p = ${learned.probability.toFixed(2)})`,
-            sourceCorpus: 'LEARNED_ALIGNMENT',
-            probability: learned.probability,
-          })
-          return learned.target
-        }
-
-        return token
+          return null
+        },
+        learned: norm => learnedTranslation(learnedModels, sourceLang, targetLang, norm),
       })
+      const c = out.coverage
 
-      const translatedText = processedTokens.join('')
-      const ratio = words.length > 0 ? Math.min(matchedCount / words.length, 1.0) : 0
-      // Honest coverage: share of input words found in the corpus/lexicon (no invented base score).
-      const confidence = Math.round(ratio * 100) / 100
-
-      const manoboTextToValidate = sourceLang === 'msm' ? cleanedInput : (targetLang === 'msm' ? translatedText : '')
+      const manoboTextToValidate = sourceLang === 'msm' ? cleanedInput : (targetLang === 'msm' ? out.translatedText : '')
       const webonaryValidation = manoboTextToValidate ? validateTextWithWebonary(manoboTextToValidate, lex, 'msm') : undefined
 
       return {
-        translatedText,
-        confidence,
+        translatedText: out.translatedText,
+        // Coverage of verified sources (each word counted once); not a measure of translation accuracy
+        confidence: c.coverage,
         sourceLang,
         targetLang,
-        matchedPhrases,
-        matchedWordsCount: matchedCount,
-        totalWordsCount: words.length,
+        matchedPhrases: out.matchedPhrases,
+        matchedWordsCount: c.translatedWords,
+        totalWordsCount: c.totalWords,
         corpusSource: 'Supabase PostgreSQL Parallel Corpus (Agusan Manobo)',
         engineType: 'DATABASE_DYNAMIC',
         webonaryValidation,
-        learnedWordsCount: learnedCount,
+        // same definitions as the fallback path (fallback.ts)
+        bibleWordsCount: out.matchedPhrases.filter(m => m.sourceCorpus === 'BIBLE_CORPUS' && m.kind !== 'PHRASE').length + c.phraseWords,
+        webonaryWordsCount: out.matchedPhrases.filter(m => m.sourceCorpus === 'SIL_WEBONARY').length,
+        learnedWordsCount: c.learnedSuggestionWords,
+        coverage: c,
       }
     }
   } catch (dbErr) {

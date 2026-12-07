@@ -1,0 +1,64 @@
+# Live-database checks of npm run import:vocabulary with a SYNTHETIC file (2026-12-04).
+# Rows with x-prefixed forms are invented; 'wuhig', 'nu' and 'wohig' are used only to test matching against
+# the real lexicon/queue, with TEST-ONLY glosses. Nothing was kept in the database (see the rollback counts).
+
+## 1. Missing source attribution is refused
+Cannot import:
+  source id: lower-case letters, digits and hyphens (e.g. "field-list-bunawan-2025")
+  citation: the full reference of the source is required
+  licence: state the licence or the permission obtained
+  importedBy: who is importing the list
+
+## 2. --dry-run
+File import-synthetic.csv (sha256 37a9f57e282648e4…): 8 rows. Source "test-synthetic-2026": SYNTHETIC TEST FILE - not a real source (pipeline check)
+Licence/permission: test only. Imported by: pipeline test. Mode: dry run
+
+Plan: {"NEW_PENDING":2,"ADD_TO_PENDING":1,"ADDITIONAL_SENSE":1,"ALREADY_IN_LEXICON":2,"ALREADY_DECIDED":0,"INVALID":2}
+  row    1  ALREADY_IN_LEXICON wuhig lexicon:  | water / Tubig | water / tubig  ← source gloss differs, compare manually
+  row    2  ADD_TO_PENDING     nu  hints: no (spelling_variant 0.5)
+  row    3  NEW_PENDING        xtestimporta  hints: xtestimportb (similar_spelling 0.92)
+  row    4  ADDITIONAL_SENSE   xtestimporta added to row 3 as another sense
+  row    5  NEW_PENDING        xtestimportb  hints: xtestimporta (similar_spelling 0.92)
+  row    6  INVALID            xtest phrase multi-word expression: the word queue takes single words (phrases need their own review)
+  row    7  INVALID            xtestnogloss no English, Bisaya or definition given
+  row    8  ALREADY_IN_LEXICON wohig lexicon:   ← source gloss differs, compare manually
+
+Dry run: nothing written.
+
+## 3. --rollback-test (writes inside a transaction, then rolls back)
+Inside the transaction: {
+  "created": 2,
+  "updated": 1,
+  "rowsCarryingSourceInsideTx": 3,
+  "sample": {
+    "word": "xtestimporta",
+    "proposedEnglish": "TEST-ONLY first sense",
+    "proposedBisaya": null,
+    "reviewNotes": "Imported from: SYNTHETIC TEST FILE - not a real source (pipeline check). Licence/permission: test only. Imported by pipeline test on 2026-12-04.",
+    "contexts": [
+      {
+        "sourceType": "IMPORT",
+        "sourceId": "test-synthetic-2026",
+        "sourceTitle": "SYNTHETIC TEST FILE - not a real source (pipeline check)",
+        "line": "xtestimporta (n): TEST-ONLY first sense [3]",
+        "count": 0
+      },
+      {
+        "sourceType": "IMPORT",
+        "sourceId": "test-synthetic-2026",
+        "sourceTitle": "SYNTHETIC TEST FILE - not a real source (pipeline check)",
+        "line": "xtestimporta (n): TEST-ONLY second sense [4]",
+        "count": 0
+      }
+    ],
+    "status": "PENDING"
+  }
+}
+After rollback: pending rows 406 → 406; rows carrying this source: 0
+
+
+## 4. --dry-run after improving how gloss-less spelling-variant rows are described (rows 1 and 8 only)
+#    (sections 2-3 above were produced before this wording change; the plan actions are unchanged)
+Plan: {"NEW_PENDING":2,"ADD_TO_PENDING":1,"ADDITIONAL_SENSE":1,"ALREADY_IN_LEXICON":2,"ALREADY_DECIDED":0,"INVALID":2}
+  row    1  ALREADY_IN_LEXICON wuhig lexicon: has the variant spelling wohig (no gloss) | water / Tubig | water / tubig  ← source gloss differs, compare manually
+  row    8  ALREADY_IN_LEXICON wohig lexicon: spelling variant of wuhig (no gloss)

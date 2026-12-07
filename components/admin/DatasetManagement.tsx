@@ -329,15 +329,15 @@ export default function DatasetManagement() {
               <span>Total Archive Records:</span>
               <strong>{summary?.totalRecords}</strong>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#10b981' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', color: 'color-mix(in srgb, #10b981 45%, var(--text-primary))' }}>
               <span>Human-Verified (Eligible for ML):</span>
               <strong>{summary?.totalVerified}</strong>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#f59e0b' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', color: 'color-mix(in srgb, #f59e0b 45%, var(--text-primary))' }}>
               <span>Pending Review:</span>
               <strong>{summary?.totalPending}</strong>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#a855f7' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', color: 'color-mix(in srgb, #a855f7 45%, var(--text-primary))' }}>
               <span>Uncertain (Flagged for Fieldwork):</span>
               <strong>{summary?.totalUncertain}</strong>
             </div>
@@ -358,7 +358,7 @@ export default function DatasetManagement() {
           <div style={{ marginTop: '12px', fontSize: '13px', lineHeight: '1.5' }}>
             {summary?.missingGenres && summary.missingGenres.length > 0 ? (
               <div>
-                <strong style={{ color: '#ef4444' }}>Missing Categories (0 verified samples):</strong>
+                <strong style={{ color: 'color-mix(in srgb, #ef4444 55%, var(--text-primary))' }}>Missing Categories (0 verified samples):</strong>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '6px' }}>
                   {summary.missingGenres.map((g: string) => (
                     <span
@@ -366,7 +366,7 @@ export default function DatasetManagement() {
                       style={{
                         padding: '2px 8px',
                         background: '#ef444422',
-                        color: '#ef4444',
+                        color: 'color-mix(in srgb, #ef4444 55%, var(--text-primary))',
                         borderRadius: '4px',
                         fontSize: '11px',
                         fontWeight: 700,
@@ -426,6 +426,7 @@ export default function DatasetManagement() {
         </p>
 
         <textarea
+          aria-label="Entries to import (JSON)"
           rows={4}
           value={importJson}
           onChange={e => setImportJson(e.target.value)}
@@ -501,7 +502,7 @@ export default function DatasetManagement() {
               }}
             >
               <div style={{ flex: 1, minWidth: '240px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                   <strong style={{ fontSize: '14px', color: 'var(--text-primary)' }}>{cat.title}</strong>
                   <span
                     style={{

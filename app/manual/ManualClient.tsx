@@ -387,7 +387,7 @@ export default function ManualClient({ initialRole }: Props) {
               }}
             >
               <span>ManoboLit Archive</span>
-              <span style={{ fontWeight: 400, color: '#9ca3af' }}>—</span>
+              <span aria-hidden="true" style={{ fontWeight: 400, color: '#9ca3af' }}>—</span>
               <span>User Manual</span>
             </h1>
             <p
@@ -555,10 +555,10 @@ export default function ManualClient({ initialRole }: Props) {
                 {topic.role === 'ADMIN' && (
                   <span
                     style={{
-                      fontSize: '9px',
+                      fontSize: '10px',
                       fontWeight: 800,
                       background: '#fee2e2',
-                      color: '#dc2626',
+                      color: '#991b1b',
                       padding: '1px 6px',
                       borderRadius: '4px',
                       letterSpacing: '0.04em',

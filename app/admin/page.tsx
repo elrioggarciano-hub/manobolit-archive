@@ -15,9 +15,17 @@ export default async function AdminPage() {
       province: true,
       yearCollected: true,
       createdAt: true,
+      audioFile: true,
+      audioDuration: true,
+      transcriptionSource: true,
+      reviewStatus: true,
     },
     orderBy: { createdAt: 'desc' },
   })
 
-  return <AdminClient initialEntries={entries} />
+  return (
+    <AdminClient
+      initialEntries={entries.map(({ audioFile, ...e }) => ({ ...e, hasRecording: !!audioFile }))}
+    />
+  )
 }

@@ -1,0 +1,26 @@
+# Phase 5 UI checks (Puppeteer, system Chrome, dev server on :3100, ASR_URL unset) — 2026-12-04T16:35:12+08:00
+# Entry used: "Kahayag (Light)" (11 s recording). Request interception blocked every write except the one
+# deliberately invalid save (E7), which the server refuses before reading the entry; the entry was re-read
+# afterwards and is unchanged (see the end of this file). C2 uses a generated 3-second silent WAV.
+# Filtered from X: a pre-existing hydration warning about the data-theme attribute on <html> (not Phase 5).
+
+E1 entry editor shows the recording player; duration loaded: 0:00 / 0:11
+E2 speed 0.5× and Play: {"time":"0:02 / 0:11","playbackRate":0.5,"currentTime":2.52,"paused":false,"audioSecondsPer4WallSeconds":2.01,"secondsUntilPlaybackStarted":"1.8"} (at 0.5× about 2 s of audio per 4 s; first start waits for the file to stream from Supabase)
+E3 Alt+J while typing jumps back 3 s: 2.52 → 0
+E4 speech recognition unavailable note: 🎙 No speech-recognition model for Agusan Manobo is configured. Meta MMS lists Agusan Manobo (msm) for language identification only, not for transcription. Transcribe the recording manually.
+E5 provenance select (current value, options): {"value":"","options":["(not recorded)","SOURCE_DOCUMENT","MANUAL_FROM_RECORDING","AUTOMATIC_REVIEWED","AUTOMATIC_DRAFT [disabled]"]}
+E6 "I listened…" checkbox hidden unless the source is a machine draft (expected false): false
+E7 save with "manual from recording" but no name → message: Could not save: Name the person who transcribed or reviewed the transcription
+E7 URL still the editor (not redirected): true
+C1 custom mode has a local recording picker: true | player before choosing a file: false
+C2 chosen 3-second WAV plays from a local object URL: {"time":"0:00 / 0:03","src":"blob:","label":"Choose another recording"}
+C3 requests to storage after choosing the file (expected none): none
+W  write requests seen: 
+     PUT /api/entries/cmvnxgp23000lawurh0cascmz → sent (expected to be refused by the server)
+X  page errors: none
+
+# Entry after the run (updatedAt unchanged from before Phase 5; provenance still not recorded):
+"transcriptionSource":null
+"transcribedBy":null
+"reviewStatus":"VERIFIED"
+"updatedAt":"2026-11-23T06:33:05.043Z"

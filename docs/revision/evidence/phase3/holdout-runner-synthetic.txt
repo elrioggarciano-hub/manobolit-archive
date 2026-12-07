@@ -1,0 +1,40 @@
+# Pipeline test of scripts/evaluation/eval-holdout.ts with a SYNTHETIC file (2026-12-04).
+# Items SYN-A..D are invented English test sentences, not Manobo data; their scores mean nothing.
+# What is tested: leakage/label checks, all six systems run, and that nothing is saved.
+
+## Run 1: --dry-run
+Hold-out file holdout-synthetic.json (sha256 31e516e0dc8aa7b2…), 9 items — SYNTHETIC (pipeline test; never saved) — dry run
+Training entries: 22; classes FOLKTALE, PROVERB, RIDDLE, SONG
+Usable hold-out items: 4; excluded: 5
+  excluded SYN-COPY: same text as training entry "Ka nilugdang iyan on usab paibabow"
+  excluded SYN-NEAR: near-duplicate of training entry "Ka nilugdang iyan on usab paibabow" (5-gram Jaccard 0.99)
+  excluded SYN-BADLABEL: label "EPIC" is not a trained genre (FOLKTALE, PROVERB, RIDDLE, SONG)
+  excluded SYN-EMPTY: no text
+  excluded SYN-A: missing or repeated id
+Selected on training entries only: w = 0.2, τ = 0. Deployed config: w = 0.5, τ = 0.35 (FIXED_A_PRIORI).
+
+# Hold-out test — 4 items, trained on 22 verified entries
+# Test label counts: {"FOLKTALE":1,"PROVERB":1,"RIDDLE":1,"SONG":1}
+# Small test set: one item changes accuracy by 25.0%. Report counts, not only percentages.
+  MAJORITY                 acc  25.0%  macroF1 0.100  coverage 100.0%  acc-on-answered 25.0%
+  RULES_FRAMEWORK_ONLY     acc  25.0%  macroF1 0.250  coverage  25.0%  acc-on-answered 100.0%
+  RULES_FRAMEWORK_STRICT   acc  25.0%  macroF1 0.250  coverage  25.0%  acc-on-answered 100.0%
+  ML_ONLY                  acc  25.0%  macroF1 0.100  coverage 100.0%  acc-on-answered 25.0%
+  HYBRID_DEPLOYED          acc  25.0%  macroF1 0.250  coverage  25.0%  acc-on-answered 100.0%
+  HYBRID_SELECTED          acc  25.0%  macroF1 0.100  coverage 100.0%  acc-on-answered 25.0%
+
+  per item:
+  SYN-A      SONG      rules UNCLASSIFIED ML RIDDLE    deployed UNCLASSIFIED selected RIDDLE
+  SYN-B      RIDDLE    rules RIDDLE       ML RIDDLE    deployed RIDDLE       selected RIDDLE
+  SYN-C      FOLKTALE  rules UNCLASSIFIED ML RIDDLE    deployed UNCLASSIFIED selected RIDDLE
+  SYN-D      PROVERB   rules UNCLASSIFIED ML RIDDLE    deployed UNCLASSIFIED selected RIDDLE
+
+Not saved (synthetic file).
+
+## Run 2: without --dry-run (synthetic: true must still prevent saving)
+  SYN-D      PROVERB   rules UNCLASSIFIED ML RIDDLE    deployed UNCLASSIFIED selected RIDDLE
+
+Not saved (synthetic file).
+
+## Database check
+EvaluationRun rows before both runs: 8; after both runs: 8 (counted with prisma.evaluationRun.count()).

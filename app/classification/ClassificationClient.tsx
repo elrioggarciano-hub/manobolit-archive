@@ -5,6 +5,10 @@ import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/lib/context/LanguageContext'
 import { useGenreTaxonomy } from '@/lib/genreTaxonomy'
 import type { ClassificationResult, ModelComparisonReport } from '@/lib/classification'
+import ClassificationReport, { ReportSubject } from '@/components/ClassificationReport'
+import TranslationSuggestion from '@/components/TranslationSuggestion'
+import TranscriptionPlayer from '@/components/TranscriptionPlayer'
+import { useAutoTranslate } from '@/lib/translation/useAutoTranslate'
 
 // Every result on this page comes from the server (database rule base + models trained on the live corpus
 // and verified entries). Nothing is classified in the browser from the bundled seed files.
@@ -33,6 +37,8 @@ export interface DBEntry {
   genre: string
   themes: string[]
   culturalElements: string[]
+  audioFile?: string | null
+  transcriptionSource?: string | null
 }
 
 interface ClassificationClientProps {
@@ -50,7 +56,8 @@ type ConfidenceTier = 'weak' | 'moderate' | 'strong'
 
 function getConfidenceTier(pct: number, t?: (k: string) => string): { tier: ConfidenceTier; color: string; label: string } {
   // In a 4-genre probability space, random chance baseline is 25%.
-  // Scores < 28% are weak/uncertain, 28%-59% represent statistical plurality (Moderate), >= 60% are strong/confirmed.
+  // Scores < 28% are low, 28%-59% moderate, >= 60% high. A high score is not a confirmation: only a human
+  // reviewer confirms a classification (see the score card in components/DecisionDetails.tsx).
   const lbl = t
     ? (pct < 28 ? t('diag_confidence_needs_review') : pct < 60 ? t('diag_confidence_moderate') : t('diag_confidence_confirmed'))
     : (pct < 28 ? 'Needs Review' : pct < 60 ? 'Moderate' : 'Confirmed')
@@ -112,6 +119,40 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
   const [analysisPhase, setAnalysisPhase] = useState<1 | 2 | 3>(1)
   const [analysisProgress, setAnalysisProgress] = useState(0)
   const [serverResult, setServerResult] = useState<any>(null)
+
+  // Custom text: the user types Manobo text; English and Bisaya (Cebuano) are translated automatically
+  // (debounced, same lexicon pipeline as the Translator page). The English box stays editable and the
+  // classifier uses exactly what it contains (the classifier reads the Manobo text and the English only).
+  const customMode = selectedEntryId === 'custom'
+  const [translationEdited, setTranslationEdited] = useState(false)
+  const [usedTranslation, setUsedTranslation] = useState<{ source: 'AUTOMATIC' | 'EDITED' | 'ARCHIVE'; coverage: number | null } | null>(null)
+  const autoEn = useAutoTranslate(inputTranscription, 'msm', 'en', { enabled: customMode })
+  const autoCeb = useAutoTranslate(inputTranscription, 'msm', 'ceb', { enabled: customMode })
+  const autoEnText = autoEn.result?.translatedText ?? ''
+  const autoCebText = autoCeb.result?.translatedText ?? ''
+  // when no word could be translated, the output only repeats the Manobo words: do not pass it on as English
+  const autoEnUsable = autoEn.result?.coverage?.quality.level !== 'NONE'
+  useEffect(() => {
+    if (customMode && !translationEdited) setSelectedTranslation(inputTranscription.trim() && autoEnUsable ? autoEnText : '')
+  }, [customMode, translationEdited, autoEnText, autoEnUsable, inputTranscription])
+  useEffect(() => {
+    if (customMode) setSelectedBisayaTranslation(inputTranscription.trim() ? autoCebText : '')
+  }, [customMode, autoCebText, inputTranscription])
+  useEffect(() => {
+    if (customMode) setInputText([inputTranscription, selectedTranslation].filter(x => x && x.trim()).join(' '))
+  }, [customMode, inputTranscription, selectedTranslation])
+  // Optional recording to transcribe by ear. It is played from this computer only (object URL); nothing is uploaded.
+  const [localAudio, setLocalAudio] = useState<{ url: string; name: string } | null>(null)
+  useEffect(() => () => { if (localAudio) URL.revokeObjectURL(localAudio.url) }, [localAudio])
+  useEffect(() => { if (!customMode) setLocalAudio(null) }, [customMode])
+
+  // What the last classification was run on (kept fixed so later edits do not change the report),
+  // and a lexicon look-up of its Manobo text for the report's "Words & translation" tab.
+  const [reportSubject, setReportSubject] = useState<ReportSubject | null>(null)
+  const reportLex = useAutoTranslate(reportSubject?.transcription || '', 'msm', 'en', { enabled: !!reportSubject, delay: 0 })
+
+  // while the automatic English is being produced, classifying would use an outdated translation
+  const englishPending = customMode && !translationEdited && autoEn.loading
 
   // The server's result (database rule base + Colab-trained model / models trained on the live corpus and
   // verified entries). If the server cannot be reached, the page says so instead of classifying locally.
@@ -351,7 +392,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                           style={{
                             background: '#18181b',
                             color: '#ffffff',
-                            fontSize: '9px',
+                            fontSize: '10.5px',
                             fontWeight: 700,
                             padding: '3px 8px',
                             borderRadius: '12px',
@@ -385,7 +426,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                           style={{
                             background: '#fee2e2',
                             color: 'var(--brand-accent)',
-                            fontSize: '9px',
+                            fontSize: '10.5px',
                             fontWeight: 800,
                             padding: '2px 8px',
                             borderRadius: '2px',
@@ -496,7 +537,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                     </span>
                     <span
                       onClick={() => setIsDefenseMode(prev => !prev)}
-                      style={{ fontSize: '9px', background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700, cursor: 'pointer', userSelect: 'none' }}
+                      style={{ fontSize: '10.5px', background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '2px 8px', borderRadius: '4px', fontWeight: 700, cursor: 'pointer', userSelect: 'none' }}
                       title="Hybrid ML & Rules"
                     >
                       {t('class_engine_defense_pill')}
@@ -605,15 +646,16 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
 
                   <div>
                     <div style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff', marginBottom: '2px' }}>{t('diag_step_1_title')}</div>
-                    <div style={{ fontSize: '9px', color: '#71717a', fontWeight: 800, letterSpacing: '0.05em' }}>{t('diag_step_1_sub')}</div>
+                    <div style={{ fontSize: '10.5px', color: '#a1a1aa', fontWeight: 800, letterSpacing: '0.05em' }}>{t('diag_step_1_sub')}</div>
                   </div>
 
                   {/* Choose Genre to Classify Dropdown */}
                   <div style={{ width: '100%', maxWidth: '220px', textAlign: 'left' }}>
-                    <label style={{ fontSize: '9px', fontWeight: 800, color: '#71717a', letterSpacing: '0.05em', display: 'block', marginBottom: '4px' }}>
+                    <label style={{ fontSize: '10.5px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.05em', display: 'block', marginBottom: '4px' }}>
                       {t('diag_genre_filter')}
                     </label>
                     <select
+                      aria-label={t('diag_genre_filter')}
                       value={selectedGenreFilter}
                       onChange={(e) => {
                         setSelectedGenreFilter(e.target.value)
@@ -642,18 +684,25 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
 
                   {/* Select Narrative Entry Dropdown */}
                   <div style={{ width: '100%', maxWidth: '220px', textAlign: 'left' }}>
-                    <label style={{ fontSize: '9px', fontWeight: 800, color: '#71717a', letterSpacing: '0.05em', display: 'block', marginBottom: '4px' }}>
+                    <label style={{ fontSize: '10.5px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.05em', display: 'block', marginBottom: '4px' }}>
                       {t('diag_select_from_archive')}
                     </label>
                     <select
+                      aria-label={t('diag_select_from_archive')}
                       value={selectedEntryId}
                       onChange={(e) => {
                         const entryId = e.target.value
                         setSelectedEntryId(entryId)
                         setHasExecuted(false)
                         setServerResult(null)
+                        setTranslationEdited(false)
+                        setUsedTranslation(null)
                         if (entryId === 'custom') {
-                          // Keep current text or reset
+                          // Start from an empty text box; translations follow automatically
+                          setInputText('')
+                          setInputTranscription('')
+                          setSelectedTranslation('')
+                          setSelectedBisayaTranslation('')
                         } else {
                           const found = entriesList.find(entry => entry.id === entryId)
                           if (found) {
@@ -686,7 +735,29 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                     </select>
                   </div>
 
-                  {/* Selected Entry Text Display Box */}
+                  {/* Custom text: Manobo input box (translations appear below the diagram) */}
+                  {customMode ? (
+                    <div style={{ width: '100%', maxWidth: '220px', textAlign: 'left' }}>
+                      <label htmlFor="custom-manobo" style={{ fontSize: '10.5px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.05em', display: 'block', marginBottom: '4px' }}>
+                        MANOBO TEXT (TYPE OR PASTE)
+                      </label>
+                      <textarea
+                        id="custom-manobo"
+                        value={inputTranscription}
+                        onChange={e => {
+                          setInputTranscription(e.target.value)
+                          setHasExecuted(false)
+                          setServerResult(null)
+                        }}
+                        placeholder="Type or paste Agusan Manobo text…"
+                        rows={7}
+                        style={{ width: '100%', background: '#09090b', border: '1px solid #1e1e24', color: '#f1b80d', fontFamily: 'monospace', fontSize: '11px', lineHeight: 1.4, padding: '10px 12px', borderRadius: '4px', resize: 'vertical', outline: 'none' }}
+                      />
+                      <div style={{ fontSize: '10.5px', color: '#a1a1aa', marginTop: '4px', lineHeight: 1.4 }}>
+                        English and Bisaya (Cebuano) are translated automatically below the diagram.
+                      </div>
+                    </div>
+                  ) : (
                   <div
                     style={{
                       background: '#09090b',
@@ -705,7 +776,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                   >
                     {inputTranscription && (
                       <div style={{ marginBottom: '10px' }}>
-                        <div style={{ fontSize: '8px', color: '#71717a', fontWeight: 800, letterSpacing: '0.05em', marginBottom: '4px' }}>
+                        <div style={{ fontSize: '8px', color: '#a1a1aa', fontWeight: 800, letterSpacing: '0.05em', marginBottom: '4px' }}>
                           {t('diag_manobo_narrative')}
                         </div>
                         <div style={{ color: '#f1b80d', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
@@ -714,18 +785,39 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                       </div>
                     )}
                     {!inputTranscription && (
-                      <div style={{ color: '#71717a', fontStyle: 'italic', textAlign: 'center', marginTop: '30px' }}>
+                      <div style={{ color: '#a1a1aa', fontStyle: 'italic', textAlign: 'center', marginTop: '30px' }}>
                         {t('diag_no_text_loaded')}
                       </div>
                     )}
                   </div>
+                  )}
 
                   {/* Action Button: Run Rule & Machine Learning Classification */}
                   <button
                     type="button"
                     onClick={async () => {
                       setIsAnalyzing(true)
+                      setUsedTranslation({
+                        source: !customMode ? 'ARCHIVE' : translationEdited ? 'EDITED' : 'AUTOMATIC',
+                        coverage: customMode && !translationEdited ? autoEn.result?.coverage?.coverage ?? null : null,
+                      })
                       setHasExecuted(false)
+                      setServerResult(null) // a failed request must not leave the previous entry's result on screen
+                      {
+                        const e = !customMode ? entriesList.find(x => x.id === selectedEntryId) : null
+                        setReportSubject({
+                          kind: customMode ? 'CUSTOM' : 'ARCHIVE',
+                          title: e?.title || '',
+                          recordedGenre: e?.genre ?? null,
+                          transcription: inputTranscription,
+                          english: selectedTranslation,
+                          englishOrigin: !selectedTranslation.trim() ? 'NONE' : !customMode ? 'ARCHIVE' : translationEdited ? 'EDITED' : 'AUTOMATIC',
+                          bisaya: selectedBisayaTranslation,
+                          bisayaOrigin: !selectedBisayaTranslation.trim() ? 'NONE' : customMode ? 'AUTOMATIC' : 'ARCHIVE',
+                          audio: customMode ? (localAudio ? { url: localAudio.url, name: localAudio.name, local: true } : null) : e?.audioFile ? { url: e.audioFile } : null,
+                          transcriptionSource: e?.transcriptionSource ?? null,
+                        })
+                      }
                       setAnalysisPhase(1)
                       setAnalysisProgress(20)
 
@@ -784,7 +876,8 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                         setIsAnalyzing(false)
                       }
                     }}
-                    disabled={isAnalyzing || (!inputText && !inputTranscription)}
+                    disabled={isAnalyzing || (!inputText && !inputTranscription) || englishPending}
+                    title={englishPending ? 'Waiting for the automatic English translation…' : undefined}
                     className="btn-anim"
                     style={{
                       width: '100%',
@@ -835,7 +928,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                 </div>
 
                 {/* Arrow */}
-                <div className="flex justify-center items-center text-[#3f3f46] text-xl my-2 md:my-0">
+                <div aria-hidden="true" className="flex justify-center items-center text-[#71717a] text-xl my-2 md:my-0">
                   <span className="hidden md:inline">→</span>
                   <span className="inline md:hidden">↓</span>
                 </div>
@@ -873,7 +966,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
 
                   <div>
                     <div style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff', marginBottom: '2px' }}>{t('diag_step_2_title')}</div>
-                    <div style={{ fontSize: '9px', color: '#71717a', fontWeight: 800, letterSpacing: '0.05em' }}>{t('diag_step_2_sub')}</div>
+                    <div style={{ fontSize: '10.5px', color: '#a1a1aa', fontWeight: 800, letterSpacing: '0.05em' }}>{t('diag_step_2_sub')}</div>
                   </div>
 
                   {/* Rules list with confidence-tiered indicators + matched evidence */}
@@ -965,7 +1058,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                       >
                         <span style={{ fontSize: '20px' }}>📖</span>
                         <div style={{ fontSize: '11px', fontWeight: 700, color: '#e4e4e7' }}>{t('diag_waiting_title')}</div>
-                        <p style={{ fontSize: '9.5px', color: '#71717a', margin: 0, lineHeight: 1.4 }}>
+                        <p style={{ fontSize: '10.5px', color: '#a1a1aa', margin: 0, lineHeight: 1.4 }}>
                           {t('diag_waiting_desc')}
                         </p>
                       </div>
@@ -1017,7 +1110,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                               </div>
                             </div>
                             {evidence && (
-                              <div style={{ marginTop: '4px', fontSize: '9.5px', color: '#a1a1aa', textAlign: 'left', fontStyle: 'italic' }}>
+                              <div style={{ marginTop: '4px', fontSize: '10.5px', color: '#a1a1aa', textAlign: 'left', fontStyle: 'italic' }}>
                                 {t('diag_detected_evidence')} &ldquo;{evidence}&rdquo;
                               </div>
                             )}
@@ -1025,7 +1118,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                         )
                       })
                     ) : (
-                      <div style={{ fontSize: '11px', color: '#71717a', fontStyle: 'italic', textAlign: 'center' }}>
+                      <div style={{ fontSize: '11px', color: '#a1a1aa', fontStyle: 'italic', textAlign: 'center' }}>
                         {t('diag_no_rules_matched')}
                       </div>
                     )}
@@ -1033,7 +1126,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                 </div>
 
                 {/* Arrow */}
-                <div className="flex justify-center items-center text-[#3f3f46] text-xl my-2 md:my-0">
+                <div aria-hidden="true" className="flex justify-center items-center text-[#71717a] text-xl my-2 md:my-0">
                   <span className="hidden md:inline">→</span>
                   <span className="inline md:hidden">↓</span>
                 </div>
@@ -1113,7 +1206,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                     >
                       <span style={{ fontSize: '24px' }}>📊</span>
                       <div style={{ fontSize: '12px', fontWeight: 700, color: '#e4e4e7' }}>{t('diag_ready_title')}</div>
-                      <p style={{ fontSize: '10px', color: '#71717a', margin: 0, maxWidth: '210px', lineHeight: 1.5 }}>
+                      <p style={{ fontSize: '10px', color: '#a1a1aa', margin: 0, maxWidth: '210px', lineHeight: 1.5 }}>
                         {t('diag_ready_desc')}
                       </p>
                     </div>
@@ -1136,7 +1229,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                     >
                       <span style={{ fontSize: '24px' }}>⚠️</span>
                       <div style={{ fontSize: '12px', fontWeight: 700, color: '#f87171' }}>{t('diag_server_error_title')}</div>
-                      <p style={{ fontSize: '10px', color: '#71717a', margin: 0, maxWidth: '210px', lineHeight: 1.5 }}>
+                      <p style={{ fontSize: '10px', color: '#a1a1aa', margin: 0, maxWidth: '210px', lineHeight: 1.5 }}>
                         {t('diag_server_error_desc')}
                       </p>
                     </div>
@@ -1149,7 +1242,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                         const { color, label } = getConfidenceTier(activePct, t)
                         return (
                           <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '9px', fontWeight: 800, color: '#71717a', letterSpacing: '0.08em', marginBottom: '6px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '10.5px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.08em', marginBottom: '6px' }}>
                               <span>→</span>
                               <span>{t('diag_res_genre')}</span>
                             </div>
@@ -1165,7 +1258,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                               <div style={{ display: 'flex', gap: '6px', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap' }}>
                                 <span
                                   style={{
-                                    fontSize: '9px',
+                                    fontSize: '10.5px',
                                     fontWeight: 700,
                                     padding: '2px 6px',
                                     borderRadius: '4px',
@@ -1179,17 +1272,18 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                                 >
                                   {serverResult.predictionSource} ({serverResult.modelVersion || 'unversioned'})
                                 </span>
+                                {/* The prediction itself is never "validated": only a human reviewer confirms a genre */}
                                 {selectedEntryId !== 'custom' ? (
-                                  <span style={{ fontSize: '9px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.2)', color: '#10b981' }}>
-                                    ✓ Archival Record (Validated)
+                                  <span style={{ fontSize: '10.5px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(148, 163, 184, 0.18)', color: '#cbd5e1' }}>
+                                    Archive entry · recorded genre: {(() => { const g = entriesList.find(e => e.id === selectedEntryId)?.genre; return g ? genreTitle(g) : '—' })()}
                                   </span>
                                 ) : serverResult.isUncertain ? (
-                                  <span style={{ fontSize: '9px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.2)', color: '#ef4444' }}>
+                                  <span style={{ fontSize: '10.5px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(239, 68, 68, 0.2)', color: '#ef4444' }}>
                                     ⚠️ Flagged for Review
                                   </span>
                                 ) : (
-                                  <span style={{ fontSize: '9px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(16, 185, 129, 0.2)', color: '#10b981' }}>
-                                    ✓ Validated
+                                  <span style={{ fontSize: '10.5px', fontWeight: 700, padding: '2px 6px', borderRadius: '4px', background: 'rgba(148, 163, 184, 0.18)', color: '#cbd5e1' }}>
+                                    Machine prediction · not reviewed by a human
                                   </span>
                                 )}
                               </div>
@@ -1213,7 +1307,16 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                             <div style={{ height: '4px', background: '#27272a', borderRadius: '2px', overflow: 'hidden', marginBottom: '6px' }}>
                               <div style={{ height: '100%', width: `${activePct}%`, background: color, borderRadius: '2px', transition: 'width 0.3s ease' }} />
                             </div>
-                            <span style={{ fontSize: '9px', fontWeight: 700, color, letterSpacing: '0.04em' }}>{label.toUpperCase()}</span>
+                            <span style={{ fontSize: '10.5px', fontWeight: 700, color, letterSpacing: '0.04em' }}>{label.toUpperCase()}</span>
+                            {serverResult?.scoreCard && (
+                              <button
+                                type="button"
+                                onClick={() => document.getElementById('classification-report')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                                style={{ display: 'block', marginTop: '10px', background: 'transparent', border: '1px solid #3f3f46', color: '#e4e4e7', borderRadius: '4px', fontSize: '11px', fontWeight: 700, padding: '5px 10px', cursor: 'pointer' }}
+                              >
+                                ↓ Full report: scores, evidence, words, recording
+                              </button>
+                            )}
                           </div>
                         )
                       })()}
@@ -1224,7 +1327,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                         const { color, label } = getConfidenceTier(pct, t)
                         return (
                           <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '9px', fontWeight: 800, color: '#71717a', letterSpacing: '0.08em', marginBottom: '6px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '10.5px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.08em', marginBottom: '6px' }}>
                               <span>→</span>
                               <span>{t('diag_res_theme')}</span>
                             </div>
@@ -1239,52 +1342,42 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                             <div style={{ height: '4px', background: '#27272a', borderRadius: '2px', overflow: 'hidden', marginBottom: '6px' }}>
                               <div style={{ height: '100%', width: `${pct}%`, background: color, borderRadius: '2px', transition: 'width 0.3s ease' }} />
                             </div>
-                            <span style={{ fontSize: '9px', fontWeight: 700, color, letterSpacing: '0.04em' }}>{label.toUpperCase()}</span>
+                            <span style={{ fontSize: '10.5px', fontWeight: 700, color, letterSpacing: '0.04em' }}>{label.toUpperCase()}</span>
                           </div>
                         )
                       })() : (
                         <div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '9px', fontWeight: 800, color: '#71717a', letterSpacing: '0.08em', marginBottom: '6px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '10.5px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.08em', marginBottom: '6px' }}>
                             <span>→</span>
                             <span>{t('diag_res_theme')}</span>
                           </div>
-                          <div style={{ fontSize: '13px', color: '#52525b', fontStyle: 'italic' }}>
+                          <div style={{ fontSize: '13px', color: '#a1a1aa', fontStyle: 'italic' }}>
                             {t('diag_res_no_theme')}
                           </div>
                         </div>
                       )}
 
-                      {/* Location Identified */}
-                      {classificationResult.location ? (() => {
-                        const pct = Math.round(classificationResult.location!.confidence * 100)
-                        const { color, label } = getConfidenceTier(pct, t)
-                        return (
-                          <div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '9px', fontWeight: 800, color: '#71717a', letterSpacing: '0.08em', marginBottom: '6px' }}>
-                              <span>→</span>
-                              <span>{t('diag_res_location')}</span>
-                            </div>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '6px' }}>
-                              <span style={{ fontSize: '18px', fontWeight: 700, color: '#ffffff' }}>
-                                {formatName(classificationResult.location!.value)}
-                              </span>
-                              <span style={{ fontSize: '15px', fontWeight: 700, color }}>
-                                {pct}%
-                              </span>
-                            </div>
-                            <div style={{ height: '4px', background: '#27272a', borderRadius: '2px', overflow: 'hidden', marginBottom: '6px' }}>
-                              <div style={{ height: '100%', width: `${pct}%`, background: color, borderRadius: '2px', transition: 'width 0.3s ease' }} />
-                            </div>
-                            <span style={{ fontSize: '9px', fontWeight: 700, color, letterSpacing: '0.04em' }}>{label.toUpperCase()}</span>
-                          </div>
-                        )
-                      })() : (
-                        <div>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '9px', fontWeight: 800, color: '#71717a', letterSpacing: '0.08em', marginBottom: '6px' }}>
+                      {/* Location Identified: shown with the basis it came from (a location recorded with the entry is not a prediction, so no score is shown) */}
+                      {serverResult?.locationResolution ? (
+                        <div data-testid="headline-location">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '10px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.08em', marginBottom: '6px' }}>
                             <span>→</span>
                             <span>{t('diag_res_location')}</span>
                           </div>
-                          <div style={{ fontSize: '13px', color: '#52525b', fontStyle: 'italic' }}>
+                          <div style={{ fontSize: '16px', fontWeight: 700, color: serverResult.locationResolution.basis === 'NOT_IDENTIFIED' ? '#a1a1aa' : '#ffffff', marginBottom: '4px' }}>
+                            {serverResult.locationResolution.label}
+                          </div>
+                          <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#cbd5e1' }}>
+                            {({ TEXT_MENTION: 'NAMED IN THE TEXT', RECORDED_METADATA: 'RECORDED WITH THE ENTRY (NOT PREDICTED)', SOURCE_DOCUMENT: 'NAMED IN THE SOURCE CITATION', NOT_IDENTIFIED: 'NOT IDENTIFIED' } as Record<string, string>)[serverResult.locationResolution.basis] || serverResult.locationResolution.basis}
+                          </span>
+                        </div>
+                      ) : (
+                        <div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '10px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.08em', marginBottom: '6px' }}>
+                            <span>→</span>
+                            <span>{t('diag_res_location')}</span>
+                          </div>
+                          <div style={{ fontSize: '13px', color: '#a1a1aa', fontStyle: 'italic' }}>
                             {t('diag_res_no_location')}
                           </div>
                         </div>
@@ -1295,6 +1388,94 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
 
 
               </div>
+
+              {/* AUTOMATIC TRANSLATION (custom text only) */}
+              {customMode && (
+                <div aria-label="Automatic translation" style={{ marginTop: '20px', background: '#121214', border: '1px solid #2d2d34', borderRadius: '8px', padding: '18px 20px', color: '#e4e4e7' }}>
+                  <div style={{ marginBottom: '16px' }}>
+                    <div style={{ fontSize: '10px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.06em', marginBottom: '6px' }}>RECORDING (OPTIONAL) — TRANSCRIBE BY EAR INTO STEP 1</div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: localAudio ? '8px' : 0 }}>
+                      <label htmlFor="local-audio" style={{ padding: '5px 10px', borderRadius: '4px', border: '1px solid #3f3f46', color: '#d4d4d8', fontSize: '11px', fontWeight: 700, cursor: 'pointer' }}>
+                        {localAudio ? 'Choose another recording' : 'Choose a recording…'}
+                      </label>
+                      <input
+                        id="local-audio"
+                        type="file"
+                        accept="audio/*,.mp3,.wav,.ogg,.m4a"
+                        style={{ display: 'none' }}
+                        onChange={e => {
+                          const f = e.target.files?.[0]
+                          if (f) setLocalAudio({ url: URL.createObjectURL(f), name: f.name })
+                          e.target.value = ''
+                        }}
+                      />
+                      <span style={{ fontSize: '10.5px', color: '#a1a1aa' }}>
+                        {localAudio ? localAudio.name + ' · ' : ''}The file is played on this computer only; it is not uploaded or stored. No speech recogniser for Agusan Manobo is available, so type what you hear.
+                      </span>
+                    </div>
+                    {localAudio && <TranscriptionPlayer src={localAudio.url} label={`RECORDING · ${localAudio.name}`} />}
+                  </div>
+                  <div style={{ fontSize: '10px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.06em', marginBottom: '10px' }}>AUTOMATIC TRANSLATION OF THE MANOBO TEXT</div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '16px' }}>
+                    <div>
+                      <TranslationSuggestion title="ENGLISH" state={autoEn} emptyHint="Type Manobo text in Step 1." />
+                      {autoEn.result && !autoEnUsable && !translationEdited && (
+                        <div role="status" style={{ fontSize: '11px', color: '#fcd34d', marginTop: '8px' }}>
+                          No word was found in the lexicon, so no English is used. Type an English translation below, or classify on the Manobo text alone.
+                        </div>
+                      )}
+                      <label htmlFor="custom-english" style={{ display: 'block', fontSize: '10.5px', fontWeight: 800, color: '#a1a1aa', letterSpacing: '0.05em', margin: '10px 0 4px' }}>
+                        ENGLISH USED FOR CLASSIFICATION {translationEdited ? '(EDITED BY YOU)' : '(AUTOMATIC — EDIT TO CORRECT IT)'}
+                      </label>
+                      <textarea
+                        id="custom-english"
+                        value={selectedTranslation}
+                        onChange={e => {
+                          setSelectedTranslation(e.target.value)
+                          setTranslationEdited(true)
+                          setHasExecuted(false)
+                        }}
+                        rows={4}
+                        placeholder="The automatic English translation appears here; you can correct it."
+                        style={{ width: '100%', background: '#09090b', border: '1px solid #27272a', color: '#e4e4e7', fontSize: '12px', lineHeight: 1.5, padding: '8px 10px', borderRadius: '4px', resize: 'vertical', outline: 'none' }}
+                      />
+                      {translationEdited && (
+                        <button
+                          type="button"
+                          onClick={() => { setTranslationEdited(false); setHasExecuted(false) }}
+                          style={{ marginTop: '6px', background: 'transparent', border: '1px solid #3f3f46', color: '#d4d4d8', borderRadius: '4px', fontSize: '10.5px', fontWeight: 700, padding: '3px 8px', cursor: 'pointer' }}
+                        >
+                          Use the automatic translation again
+                        </button>
+                      )}
+                      {hasExecuted && usedTranslation && usedTranslation.source !== 'ARCHIVE' && (
+                        <div data-testid="used-translation" style={{ fontSize: '11px', color: '#a1a1aa', marginTop: '6px' }}>
+                          The last classification used {usedTranslation.source === 'EDITED'
+                            ? 'your edited English translation'
+                            : `the automatic English translation${usedTranslation.coverage !== null ? ` (${Math.round(usedTranslation.coverage * 100)}% of words found in the lexicon)` : ''}`}.
+                        </div>
+                      )}
+                    </div>
+                    <div>
+                      <TranslationSuggestion title="BISAYA (CEBUANO)" state={autoCeb} emptyHint="Type Manobo text in Step 1." />
+                      <div style={{ fontSize: '10.5px', color: '#a1a1aa', marginTop: '6px', lineHeight: 1.5 }}>
+                        Shown for reference. The classifier reads the Manobo text and the English translation only.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* FULL-WIDTH CLASSIFICATION REPORT (tabs) */}
+              {hasExecuted && !isAnalyzing && serverResult && reportSubject && (
+                <ClassificationReport
+                  result={serverResult}
+                  subject={reportSubject}
+                  lexicon={reportLex}
+                  genreLabel={code => (code === 'UNCLASSIFIED' ? 'Unclassified' : genreTitle(code))}
+                  themeLabel={formatName}
+                />
+              )}
 
               {/* RESPONDENT-FRIENDLY EXPLANATION & COLLAPSIBLE TECHNICAL PANEL */}
               {hasExecuted && classificationResult.algorithmicBreakdown && (
@@ -1356,6 +1537,11 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                             &ldquo;{f.term}&rdquo;
                           </span>
                         ))}
+                        {(serverResult?.explanation?.evidence
+                          ? serverResult.explanation.evidence.ruleTerms.length + serverResult.explanation.evidence.learnedWords.length === 0
+                          : classificationResult.algorithmicBreakdown.topFeatures.length === 0) && (
+                          <span style={{ fontSize: '11px', color: '#a1a1aa', fontStyle: 'italic' }}>No rule term or learned word stood out in this text.</span>
+                        )}
                       </div>
                     </div>
 
@@ -1366,7 +1552,9 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                         <span>{t('rat_card2_title')}</span>
                       </div>
                       <p style={{ fontSize: '11px', color: '#a1a1aa', lineHeight: 1.5, margin: '0 0 8px 0' }}>
-                        {t('rat_card2_prefix')} <strong>{serverResult?.explanation?.evidence?.genreLabel || genreTitle(classificationResult.genre.value)}</strong> {t('rat_card2_suffix')}
+                        {serverResult?.scoreCard?.abstained
+                          ? <>No genre was assigned: no score reached the minimum, so the entry goes to a human reviewer. Highest score: <strong>{serverResult.scoreCard.top ? genreTitle(serverResult.scoreCard.top.genre) : '—'}</strong>.</>
+                          : <>{t('rat_card2_prefix')} <strong>{serverResult?.explanation?.evidence?.genreLabel || genreTitle(classificationResult.genre.value)}</strong> {t('rat_card2_suffix')}</>}
                       </p>
                       {/* Genre definition from the database (Eugenio 1993), not text written in code */}
                       {serverResult?.explanation?.evidence?.definition && (
@@ -1394,7 +1582,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                           ))}
                         </div>
                       ) : (
-                        <div style={{ fontSize: '10.5px', color: '#71717a', fontStyle: 'italic' }}>
+                        <div style={{ fontSize: '10.5px', color: '#a1a1aa', fontStyle: 'italic' }}>
                           ✓ {t('rat_card3_none')}
                         </div>
                       )}
@@ -1438,7 +1626,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                         <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid #27272a' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                             <div>
-                              <div style={{ fontSize: '9px', fontWeight: 800, color: '#f1b80d', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                              <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#f1b80d', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                                 Technical Proof for Panel Defense
                               </div>
                               <h5 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#ffffff' }}>
@@ -1452,7 +1640,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
 
                           {/* Live Formula Display */}
                           <div style={{ background: '#09090b', border: '1px solid #27272a', borderRadius: '6px', padding: '12px 16px', marginBottom: '18px' }}>
-                            <div style={{ fontSize: '9px', fontWeight: 800, color: '#f1b80d', letterSpacing: '0.06em', marginBottom: '4px' }}>
+                            <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#f1b80d', letterSpacing: '0.06em', marginBottom: '4px' }}>
                               MATHEMATICAL DERIVATION:
                             </div>
                             <div style={{ fontFamily: 'monospace', fontSize: '11.5px', color: '#e2e8f0', lineHeight: 1.5 }}>
@@ -1464,56 +1652,56 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px', marginBottom: '18px' }}>
                             {/* 1. Supervised Machine Learning (Naive Bayes) */}
                             <div style={{ background: '#18181b', border: '1px solid #3b204e', borderRadius: '6px', padding: '12px' }}>
-                              <div style={{ fontSize: '9px', fontWeight: 800, color: '#c084fc', letterSpacing: '0.05em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#c084fc', letterSpacing: '0.05em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>🤖</span>
                                 <span>1. SUPERVISED ML</span>
                               </div>
                               <div style={{ fontSize: '20px', fontWeight: 800, color: '#ffffff' }}>
                                 {(classificationResult.algorithmicBreakdown.scoreBreakdown.naiveBayesProbability * 100).toFixed(1)}%
                               </div>
-                              <div style={{ fontSize: '9.5px', color: '#a1a1aa', marginTop: '3px' }}>
+                              <div style={{ fontSize: '10.5px', color: '#a1a1aa', marginTop: '3px' }}>
                                 Multinomial Naive Bayes posterior probability (Laplace α=1.0)
                               </div>
                             </div>
 
                             {/* 2. Character N-Gram VSM */}
                             <div style={{ background: '#18181b', border: '1px solid #4a1935', borderRadius: '6px', padding: '12px' }}>
-                              <div style={{ fontSize: '9px', fontWeight: 800, color: '#f472b6', letterSpacing: '0.05em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#f472b6', letterSpacing: '0.05em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>🔤</span>
                                 <span>2. CHAR N-GRAM</span>
                               </div>
                               <div style={{ fontSize: '20px', fontWeight: 800, color: '#ffffff' }}>
                                 {(classificationResult.algorithmicBreakdown.scoreBreakdown.charNgramSimilarity * 100).toFixed(1)}%
                               </div>
-                              <div style={{ fontSize: '9.5px', color: '#a1a1aa', marginTop: '3px' }}>
+                              <div style={{ fontSize: '10.5px', color: '#a1a1aa', marginTop: '3px' }}>
                                 Word-bounded 3-5-gram TF-IDF cosine alignment
                               </div>
                             </div>
 
                             {/* 3. Statistical IR (VSM TF-IDF) */}
                             <div style={{ background: '#18181b', border: '1px solid #1e3a5f', borderRadius: '6px', padding: '12px' }}>
-                              <div style={{ fontSize: '9px', fontWeight: 800, color: '#38bdf8', letterSpacing: '0.05em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#38bdf8', letterSpacing: '0.05em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>📐</span>
                                 <span>3. STATISTICAL IR</span>
                               </div>
                               <div style={{ fontSize: '20px', fontWeight: 800, color: '#ffffff' }}>
                                 {(classificationResult.algorithmicBreakdown.scoreBreakdown.vsmCosineSimilarity * 100).toFixed(1)}%
                               </div>
-                              <div style={{ fontSize: '9.5px', color: '#a1a1aa', marginTop: '3px' }}>
+                              <div style={{ fontSize: '10.5px', color: '#a1a1aa', marginTop: '3px' }}>
                                 TF-IDF Cosine Similarity angle cos(θ)
                               </div>
                             </div>
 
                             {/* 4. Domain Ontology & Dialect Rules */}
                             <div style={{ background: '#18181b', border: '1px solid #422006', borderRadius: '6px', padding: '12px' }}>
-                              <div style={{ fontSize: '9px', fontWeight: 800, color: '#f59e0b', letterSpacing: '0.05em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#f59e0b', letterSpacing: '0.05em', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <span>📜</span>
                                 <span>4. DOMAIN & DIALECT</span>
                               </div>
                               <div style={{ fontSize: '20px', fontWeight: 800, color: '#ffffff' }}>
                                 {(classificationResult.algorithmicBreakdown.scoreBreakdown.ruleConfidence * 100).toFixed(1)}%
                               </div>
-                              <div style={{ fontSize: '9.5px', color: '#a1a1aa', marginTop: '3px' }}>
+                              <div style={{ fontSize: '10.5px', color: '#a1a1aa', marginTop: '3px' }}>
                                 Eugenio (1993) rules + Levenshtein fuzzy match
                               </div>
                             </div>
@@ -1525,30 +1713,30 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                             <div style={{ background: '#18181b', border: '1px solid #27272a', borderRadius: '6px', padding: '14px' }}>
                               <div style={{ fontSize: '10px', fontWeight: 800, color: '#c084fc', letterSpacing: '0.05em', marginBottom: '10px', display: 'flex', justifyContent: 'space-between' }}>
                                 <span>ML PREDICTIVE WORDS (LOG-ODDS)</span>
-                                <span style={{ color: '#71717a' }}>NAIVE BAYES INFERENCE</span>
+                                <span style={{ color: '#a1a1aa' }}>NAIVE BAYES INFERENCE</span>
                               </div>
                               {classificationResult.algorithmicBreakdown.naiveBayes.topPredictiveFeatures.length > 0 ? (
                                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                   {classificationResult.algorithmicBreakdown.naiveBayes.topPredictiveFeatures.map((feat, idx) => (
                                     <div key={idx} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', background: '#121214', padding: '5px 8px', borderRadius: '4px' }}>
                                       <span style={{ fontFamily: 'monospace', color: '#c084fc', fontWeight: 700 }}>&ldquo;{feat.word}&rdquo;</span>
-                                      <span style={{ fontSize: '9.5px', color: '#a1a1aa' }}>
+                                      <span style={{ fontSize: '10.5px', color: '#a1a1aa' }}>
                                         Likelihood: {feat.classLikelihood} | <strong style={{ color: '#10b981' }}>+{feat.logOddsRatio} log-odds</strong>
                                       </span>
                                     </div>
                                   ))}
                                 </div>
                               ) : (
-                                <div style={{ fontSize: '11px', color: '#71717a', fontStyle: 'italic' }}>Vocabulary words match training priors.</div>
+                                <div style={{ fontSize: '11px', color: '#a1a1aa', fontStyle: 'italic' }}>Vocabulary words match training priors.</div>
                               )}
 
                               <div style={{ marginTop: '14px', paddingTop: '10px', borderTop: '1px solid #27272a' }}>
-                                <div style={{ fontSize: '9.5px', fontWeight: 800, color: '#f1b80d', marginBottom: '6px' }}>
+                                <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#f1b80d', marginBottom: '6px' }}>
                                   TOP TF-IDF TERM WEIGHTS:
                                 </div>
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                                   {classificationResult.algorithmicBreakdown.topFeatures.slice(0, 4).map((f, i) => (
-                                    <span key={i} style={{ fontSize: '9.5px', background: '#09090b', border: '1px solid #27272a', padding: '2px 6px', borderRadius: '3px', color: '#e2e8f0' }}>
+                                    <span key={i} style={{ fontSize: '10.5px', background: '#09090b', border: '1px solid #27272a', padding: '2px 6px', borderRadius: '3px', color: '#e2e8f0' }}>
                                       {f.term} (w={f.tfidf.toFixed(1)})
                                     </span>
                                   ))}
@@ -1560,18 +1748,18 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                             <div style={{ background: '#18181b', border: '1px solid #27272a', borderRadius: '6px', padding: '14px' }}>
                               <div style={{ fontSize: '10px', fontWeight: 800, color: '#f472b6', letterSpacing: '0.05em', marginBottom: '10px', display: 'flex', justifyContent: 'space-between' }}>
                                 <span>CHARACTER N-GRAM SUB-WORD MATCHES</span>
-                                <span style={{ color: '#71717a' }}>SUB-WORD VSM</span>
+                                <span style={{ color: '#a1a1aa' }}>SUB-WORD VSM</span>
                               </div>
                               <div style={{ fontSize: '10px', color: '#a1a1aa', marginBottom: '8px' }}>
                                 Sub-word Predicted Class: <strong style={{ color: '#ffffff' }}>{classificationResult.algorithmicBreakdown.charNgram.predictedGenre}</strong>
                               </div>
                               {/* Sub-word Scores */}
-                              <div style={{ background: '#09090b', padding: '8px', borderRadius: '4px', fontFamily: 'monospace', fontSize: '9px', color: '#38bdf8', marginBottom: '12px', wordBreak: 'break-all' }}>
+                              <div style={{ background: '#09090b', padding: '8px', borderRadius: '4px', fontFamily: 'monospace', fontSize: '10.5px', color: '#38bdf8', marginBottom: '12px', wordBreak: 'break-all' }}>
                                 Top N-Gram Scores: {classificationResult.algorithmicBreakdown.charNgram.allGenreScores.slice(0, 4).map(s => `${s.genre}: ${(s.similarity * 100).toFixed(1)}%`).join(' | ')}
                               </div>
 
                               <div style={{ paddingTop: '8px', borderTop: '1px solid #27272a' }}>
-                                <div style={{ fontSize: '9.5px', fontWeight: 800, color: '#10b981', marginBottom: '6px' }}>
+                                <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#10b981', marginBottom: '6px' }}>
                                   DIALECTAL ORTHOGRAPHIC TOLERANCE (LEVENSHTEIN + DICE):
                                 </div>
                                 {classificationResult.algorithmicBreakdown.fuzzyMatches.length > 0 ? (
@@ -1583,7 +1771,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                                     ))}
                                   </div>
                                 ) : (
-                                  <div style={{ fontSize: '10px', color: '#71717a', fontStyle: 'italic' }}>
+                                  <div style={{ fontSize: '10px', color: '#a1a1aa', fontStyle: 'italic' }}>
                                     Standard orthography detected; no non-standard phoneme variants.
                                   </div>
                                 )}
@@ -1772,18 +1960,21 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
             <p style={{ fontSize: '12px', color: '#a1a1aa', lineHeight: 1.6, marginBottom: '20px' }}>
               Empirical comparative benchmark gamit ang Leave-One-Out Cross-Validation (LOOCV) laban sa baseline models sa lahat ng {comparativeReport.hybridEnsemble.sampleSize} na mga akdang pampanitikan ng Agusan Manobo.
             </p>
+            <div data-testid="benchmark-caveat" style={{ fontSize: '12px', color: '#fde68a', background: 'rgba(245, 158, 11, 0.08)', border: '1px solid rgba(245, 158, 11, 0.35)', borderRadius: '6px', padding: '10px 12px', lineHeight: 1.55, marginBottom: '20px' }}>
+              <b>Read with care.</b> This is leave-one-out on the same {comparativeReport.hybridEnsemble.sampleSize} archive entries the rule terms were partly written from, using the in-app learned models (not the trained Logistic Regression model). It is not an independent test and overstates how well the system generalises. For the leakage-controlled results (nested cross-validation, rule terms from the held-out entry removed) see Admin › Evaluation History.
+            </div>
 
             {/* Benchmark Table */}
             <div style={{ overflowX: 'auto', marginBottom: '24px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: '#121214', borderBottom: '2px solid #27272a' }}>
-                    <th style={{ padding: '12px', color: '#71717a', fontWeight: 800, fontSize: '10px' }}>MODEL NG PAG-UURI</th>
-                    <th style={{ padding: '12px', color: '#71717a', fontWeight: 800, fontSize: '10px' }}>ACCURACY</th>
-                    <th style={{ padding: '12px', color: '#71717a', fontWeight: 800, fontSize: '10px' }}>PRECISION (MACRO)</th>
-                    <th style={{ padding: '12px', color: '#71717a', fontWeight: 800, fontSize: '10px' }}>RECALL (MACRO)</th>
-                    <th style={{ padding: '12px', color: '#71717a', fontWeight: 800, fontSize: '10px' }}>F1-SCORE</th>
-                    <th style={{ padding: '12px', color: '#71717a', fontWeight: 800, fontSize: '10px' }}>VERDICT</th>
+                    <th style={{ padding: '12px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>MODEL NG PAG-UURI</th>
+                    <th style={{ padding: '12px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>ACCURACY</th>
+                    <th style={{ padding: '12px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>PRECISION (MACRO)</th>
+                    <th style={{ padding: '12px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>RECALL (MACRO)</th>
+                    <th style={{ padding: '12px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>F1-SCORE</th>
+                    <th style={{ padding: '12px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>VERDICT</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -1791,20 +1982,20 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                   <tr style={{ borderBottom: '1px solid #27272a', background: '#18181b' }}>
                     <td style={{ padding: '12px', fontWeight: 700, color: '#f59e0b' }}>
                       1. Rule-Based (rules only)
-                      <div style={{ fontSize: '9.5px', color: '#71717a', fontWeight: 400 }}>Static keyword heuristic lookups</div>
+                      <div style={{ fontSize: '10.5px', color: '#a1a1aa', fontWeight: 400 }}>Static keyword heuristic lookups</div>
                     </td>
                     <td style={{ padding: '12px' }}>{(comparativeReport.ruleBased.accuracy * 100).toFixed(1)}%</td>
                     <td style={{ padding: '12px' }}>{comparativeReport.ruleBased.precision.toFixed(3)}</td>
                     <td style={{ padding: '12px' }}>{comparativeReport.ruleBased.recall.toFixed(3)}</td>
                     <td style={{ padding: '12px', fontWeight: 700 }}>{comparativeReport.ruleBased.f1.toFixed(3)}</td>
-                    <td style={{ padding: '12px', color: '#71717a' }}>Baseline</td>
+                    <td style={{ padding: '12px', color: '#a1a1aa' }}>Baseline</td>
                   </tr>
 
                   {/* Model 2 */}
                   <tr style={{ borderBottom: '1px solid #27272a', background: '#18181b' }}>
                     <td style={{ padding: '12px', fontWeight: 700, color: '#38bdf8' }}>
                       2. TF-IDF VSM
-                      <div style={{ fontSize: '9.5px', color: '#71717a', fontWeight: 400 }}>Statistical Vector Space Cosine Similarity</div>
+                      <div style={{ fontSize: '10.5px', color: '#a1a1aa', fontWeight: 400 }}>Statistical Vector Space Cosine Similarity</div>
                     </td>
                     <td style={{ padding: '12px' }}>{(comparativeReport.tfidfVsm.accuracy * 100).toFixed(1)}%</td>
                     <td style={{ padding: '12px' }}>{comparativeReport.tfidfVsm.precision.toFixed(3)}</td>
@@ -1817,14 +2008,14 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                   <tr style={{ borderBottom: '1px solid #27272a', background: '#18181b' }}>
                     <td style={{ padding: '12px', fontWeight: 700, color: '#c084fc' }}>
                       3. Multinomial Naive Bayes
-                      <div style={{ fontSize: '9.5px', color: '#c084fc', fontWeight: 400 }}>Supervised Machine Learning (Laplace α=1.0)</div>
+                      <div style={{ fontSize: '10.5px', color: '#c084fc', fontWeight: 400 }}>Supervised Machine Learning (Laplace α=1.0)</div>
                     </td>
                     <td style={{ padding: '12px' }}>{(comparativeReport.naiveBayes.accuracy * 100).toFixed(1)}%</td>
                     <td style={{ padding: '12px' }}>{comparativeReport.naiveBayes.precision.toFixed(3)}</td>
                     <td style={{ padding: '12px' }}>{comparativeReport.naiveBayes.recall.toFixed(3)}</td>
                     <td style={{ padding: '12px', fontWeight: 700 }}>{comparativeReport.naiveBayes.f1.toFixed(3)}</td>
                     <td style={{ padding: '12px' }}>
-                      <span style={{ background: '#a855f7', color: '#fff', padding: '1px 5px', borderRadius: '3px', fontSize: '9.5px', fontWeight: 800 }}>100% ML</span>
+                      <span style={{ background: '#a855f7', color: '#fff', padding: '1px 5px', borderRadius: '3px', fontSize: '10.5px', fontWeight: 800 }}>100% ML</span>
                     </td>
                   </tr>
 
@@ -1832,7 +2023,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                   <tr style={{ borderBottom: '1px solid #27272a', background: '#18181b' }}>
                     <td style={{ padding: '12px', fontWeight: 700, color: '#f472b6' }}>
                       4. Character N-Gram VSM
-                      <div style={{ fontSize: '9.5px', color: '#71717a', fontWeight: 400 }}>Word-bounded 3-5-gram sub-word model</div>
+                      <div style={{ fontSize: '10.5px', color: '#a1a1aa', fontWeight: 400 }}>Word-bounded 3-5-gram sub-word model</div>
                     </td>
                     <td style={{ padding: '12px' }}>{(comparativeReport.charNgram.accuracy * 100).toFixed(1)}%</td>
                     <td style={{ padding: '12px' }}>{comparativeReport.charNgram.precision.toFixed(3)}</td>
@@ -1845,7 +2036,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                   <tr style={{ background: 'rgba(16, 185, 129, 0.08)', borderBottom: '2px solid #10b981' }}>
                     <td style={{ padding: '12px', fontWeight: 700, color: '#10b981' }}>
                       5. Hybrid Ensemble (Proposed)
-                      <div style={{ fontSize: '9.5px', color: '#10b981', fontWeight: 400 }}>NB + TF-IDF + Char N-gram + k-NN (learned models only; rules = baseline)</div>
+                      <div style={{ fontSize: '10.5px', color: '#10b981', fontWeight: 400 }}>NB + TF-IDF + Char N-gram + k-NN (learned models only; rules = baseline)</div>
                     </td>
                     <td style={{ padding: '12px', fontWeight: 800, color: '#10b981' }}>{(comparativeReport.hybridEnsemble.accuracy * 100).toFixed(1)}%</td>
                     <td style={{ padding: '12px', fontWeight: 700 }}>{comparativeReport.hybridEnsemble.precision.toFixed(3)}</td>

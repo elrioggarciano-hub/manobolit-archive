@@ -47,8 +47,9 @@ export const UNCLASSIFIED_MARGIN = 0.012
 export const KNN_IN_ENSEMBLE = true
 
 // Weight of the rule-based component in the final decision (the rest comes from learned models).
-// Fixed at 0.5 a priori (not tuned): LOOCV on the 22-entry archive gave the same 90.9% accuracy for
-// rule weights 0.3, 0.5 and 0.7 when combining rule scores with the Colab-trained model.
+// Fixed at 0.5 a priori (not tuned). Nested cross-validation on the 22 verified entries selects a lower
+// weight (0.1–0.2); see docs/revision/evidence/phase3/nested-cv-results.txt and DECISION_CONFIG in
+// lib/classification/decision.ts. Any change of this value awaits the researchers' approval.
 export const RULE_WEIGHT = 0.5
 
 /**
@@ -73,6 +74,18 @@ export interface ModelScoreBreakdown {
   isUnclassified: boolean
 }
 
+/** A predicted theme with the evidence behind it (shown to the user as the theme explanation). */
+export interface ThemeResult {
+  value: string
+  confidence: number
+  ruleId: string
+  /** RULE: Andres (1985) theme rule matched; SIMILAR_ENTRIES: nearest human-verified entries carry it */
+  basis?: 'RULE' | 'SIMILAR_ENTRIES' | 'RULE_AND_SIMILAR_ENTRIES'
+  matchedTerms?: string[]
+  /** ids of the verified exemplars that voted for the theme (prefix 'verified-' for archive entries) */
+  neighborIds?: string[]
+}
+
 export interface HybridClassificationResult {
   algorithmMode: AlgorithmMode
   genre: {
@@ -82,11 +95,7 @@ export interface HybridClassificationResult {
     allScores: { genre: string; confidence: number }[]
     isUnclassified?: boolean
   }
-  themes: {
-    value: string
-    confidence: number
-    ruleId: string
-  }[]
+  themes: ThemeResult[]
   location: {
     value: string
     confidence: number
@@ -105,6 +114,8 @@ export interface HybridClassificationResult {
     topFeatures: FeatureWeight[]
     scoreBreakdown: ModelScoreBreakdown
     mathematicalExplanation: string
+    /** HYBRID_ENSEMBLE only: average of the learned models per genre (the ML half of the blend) */
+    learnedDistribution?: Record<string, number>
   }
 }
 
@@ -248,7 +259,7 @@ export function classifyHybrid(
   // --- Theme Classification ---
   // Requirement: Theme threshold requires >= 2 distinct terms AFTER deduplication.
   // If a matched keyword is a substring of a matched phrase in the same rule, count only the phrase.
-  const themeResults: { value: string; confidence: number; ruleId: string }[] = []
+  const themeResults: ThemeResult[] = []
   for (const rule of ruleSet.theme) {
     const detail = scoreRule(rule, normText, activeProfile, ruleSet)
     ruleDetails[rule.id] = detail
@@ -267,20 +278,34 @@ export function classifyHybrid(
 
     const distinctTerms = new Set(dedupedTerms)
     if (distinctTerms.size >= 2 && detail.confidence >= 0.12) {
-      themeResults.push({ value: rule.value, confidence: detail.confidence, ruleId: rule.id })
+      themeResults.push({ value: rule.value, confidence: detail.confidence, ruleId: rule.id, basis: 'RULE', matchedTerms: Array.from(distinctTerms) })
     }
   }
   themeResults.sort((a, b) => b.confidence - a.confidence)
   // Themes: Andres (1985) theme rules UNION themes learned from the nearest human-verified entries (k-NN).
   // LOOCV micro-F1 on the 22-entry archive: rules 0.17, k-NN 0.36, rules ∪ k-NN 0.40.
   const ruleThemes = themeResults.slice(0, 4)
-  const learnedThemes = models?.knn
-    ? predictThemesWithKnn(normText, models.knn).slice(0, 4).map(t => ({ value: t.value, confidence: t.confidence, ruleId: 'KNN_THEME' }))
+  const learnedThemes: ThemeResult[] = models?.knn
+    ? predictThemesWithKnn(normText, models.knn).slice(0, 4).map(t => ({
+        value: t.value,
+        confidence: t.confidence,
+        ruleId: 'KNN_THEME',
+        basis: 'SIMILAR_ENTRIES' as const,
+        neighborIds: t.neighbors.map(n => n.id),
+      }))
     : []
-  const mergedThemes = new Map<string, { value: string; confidence: number; ruleId: string }>()
+  const mergedThemes = new Map<string, ThemeResult>()
   for (const t of [...ruleThemes, ...learnedThemes]) {
     const prev = mergedThemes.get(t.value)
-    if (!prev || t.confidence > prev.confidence) mergedThemes.set(t.value, t)
+    if (!prev) { mergedThemes.set(t.value, t); continue }
+    // Same theme from both sources: keep the higher score, and the evidence of both
+    const hi = t.confidence > prev.confidence ? t : prev
+    mergedThemes.set(t.value, {
+      ...hi,
+      basis: 'RULE_AND_SIMILAR_ENTRIES',
+      matchedTerms: prev.matchedTerms || t.matchedTerms,
+      neighborIds: prev.neighborIds || t.neighborIds,
+    })
   }
   const topThemes =
     algorithmMode === 'RULE_BASED'
@@ -346,6 +371,7 @@ export function classifyHybrid(
   const useKnnVote = KNN_IN_ENSEMBLE && Boolean(knnResult && knnResult.neighbors.length > 0)
 
   const finalGenreScores: { genre: string; confidence: number; ruleId: string }[] = []
+  const learnedDistribution: Record<string, number> = {}
 
   for (const genre of candidateGenres) {
     const ruleMatch = genreScoresRule.find(s => s.genre === genre)
@@ -369,6 +395,7 @@ export function classifyHybrid(
       const learned = useKnnVote
         ? (pNB[genre] + pVSM[genre] + pChar[genre] + pKnn[genre]) / 4
         : (pNB[genre] + pVSM[genre] + pChar[genre]) / 3
+      learnedDistribution[genre] = Math.round(learned * 1000) / 1000
       combinedProb = RULE_WEIGHT * pRules[genre] + (1 - RULE_WEIGHT) * learned
     }
 
@@ -466,6 +493,7 @@ export function classifyHybrid(
       topFeatures: vsmResult.extractedFeatures,
       scoreBreakdown,
       mathematicalExplanation: mathExplanation,
+      ...(algorithmMode === 'HYBRID_ENSEMBLE' ? { learnedDistribution } : {}),
     },
   }
 }

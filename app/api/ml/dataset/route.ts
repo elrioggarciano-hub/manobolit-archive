@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { prisma } from '@/lib/database/prisma'
 import { computeContentHash } from '@/lib/classification/contentHash'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
@@ -82,6 +83,7 @@ export async function POST(request: NextRequest) {
       importedCount++
     }
 
+    await recordAudit({ action: 'IMPORT', entityType: 'LiteratureEntry', summary: `Imported ${importedCount} verified records from a dataset file` })
     return NextResponse.json({ success: true, importedCount })
   } catch (error) {
     console.error('POST /api/ml/dataset error:', error)

@@ -7,6 +7,10 @@ import { useToast } from '@/lib/context/ToastContext'
 import { requestAutoRetrain } from '@/lib/classification/autoRetrainClient'
 import { supabase } from '@/lib/supabase/client'
 import { useGenreTaxonomy, fetchThemeOptions, prettyCode, GenreDef } from '@/lib/genreTaxonomy'
+import TranslationSuggestion from '@/components/TranslationSuggestion'
+import TranscriptionPlayer from '@/components/TranscriptionPlayer'
+import { TRANSCRIPTION_SOURCE_LABEL } from '@/lib/transcription/provenance'
+import { useAutoTranslate } from '@/lib/translation/useAutoTranslate'
 
 const AUDIO_BUCKET = 'audio'
 const ALLOWED_AUDIO_TYPES = ['audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/x-wav', 'audio/ogg', 'audio/mp4', 'audio/x-m4a', 'audio/aac']
@@ -24,6 +28,8 @@ interface FormData {
   themes: string[]; culturalElements: string
   isPinned: boolean
   sourceOrder: string
+  // transcription provenance ('' = not recorded)
+  transcriptionSource: string; transcribedBy: string; transcribedAt: string; transcriptionNotes: string
 }
 
 const EMPTY: FormData = {
@@ -32,6 +38,7 @@ const EMPTY: FormData = {
   audioDuration: '', source: '', yearCollected: '', narrator: '', singer: '',
   communityLocation: '', province: 'Agusan del Sur', municipality: '', barangay: '',
   genre: '', themes: [], culturalElements: '', isPinned: false, sourceOrder: '',
+  transcriptionSource: '', transcribedBy: '', transcribedAt: '', transcriptionNotes: '',
 }
 
 interface Props {
@@ -54,6 +61,55 @@ export default function EntryForm({ initialData, mode }: Props) {
   const [activeSection, setActiveSection] = useState<'basic' | 'content' | 'location' | 'classification'>('basic')
 
   const set = (key: keyof FormData, value: any) => setForm(prev => ({ ...prev, [key]: value }))
+
+  // Automatic translation suggestions from the Manobo transcription (debounced). They are never written
+  // into a field by themselves: the user inserts one with a click and is asked to review it.
+  const [compare, setCompare] = useState<{ translation: boolean; bisayaTranslation: boolean }>({ translation: false, bisayaTranslation: false })
+  const hasTranscription = !!form.transcription?.trim()
+  const sugEn = useAutoTranslate(form.transcription || '', 'msm', 'en', { enabled: hasTranscription && (!form.translation?.trim() || compare.translation) })
+  const sugCeb = useAutoTranslate(form.transcription || '', 'msm', 'ceb', { enabled: hasTranscription && (!form.bisayaTranslation?.trim() || compare.bisayaTranslation) })
+  // Speech recognition: off unless an ASR service is configured on the server (no verified model for Agusan Manobo)
+  const [asr, setAsr] = useState<{ configured: boolean; model?: string; reason?: string } | null>(null)
+  const [drafting, setDrafting] = useState(false)
+  useEffect(() => {
+    fetch('/api/ml/transcribe').then(r => (r.ok ? r.json() : null)).then(d => d && setAsr(d)).catch(() => {})
+  }, [])
+  const requestDraft = async () => {
+    if (form.transcription?.trim() && !window.confirm('Replace the current transcription with a speech-recognition draft?')) return
+    setDrafting(true)
+    setError('')
+    try {
+      const res = await fetch('/api/ml/transcribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ audioUrl: form.audioFile }) })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Speech recognition failed')
+      setForm(prev => ({
+        ...prev,
+        transcription: data.draft,
+        transcriptionSource: 'AUTOMATIC_DRAFT',
+        transcriptionNotes: `Draft produced by ${data.model} on ${new Date().toISOString().slice(0, 10)}.`,
+      }))
+      setTranslationNotice(`Inserted a speech-recognition draft (${data.model}). It is NOT a transcription until a person has listened to the recording and corrected it.`)
+    } catch (err: any) {
+      raiseError(err?.message || 'Speech recognition failed')
+    } finally {
+      setDrafting(false)
+    }
+  }
+
+  const insertSuggestion = (field: 'translation' | 'bisayaTranslation', st: typeof sugEn) => {
+    const r = st.result
+    if (!r) return
+    if (form[field]?.trim() && !window.confirm('Replace the translation already in this field with the automatic one?')) return
+    set(field, r.translatedText)
+    const cov = r.coverage
+    setTranslationNotice(
+      `Inserted the automatic ${field === 'translation' ? 'English' : 'Bisaya (Cebuano)'} translation` +
+        (cov ? ` (${cov.translatedWords}/${cov.totalWords} words found in the lexicon)` : '') +
+        (cov?.quality.level === 'VERIFIED_PHRASE'
+          ? '. It matches a verified translation from the source studies; check that it fits this text.'
+          : '. It is a word-by-word draft: review and correct it before saving.')
+    )
+  }
 
   // Genre and theme choices from the taxonomy and the rule base in the database
   const { genres: taxonomyGenres } = useGenreTaxonomy()
@@ -108,19 +164,6 @@ export default function EntryForm({ initialData, mode }: Props) {
       const { error: uploadError } = await supabase.storage
         .from(AUDIO_BUCKET)
         .upload(path, file, { contentType: file.type || 'audio/mpeg', upsert: false })
-
-      // Also mirror the upload to the server's local storage directory
-      try {
-        const serverForm = new FormData()
-        serverForm.append('file', file)
-        serverForm.append('subfolder', 'audio')
-        await fetch('/api/admin/storage', {
-          method: 'POST',
-          body: serverForm,
-        })
-      } catch (mirrorErr) {
-        console.warn('Local storage mirror notice:', mirrorErr)
-      }
 
       if (uploadError) throw new Error(uploadError.message || 'Upload failed.')
 
@@ -190,6 +233,13 @@ export default function EntryForm({ initialData, mode }: Props) {
       return
     }
 
+    if (
+      (field === 'transcription' || field === 'manoboTitle') &&
+      !window.confirm(
+        'This writes a word-by-word lexicon rendering into the Manobo field. A transcription must come from the recording or the source document; use this only as a draft and have it checked by a speaker. Continue?'
+      )
+    ) return
+
     setTranslatingField(field)
     setError('')
     setTranslationNotice(null)
@@ -209,10 +259,11 @@ export default function EntryForm({ initialData, mode }: Props) {
             : field === 'translation'
               ? 'English'
               : 'Agusan Manobo'
+        const cov = data.result.coverage
         setTranslationNotice(
-          `✓ Auto-translated to ${targetLabel} using ManoboLit Reference Lexicon (Confidence: ${Math.round(
-            data.result.confidence * 100
-          )}%)`
+          `Auto-translated to ${targetLabel} with the ManoboLit lexicon` +
+            (cov ? ` (${cov.translatedWords}/${cov.totalWords} words found in the lexicon — coverage, not accuracy)` : '') +
+            '. Review and correct it before saving.'
         )
       } else {
         throw new Error('No translation returned')
@@ -274,14 +325,14 @@ export default function EntryForm({ initialData, mode }: Props) {
         }),
       })
 
-      if (!res.ok) throw new Error('Save failed')
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error || 'Save failed')
       showToast('success', mode === 'create' ? 'Entry created successfully.' : 'Changes saved successfully.')
       // Editing a verified entry changes the training data; the server skips retraining if nothing changed
       if (mode === 'edit') requestAutoRetrain()
       router.push(`/archive/${data.entry.id}`)
-    } catch (err) {
-      raiseError('Failed to save entry. Please try again.')
+    } catch (err: any) {
+      raiseError(err?.message && err.message !== 'Save failed' ? `Could not save: ${err.message}` : 'Failed to save entry. Please try again.')
     } finally {
       setSaving(false)
     }
@@ -485,6 +536,21 @@ export default function EntryForm({ initialData, mode }: Props) {
               <label style={labelStyle}>EXPLANATION / ANALYSIS (ENGLISH) *</label>
               <textarea className="input-anim" style={{ ...inputStyle, minHeight: '120px', resize: 'vertical' }} value={form.content} onChange={e => set('content', e.target.value)} placeholder="Enter English explanation, description, or analysis of the piece..." required />
             </div>
+            {form.audioFile && (
+              <div style={{ display: 'grid', gap: '8px' }}>
+                <TranscriptionPlayer src={form.audioFile} label="RECORDING — LISTEN WHILE YOU TRANSCRIBE" />
+                {asr?.configured ? (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <button type="button" onClick={requestDraft} disabled={drafting} style={{ padding: '5px 10px', borderRadius: '6px', border: '1px solid #38bdf8', background: 'transparent', color: '#38bdf8', fontWeight: 700, fontSize: '12px', cursor: drafting ? 'default' : 'pointer' }}>
+                      {drafting ? '⏳ Recognising…' : `🎙 Draft with speech recognition (${asr.model})`}
+                    </button>
+                    <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>A draft only: it must be checked against the recording.</span>
+                  </div>
+                ) : asr ? (
+                  <div data-testid="asr-unavailable" style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>🎙 {asr.reason}</div>
+                ) : null}
+              </div>
+            )}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                 <label style={{ ...labelStyle, marginBottom: 0 }}>MANOBO / ORIGINAL TEXT (TRANSCRIPTION)</label>
@@ -501,6 +567,38 @@ export default function EntryForm({ initialData, mode }: Props) {
                 </button>
               </div>
               <textarea className="input-anim" style={{ ...inputStyle, minHeight: '100px', resize: 'vertical' }} value={form.transcription} onChange={e => set('transcription', e.target.value)} placeholder="Enter the original text in Manobo or Cebuano as collected..." />
+              {(form.transcription?.trim() || form.transcriptionSource) && (
+                <div aria-label="Transcription provenance" style={{ marginTop: '8px', padding: '10px 12px', border: '1px dashed var(--border-color)', borderRadius: '8px', display: 'grid', gap: '8px', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
+                  <div style={{ gridColumn: '1 / -1' }}>
+                    <label style={labelStyle} htmlFor="transcription-source">HOW WAS THIS TRANSCRIPTION MADE?</label>
+                    <select id="transcription-source" style={inputStyle} value={form.transcriptionSource} onChange={e => set('transcriptionSource', e.target.value)}>
+                      <option value="">Not recorded</option>
+                      <option value="SOURCE_DOCUMENT">{TRANSCRIPTION_SOURCE_LABEL.SOURCE_DOCUMENT}</option>
+                      <option value="MANUAL_FROM_RECORDING">{TRANSCRIPTION_SOURCE_LABEL.MANUAL_FROM_RECORDING}</option>
+                      <option value="AUTOMATIC_REVIEWED">{TRANSCRIPTION_SOURCE_LABEL.AUTOMATIC_REVIEWED}</option>
+                      <option value="AUTOMATIC_DRAFT" disabled={form.transcriptionSource !== 'AUTOMATIC_DRAFT'}>{TRANSCRIPTION_SOURCE_LABEL.AUTOMATIC_DRAFT}</option>
+                    </select>
+                  </div>
+                  {form.transcriptionSource === 'AUTOMATIC_DRAFT' && (
+                    <label style={{ gridColumn: '1 / -1', display: 'flex', gap: '8px', alignItems: 'flex-start', fontSize: '12.5px', color: '#b45309' }}>
+                      <input type="checkbox" onChange={e => e.target.checked && set('transcriptionSource', 'AUTOMATIC_REVIEWED')} />
+                      <span>I listened to the whole recording and corrected this draft. (Until then the entry cannot be verified.)</span>
+                    </label>
+                  )}
+                  <div>
+                    <label style={labelStyle} htmlFor="transcribed-by">TRANSCRIBED / REVIEWED BY</label>
+                    <input id="transcribed-by" style={inputStyle} value={form.transcribedBy} onChange={e => set('transcribedBy', e.target.value)} placeholder="Name" />
+                  </div>
+                  <div>
+                    <label style={labelStyle} htmlFor="transcribed-at">DATE</label>
+                    <input id="transcribed-at" type="date" style={inputStyle} value={form.transcribedAt} onChange={e => set('transcribedAt', e.target.value)} />
+                  </div>
+                  <div style={{ gridColumn: '1 / -1' }}>
+                    <label style={labelStyle} htmlFor="transcription-notes">TRANSCRIPTION NOTES</label>
+                    <input id="transcription-notes" style={inputStyle} value={form.transcriptionNotes} onChange={e => set('transcriptionNotes', e.target.value)} placeholder="e.g. unclear passage at 0:42; speaker's dialect" />
+                  </div>
+                </div>
+              )}
             </div>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
@@ -518,6 +616,32 @@ export default function EntryForm({ initialData, mode }: Props) {
                 </button>
               </div>
               <textarea className="input-anim" style={{ ...inputStyle, minHeight: '100px', resize: 'vertical' }} value={form.translation} onChange={e => set('translation', e.target.value)} placeholder="Enter the English translation..." />
+              {hasTranscription && (!form.translation?.trim() || compare.translation) && (
+                <div style={{ marginTop: '8px' }}>
+                  <TranslationSuggestion
+                    title="SUGGESTED ENGLISH"
+                    state={sugEn}
+                    action={{
+                      label: form.translation?.trim() ? 'Replace with this translation' : 'Use this translation',
+                      onClick: () => insertSuggestion('translation', sugEn),
+                      // nothing translated: the "translation" would only repeat the Manobo words
+                      disabled: sugEn.result?.coverage?.quality.level === 'NONE',
+                      note: sugEn.result?.coverage?.quality.level === 'NONE'
+                        ? 'No word was found in the lexicon, so there is nothing to insert; write this translation yourself.'
+                        : 'Inserted text is a draft to review, not a verified translation.',
+                    }}
+                  />
+                </div>
+              )}
+              {hasTranscription && !!form.translation?.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setCompare(c => ({ ...c, translation: !c.translation }))}
+                  style={{ marginTop: '6px', background: 'transparent', border: 'none', color: '#38bdf8', fontSize: '11px', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+                >
+                  {compare.translation ? 'Hide the automatic translation' : 'Compare with the automatic translation'}
+                </button>
+              )}
             </div>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
@@ -541,6 +665,32 @@ export default function EntryForm({ initialData, mode }: Props) {
                 </button>
               </div>
               <textarea className="input-anim" style={{ ...inputStyle, minHeight: '100px', resize: 'vertical' }} value={form.bisayaTranslation} onChange={e => set('bisayaTranslation', e.target.value)} placeholder="Enter the Bisaya (Cebuano) translation..." />
+              {hasTranscription && (!form.bisayaTranslation?.trim() || compare.bisayaTranslation) && (
+                <div style={{ marginTop: '8px' }}>
+                  <TranslationSuggestion
+                    title="SUGGESTED BISAYA (CEBUANO)"
+                    state={sugCeb}
+                    action={{
+                      label: form.bisayaTranslation?.trim() ? 'Replace with this translation' : 'Use this translation',
+                      onClick: () => insertSuggestion('bisayaTranslation', sugCeb),
+                      // nothing translated: the "translation" would only repeat the Manobo words
+                      disabled: sugCeb.result?.coverage?.quality.level === 'NONE',
+                      note: sugCeb.result?.coverage?.quality.level === 'NONE'
+                        ? 'No word was found in the lexicon, so there is nothing to insert; write this translation yourself.'
+                        : 'Inserted text is a draft to review, not a verified translation.',
+                    }}
+                  />
+                </div>
+              )}
+              {hasTranscription && !!form.bisayaTranslation?.trim() && (
+                <button
+                  type="button"
+                  onClick={() => setCompare(c => ({ ...c, bisayaTranslation: !c.bisayaTranslation }))}
+                  style={{ marginTop: '6px', background: 'transparent', border: 'none', color: '#38bdf8', fontSize: '11px', fontWeight: 700, cursor: 'pointer', padding: 0 }}
+                >
+                  {compare.bisayaTranslation ? 'Hide the automatic translation' : 'Compare with the automatic translation'}
+                </button>
+              )}
             </div>
             <div>
               <label style={labelStyle}>CULTURAL ELEMENTS (comma-separated)</label>

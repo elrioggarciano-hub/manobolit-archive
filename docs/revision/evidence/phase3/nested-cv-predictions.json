@@ -1,0 +1,3642 @@
+{
+  "framework-strict-termLOO": [
+    {
+      "id": "cmvnxgn290000awurstdp4fdh",
+      "title": "Ka nilugdang iyan on usab paibabow",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.3076,
+      "ruleVector": [
+        0.096,
+        0.404,
+        0.096,
+        0.404
+      ],
+      "mlVector": [
+        0.2461,
+        0.2176,
+        0.2287,
+        0.3076
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.3558,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3172,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.7556,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnad0001awur5hbvddjs",
+      "title": "Kapoit to Kanak Kahimtang",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "SONG",
+      "mlTop": 0.3376,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2143,
+        0.2103,
+        0.2379,
+        0.3376
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2938,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3288,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.6921,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2857,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgndm0002awurbswjwf5u",
+      "title": "Kasaysayan tu Katribuhan",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.3796,
+      "ruleVector": [
+        0.138,
+        0.585,
+        0.138,
+        0.138
+      ],
+      "mlVector": [
+        0.223,
+        0.1865,
+        0.211,
+        0.3796
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.3857,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3554,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.6354,
+        "innerAccuracy": 0.6667,
+        "innerRisk": 0.3333,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgngu0003awurd1ls30t7",
+      "title": "Opaw on tu Kabubunganan",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.3362,
+      "ruleVector": [
+        0.138,
+        0.585,
+        0.138,
+        0.138
+      ],
+      "mlVector": [
+        0.2336,
+        0.2093,
+        0.2209,
+        0.3362
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.3972,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3164,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.7103,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2857,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnk20004awurerpzucdc",
+      "title": "Kadikiluman",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.2828,
+      "ruleVector": [
+        0.138,
+        0.138,
+        0.138,
+        0.585
+      ],
+      "mlVector": [
+        0.2639,
+        0.2168,
+        0.2366,
+        0.2828
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.4339,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.313,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.7556,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnne0005awur0f5n5v8w",
+      "title": "Panultihon (Life is hard)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "PROVERB",
+      "mlTop": 0.282,
+      "ruleVector": [
+        0.138,
+        0.585,
+        0.138,
+        0.138
+      ],
+      "mlVector": [
+        0.2361,
+        0.282,
+        0.2662,
+        0.2157
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.4335,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3123,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.6171,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2857,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnql0006awurlinvhtmg",
+      "title": "Panultihon (Trust slowly)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3085,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.219,
+        0.2586,
+        0.3085,
+        0.2139
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2792,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.3026,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.7448,
+        "innerAccuracy": 0.8095,
+        "innerRisk": 0.1905,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgntr0007awurbl837ni7",
+      "title": "Panultihon (Peace and cure loneliness)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "SONG",
+      "mlTop": 0.2728,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2302,
+        0.2306,
+        0.2665,
+        0.2728
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2614,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.2705,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.7193,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnwx0008awurjw4x5974",
+      "title": "Panultihon (Change your life)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2942,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2087,
+        0.2689,
+        0.2942,
+        0.2283
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2721,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2897,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.7118,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo030009awurc7f4qx96",
+      "title": "Panultihon (Attitude matters most)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2837,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2332,
+        0.2485,
+        0.2837,
+        0.2346
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2669,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2804,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.7118,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo3c000aawurlj0566ik",
+      "title": "Kan isda diya tu sapa (The Fish in the Stream)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "SONG",
+      "mlTop": 0.2735,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2642,
+        0.2165,
+        0.2458,
+        0.2735
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2618,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.2735,
+      "selection": {
+        "weight": 0,
+        "threshold": 0,
+        "innerMacroF1": 0.7431,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo6g000bawuri9kyo1sb",
+      "title": "Diwata duun tu wuhig (The Fairy of the Stream)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3362,
+      "ruleVector": [
+        0.046,
+        0.861,
+        0.046,
+        0.046
+      ],
+      "mlVector": [
+        0.3362,
+        0.2274,
+        0.2108,
+        0.2256
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.5442,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.3362,
+      "selection": {
+        "weight": 0,
+        "threshold": 0,
+        "innerMacroF1": 0.6742,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2857,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo9m000cawura7gvmbxo",
+      "title": "Yumad diya tu bubungan (The Mountain Native)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3118,
+      "ruleVector": [
+        0.138,
+        0.585,
+        0.138,
+        0.138
+      ],
+      "mlVector": [
+        0.3118,
+        0.2172,
+        0.226,
+        0.245
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.4011,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.3118,
+      "selection": {
+        "weight": 0,
+        "threshold": 0,
+        "innerMacroF1": 0.6742,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2857,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgocr000dawur922xnfd3",
+      "title": "Tagbanwa tu Batasan (The Fairy of Misfortune)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3378,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.3378,
+        0.1956,
+        0.2293,
+        0.2372
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2939,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.3378,
+      "selection": {
+        "weight": 0,
+        "threshold": 0,
+        "innerMacroF1": 0.6742,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2857,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgofz000eawurnhvtejos",
+      "title": "Batong (Beans)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3065,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.1937,
+        0.2655,
+        0.3065,
+        0.2342
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2782,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.3008,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.6518,
+        "innerAccuracy": 0.6667,
+        "innerRisk": 0.3333,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgoj3000fawur8q4u714a",
+      "title": "Gitanom na tabako (Planted Tobacco)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3123,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.213,
+        0.2437,
+        0.3123,
+        0.231
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2811,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.3061,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0.3,
+        "innerMacroF1": 0.5668,
+        "innerAccuracy": 0.5714,
+        "innerRisk": 0.3333,
+        "innerCoverage": 0.4286
+      }
+    },
+    {
+      "id": "cmvnxgom7000gawur9w6ejezs",
+      "title": "Tubo (Sugar Cane)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2938,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2346,
+        0.2485,
+        0.2938,
+        0.223
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2719,
+      "hybridNested": "UNCLASSIFIED",
+      "hybridNestedTop": 0.2895,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0.3,
+        "innerMacroF1": 0.6012,
+        "innerAccuracy": 0.619,
+        "innerRisk": 0.3333,
+        "innerCoverage": 0.5238
+      }
+    },
+    {
+      "id": "cmvnxgopd000hawurnc0h6dkn",
+      "title": "Lubi (Coconut)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3039,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2178,
+        0.2369,
+        0.3039,
+        0.2415
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2769,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2985,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.6339,
+        "innerAccuracy": 0.6667,
+        "innerRisk": 0.3333,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgosl000iawur72f32ymm",
+      "title": "Damgo (Dream)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2561,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2525,
+        0.2489,
+        0.2561,
+        0.2424
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2531,
+      "hybridNested": "UNCLASSIFIED",
+      "hybridNestedTop": 0.2555,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0.3,
+        "innerMacroF1": 0.621,
+        "innerAccuracy": 0.619,
+        "innerRisk": 0.2857,
+        "innerCoverage": 0.5238
+      }
+    },
+    {
+      "id": "cmvnxgovq000jawurtx7fu6gl",
+      "title": "Anino (Shadow)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "PROVERB",
+      "mlTop": 0.3074,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.1928,
+        0.3074,
+        0.2765,
+        0.2233
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2787,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3016,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0.3,
+        "innerMacroF1": 0.6339,
+        "innerAccuracy": 0.6667,
+        "innerRisk": 0.3095,
+        "innerCoverage": 0.381
+      }
+    },
+    {
+      "id": "cmvnxgoyx000kawurm8pvofao",
+      "title": "Uling (Charcoal)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2637,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2406,
+        0.2572,
+        0.2637,
+        0.2385
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2569,
+      "hybridNested": "UNCLASSIFIED",
+      "hybridNestedTop": 0.2623,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0.3,
+        "innerMacroF1": 0.6339,
+        "innerAccuracy": 0.6667,
+        "innerRisk": 0.3095,
+        "innerCoverage": 0.4762
+      }
+    },
+    {
+      "id": "cmvnxgp23000lawurh0cascmz",
+      "title": "Kahayag (Light)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.264,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2413,
+        0.2502,
+        0.264,
+        0.2445
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.257,
+      "hybridNested": "UNCLASSIFIED",
+      "hybridNestedTop": 0.2626,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0.3,
+        "innerMacroF1": 0.6339,
+        "innerAccuracy": 0.6667,
+        "innerRisk": 0.3095,
+        "innerCoverage": 0.4762
+      }
+    }
+  ],
+  "framework-only-termLOO": [
+    {
+      "id": "cmvnxgn290000awurstdp4fdh",
+      "title": "Ka nilugdang iyan on usab paibabow",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.3076,
+      "ruleVector": [
+        0.04,
+        0.17,
+        0.04,
+        0.749
+      ],
+      "mlVector": [
+        0.2461,
+        0.2176,
+        0.2287,
+        0.3076
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5283,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3076,
+      "selection": {
+        "weight": 0,
+        "threshold": 0,
+        "innerMacroF1": 0.7556,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnad0001awur5hbvddjs",
+      "title": "Kapoit to Kanak Kahimtang",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.3376,
+      "ruleVector": [
+        0.046,
+        0.046,
+        0.046,
+        0.861
+      ],
+      "mlVector": [
+        0.2143,
+        0.2103,
+        0.2379,
+        0.3376
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5993,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.4423,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.7381,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgndm0002awurbswjwf5u",
+      "title": "Kasaysayan tu Katribuhan",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.3796,
+      "ruleVector": [
+        0.096,
+        0.404,
+        0.096,
+        0.404
+      ],
+      "mlVector": [
+        0.223,
+        0.1865,
+        0.211,
+        0.3796
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.3918,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3845,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.7381,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgngu0003awurd1ls30t7",
+      "title": "Opaw on tu Kabubunganan",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.3362,
+      "ruleVector": [
+        0.096,
+        0.404,
+        0.096,
+        0.404
+      ],
+      "mlVector": [
+        0.2336,
+        0.2093,
+        0.2209,
+        0.3362
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.3701,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3497,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.7381,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnk20004awurerpzucdc",
+      "title": "Kadikiluman",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.2828,
+      "ruleVector": [
+        0.024,
+        0.024,
+        0.024,
+        0.927
+      ],
+      "mlVector": [
+        0.2639,
+        0.2168,
+        0.2366,
+        0.2828
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.6049,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.4116,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0.3,
+        "innerMacroF1": 0.7556,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2143,
+        "innerCoverage": 0.6667
+      }
+    },
+    {
+      "id": "cmvnxgnne0005awur0f5n5v8w",
+      "title": "Panultihon (Life is hard)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "PROVERB",
+      "mlTop": 0.282,
+      "ruleVector": [
+        0.138,
+        0.585,
+        0.138,
+        0.138
+      ],
+      "mlVector": [
+        0.2361,
+        0.282,
+        0.2662,
+        0.2157
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.4335,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3426,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.6717,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnql0006awurlinvhtmg",
+      "title": "Panultihon (Trust slowly)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3085,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.219,
+        0.2586,
+        0.3085,
+        0.2139
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2792,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2968,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.7995,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.1429,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgntr0007awurbl837ni7",
+      "title": "Panultihon (Peace and cure loneliness)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.2728,
+      "ruleVector": [
+        0.138,
+        0.138,
+        0.138,
+        0.585
+      ],
+      "mlVector": [
+        0.2302,
+        0.2306,
+        0.2665,
+        0.2728
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.4289,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3352,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.7778,
+        "innerAccuracy": 0.8095,
+        "innerRisk": 0.1905,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnwx0008awurjw4x5974",
+      "title": "Panultihon (Change your life)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2942,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2087,
+        0.2689,
+        0.2942,
+        0.2283
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2721,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2853,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.7665,
+        "innerAccuracy": 0.8095,
+        "innerRisk": 0.1905,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo030009awurc7f4qx96",
+      "title": "Panultihon (Attitude matters most)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2837,
+      "ruleVector": [
+        0.045,
+        0.045,
+        0.865,
+        0.045
+      ],
+      "mlVector": [
+        0.2332,
+        0.2485,
+        0.2837,
+        0.2346
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.5744,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.7665,
+        "innerAccuracy": 0.8095,
+        "innerRisk": 0.1905,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo3c000aawurlj0566ik",
+      "title": "Kan isda diya tu sapa (The Fish in the Stream)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "FOLKTALE",
+      "mlOnly": "SONG",
+      "mlTop": 0.2735,
+      "ruleVector": [
+        0.924,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "mlVector": [
+        0.2642,
+        0.2165,
+        0.2458,
+        0.2735
+      ],
+      "hybridFixed": "FOLKTALE",
+      "hybridFixedTop": 0.5941,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.2735,
+      "selection": {
+        "weight": 0,
+        "threshold": 0,
+        "innerMacroF1": 0.7431,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo6g000bawuri9kyo1sb",
+      "title": "Diwata duun tu wuhig (The Fairy of the Stream)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "FOLKTALE",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3362,
+      "ruleVector": [
+        0.641,
+        0.324,
+        0.018,
+        0.018
+      ],
+      "mlVector": [
+        0.3362,
+        0.2274,
+        0.2108,
+        0.2256
+      ],
+      "hybridFixed": "FOLKTALE",
+      "hybridFixedTop": 0.4886,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.3362,
+      "selection": {
+        "weight": 0,
+        "threshold": 0,
+        "innerMacroF1": 0.6742,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2857,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo9m000cawura7gvmbxo",
+      "title": "Yumad diya tu bubungan (The Mountain Native)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3118,
+      "ruleVector": [
+        0.072,
+        0.305,
+        0.318,
+        0.305
+      ],
+      "mlVector": [
+        0.3118,
+        0.2172,
+        0.226,
+        0.245
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.275,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.275,
+      "selection": {
+        "weight": 0.5,
+        "threshold": 0,
+        "innerMacroF1": 0.7431,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgocr000dawur922xnfd3",
+      "title": "Tagbanwa tu Batasan (The Fairy of Misfortune)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3378,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.3378,
+        0.1956,
+        0.2293,
+        0.2372
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2939,
+      "hybridNested": "UNCLASSIFIED",
+      "hybridNestedTop": 0.2763,
+      "selection": {
+        "weight": 0.7,
+        "threshold": 0.3,
+        "innerMacroF1": 0.6829,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2381,
+        "innerCoverage": 0.7143
+      }
+    },
+    {
+      "id": "cmvnxgofz000eawurnhvtejos",
+      "title": "Batong (Beans)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3065,
+      "ruleVector": [
+        0.023,
+        0.023,
+        0.93,
+        0.023
+      ],
+      "mlVector": [
+        0.1937,
+        0.2655,
+        0.3065,
+        0.2342
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.6182,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4312,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0.3,
+        "innerMacroF1": 0.7064,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2619,
+        "innerCoverage": 0.6667
+      }
+    },
+    {
+      "id": "cmvnxgoj3000fawur8q4u714a",
+      "title": "Gitanom na tabako (Planted Tobacco)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3123,
+      "ruleVector": [
+        0.023,
+        0.023,
+        0.93,
+        0.023
+      ],
+      "mlVector": [
+        0.213,
+        0.2437,
+        0.3123,
+        0.231
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.6211,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4358,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0.3,
+        "innerMacroF1": 0.6757,
+        "innerAccuracy": 0.6667,
+        "innerRisk": 0.2619,
+        "innerCoverage": 0.6667
+      }
+    },
+    {
+      "id": "cmvnxgom7000gawur9w6ejezs",
+      "title": "Tubo (Sugar Cane)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2938,
+      "ruleVector": [
+        0.045,
+        0.045,
+        0.865,
+        0.045
+      ],
+      "mlVector": [
+        0.2346,
+        0.2485,
+        0.2938,
+        0.223
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.5794,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4081,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0.3,
+        "innerMacroF1": 0.7064,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2381,
+        "innerCoverage": 0.7143
+      }
+    },
+    {
+      "id": "cmvnxgopd000hawurnc0h6dkn",
+      "title": "Lubi (Coconut)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3039,
+      "ruleVector": [
+        0.045,
+        0.045,
+        0.865,
+        0.045
+      ],
+      "mlVector": [
+        0.2178,
+        0.2369,
+        0.3039,
+        0.2415
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.5844,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4161,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.7362,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2381,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgosl000iawur72f32ymm",
+      "title": "Damgo (Dream)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2561,
+      "ruleVector": [
+        0.135,
+        0.135,
+        0.594,
+        0.135
+      ],
+      "mlVector": [
+        0.2525,
+        0.2489,
+        0.2561,
+        0.2424
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.4251,
+      "hybridNested": "UNCLASSIFIED",
+      "hybridNestedTop": 0.2899,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0.3,
+        "innerMacroF1": 0.6757,
+        "innerAccuracy": 0.6667,
+        "innerRisk": 0.2619,
+        "innerCoverage": 0.7619
+      }
+    },
+    {
+      "id": "cmvnxgovq000jawurtx7fu6gl",
+      "title": "Anino (Shadow)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "PROVERB",
+      "mlTop": 0.3074,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.1928,
+        0.3074,
+        0.2765,
+        0.2233
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2787,
+      "hybridNested": "UNCLASSIFIED",
+      "hybridNestedTop": 0.2959,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0.3,
+        "innerMacroF1": 0.7362,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2143,
+        "innerCoverage": 0.7619
+      }
+    },
+    {
+      "id": "cmvnxgoyx000kawurm8pvofao",
+      "title": "Uling (Charcoal)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2637,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2406,
+        0.2572,
+        0.2637,
+        0.2385
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2569,
+      "hybridNested": "UNCLASSIFIED",
+      "hybridNestedTop": 0.261,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0.3,
+        "innerMacroF1": 0.7362,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2143,
+        "innerCoverage": 0.7619
+      }
+    },
+    {
+      "id": "cmvnxgp23000lawurh0cascmz",
+      "title": "Kahayag (Light)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.264,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2413,
+        0.2502,
+        0.264,
+        0.2445
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.257,
+      "hybridNested": "UNCLASSIFIED",
+      "hybridNestedTop": 0.2612,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0.3,
+        "innerMacroF1": 0.7362,
+        "innerAccuracy": 0.7619,
+        "innerRisk": 0.2143,
+        "innerCoverage": 0.7619
+      }
+    }
+  ],
+  "framework-strict": [
+    {
+      "id": "cmvnxgn290000awurstdp4fdh",
+      "title": "Ka nilugdang iyan on usab paibabow",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.3076,
+      "ruleVector": [
+        0.023,
+        0.095,
+        0.023,
+        0.86
+      ],
+      "mlVector": [
+        0.2461,
+        0.2176,
+        0.2287,
+        0.3076
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5838,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3628,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnad0001awur5hbvddjs",
+      "title": "Kapoit to Kanak Kahimtang",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "SONG",
+      "mlTop": 0.3376,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2143,
+        0.2103,
+        0.2379,
+        0.3376
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2938,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3288,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8971,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgndm0002awurbswjwf5u",
+      "title": "Kasaysayan tu Katribuhan",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.3796,
+      "ruleVector": [
+        0.138,
+        0.585,
+        0.138,
+        0.138
+      ],
+      "mlVector": [
+        0.223,
+        0.1865,
+        0.211,
+        0.3796
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.3857,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3554,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8971,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgngu0003awurd1ls30t7",
+      "title": "Opaw on tu Kabubunganan",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.3362,
+      "ruleVector": [
+        0.023,
+        0.095,
+        0.023,
+        0.86
+      ],
+      "mlVector": [
+        0.2336,
+        0.2093,
+        0.2209,
+        0.3362
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5981,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3886,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnk20004awurerpzucdc",
+      "title": "Kadikiluman",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.2828,
+      "ruleVector": [
+        0.138,
+        0.138,
+        0.138,
+        0.585
+      ],
+      "mlVector": [
+        0.2639,
+        0.2168,
+        0.2366,
+        0.2828
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.4339,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.313,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnne0005awur0f5n5v8w",
+      "title": "Panultihon (Life is hard)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "PROVERB",
+      "mlTop": 0.282,
+      "ruleVector": [
+        0.024,
+        0.927,
+        0.024,
+        0.024
+      ],
+      "mlVector": [
+        0.2361,
+        0.282,
+        0.2662,
+        0.2157
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.6045,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3465,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8478,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.1429,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnql0006awurlinvhtmg",
+      "title": "Panultihon (Trust slowly)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3085,
+      "ruleVector": [
+        0.138,
+        0.585,
+        0.138,
+        0.138
+      ],
+      "mlVector": [
+        0.219,
+        0.2586,
+        0.3085,
+        0.2139
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.4218,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2914,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.9416,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgntr0007awurbl837ni7",
+      "title": "Panultihon (Peace and cure loneliness)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.2728,
+      "ruleVector": [
+        0.024,
+        0.927,
+        0.024,
+        0.024
+      ],
+      "mlVector": [
+        0.2302,
+        0.2306,
+        0.2665,
+        0.2728
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.5788,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3002,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8478,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.1429,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnwx0008awurjw4x5974",
+      "title": "Panultihon (Change your life)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2942,
+      "ruleVector": [
+        0.024,
+        0.927,
+        0.024,
+        0.024
+      ],
+      "mlVector": [
+        0.2087,
+        0.2689,
+        0.2942,
+        0.2283
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.5979,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3347,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8478,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.1429,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo030009awurc7f4qx96",
+      "title": "Panultihon (Attitude matters most)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2837,
+      "ruleVector": [
+        0.024,
+        0.927,
+        0.024,
+        0.024
+      ],
+      "mlVector": [
+        0.2332,
+        0.2485,
+        0.2837,
+        0.2346
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.5877,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3163,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8478,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.1429,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo3c000aawurlj0566ik",
+      "title": "Kan isda diya tu sapa (The Fish in the Stream)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "SONG",
+      "mlTop": 0.2735,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2642,
+        0.2165,
+        0.2458,
+        0.2735
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2618,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.2712,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8917,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo6g000bawuri9kyo1sb",
+      "title": "Diwata duun tu wuhig (The Fairy of the Stream)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3362,
+      "ruleVector": [
+        0.046,
+        0.861,
+        0.046,
+        0.046
+      ],
+      "mlVector": [
+        0.3362,
+        0.2274,
+        0.2108,
+        0.2256
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.5442,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3541,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.7939,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.1429,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo9m000cawura7gvmbxo",
+      "title": "Yumad diya tu bubungan (The Mountain Native)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3118,
+      "ruleVector": [
+        0.138,
+        0.585,
+        0.138,
+        0.138
+      ],
+      "mlVector": [
+        0.3118,
+        0.2172,
+        0.226,
+        0.245
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.4011,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.2908,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.7939,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.1429,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgocr000dawur922xnfd3",
+      "title": "Tagbanwa tu Batasan (The Fairy of Misfortune)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3378,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.3378,
+        0.1956,
+        0.2293,
+        0.2372
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2939,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.3378,
+      "selection": {
+        "weight": 0,
+        "threshold": 0,
+        "innerMacroF1": 0.6742,
+        "innerAccuracy": 0.7143,
+        "innerRisk": 0.2857,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgofz000eawurnhvtejos",
+      "title": "Batong (Beans)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3065,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.1937,
+        0.2655,
+        0.3065,
+        0.2342
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2782,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.3008,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8582,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.1429,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgoj3000fawur8q4u714a",
+      "title": "Gitanom na tabako (Planted Tobacco)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3123,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.213,
+        0.2437,
+        0.3123,
+        0.231
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2811,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.3061,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8157,
+        "innerAccuracy": 0.8095,
+        "innerRisk": 0.1905,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgom7000gawur9w6ejezs",
+      "title": "Tubo (Sugar Cane)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2938,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2346,
+        0.2485,
+        0.2938,
+        0.223
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2719,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2895,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8582,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.1429,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgopd000hawurnc0h6dkn",
+      "title": "Lubi (Coconut)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3039,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2178,
+        0.2369,
+        0.3039,
+        0.2415
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2769,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2985,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8558,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.1429,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgosl000iawur72f32ymm",
+      "title": "Damgo (Dream)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2561,
+      "ruleVector": [
+        0.135,
+        0.135,
+        0.594,
+        0.135
+      ],
+      "mlVector": [
+        0.2525,
+        0.2489,
+        0.2561,
+        0.2424
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.4251,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2899,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8157,
+        "innerAccuracy": 0.8095,
+        "innerRisk": 0.1905,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgovq000jawurtx7fu6gl",
+      "title": "Anino (Shadow)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "PROVERB",
+      "mlTop": 0.3074,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.1928,
+        0.3074,
+        0.2765,
+        0.2233
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2787,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3016,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8996,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgoyx000kawurm8pvofao",
+      "title": "Uling (Charcoal)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2637,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2406,
+        0.2572,
+        0.2637,
+        0.2385
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2569,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2623,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8996,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgp23000lawurh0cascmz",
+      "title": "Kahayag (Light)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.264,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2413,
+        0.2502,
+        0.264,
+        0.2445
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.257,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2626,
+      "selection": {
+        "weight": 0.1,
+        "threshold": 0,
+        "innerMacroF1": 0.8996,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    }
+  ],
+  "framework-only": [
+    {
+      "id": "cmvnxgn290000awurstdp4fdh",
+      "title": "Ka nilugdang iyan on usab paibabow",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.3076,
+      "ruleVector": [
+        0.023,
+        0.095,
+        0.023,
+        0.86
+      ],
+      "mlVector": [
+        0.2461,
+        0.2176,
+        0.2287,
+        0.3076
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5838,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.4181,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnad0001awur5hbvddjs",
+      "title": "Kapoit to Kanak Kahimtang",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.3376,
+      "ruleVector": [
+        0.046,
+        0.046,
+        0.046,
+        0.861
+      ],
+      "mlVector": [
+        0.2143,
+        0.2103,
+        0.2379,
+        0.3376
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5993,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.4423,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgndm0002awurbswjwf5u",
+      "title": "Kasaysayan tu Katribuhan",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.3796,
+      "ruleVector": [
+        0.096,
+        0.404,
+        0.096,
+        0.404
+      ],
+      "mlVector": [
+        0.223,
+        0.1865,
+        0.211,
+        0.3796
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.3918,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3845,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgngu0003awurd1ls30t7",
+      "title": "Opaw on tu Kabubunganan",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.3362,
+      "ruleVector": [
+        0.023,
+        0.095,
+        0.023,
+        0.86
+      ],
+      "mlVector": [
+        0.2336,
+        0.2093,
+        0.2209,
+        0.3362
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5981,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.4409,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnk20004awurerpzucdc",
+      "title": "Kadikiluman",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.2828,
+      "ruleVector": [
+        0.024,
+        0.024,
+        0.024,
+        0.927
+      ],
+      "mlVector": [
+        0.2639,
+        0.2168,
+        0.2366,
+        0.2828
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.6049,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.4116,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnne0005awur0f5n5v8w",
+      "title": "Panultihon (Life is hard)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "PROVERB",
+      "mlTop": 0.282,
+      "ruleVector": [
+        0.024,
+        0.927,
+        0.024,
+        0.024
+      ],
+      "mlVector": [
+        0.2361,
+        0.282,
+        0.2662,
+        0.2157
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.6045,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.411,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9063,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnql0006awurlinvhtmg",
+      "title": "Panultihon (Trust slowly)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3085,
+      "ruleVector": [
+        0.138,
+        0.585,
+        0.138,
+        0.138
+      ],
+      "mlVector": [
+        0.219,
+        0.2586,
+        0.3085,
+        0.2139
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.4218,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3239,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 1,
+        "innerAccuracy": 1,
+        "innerRisk": 0,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgntr0007awurbl837ni7",
+      "title": "Panultihon (Peace and cure loneliness)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.2728,
+      "ruleVector": [
+        0.023,
+        0.86,
+        0.023,
+        0.095
+      ],
+      "mlVector": [
+        0.2302,
+        0.2306,
+        0.2665,
+        0.2728
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.5453,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3565,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9556,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnwx0008awurjw4x5974",
+      "title": "Panultihon (Change your life)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2942,
+      "ruleVector": [
+        0.024,
+        0.927,
+        0.024,
+        0.024
+      ],
+      "mlVector": [
+        0.2087,
+        0.2689,
+        0.2942,
+        0.2283
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.5979,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.4005,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9556,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo030009awurc7f4qx96",
+      "title": "Panultihon (Attitude matters most)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2837,
+      "ruleVector": [
+        0.017,
+        0.641,
+        0.325,
+        0.017
+      ],
+      "mlVector": [
+        0.2332,
+        0.2485,
+        0.2837,
+        0.2346
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.4447,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.327,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9556,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo3c000aawurlj0566ik",
+      "title": "Kan isda diya tu sapa (The Fish in the Stream)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "FOLKTALE",
+      "mlOnly": "SONG",
+      "mlTop": 0.2735,
+      "ruleVector": [
+        0.924,
+        0.025,
+        0.025,
+        0.025
+      ],
+      "mlVector": [
+        0.2642,
+        0.2165,
+        0.2458,
+        0.2735
+      ],
+      "hybridFixed": "FOLKTALE",
+      "hybridFixedTop": 0.5941,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.3962,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo6g000bawuri9kyo1sb",
+      "title": "Diwata duun tu wuhig (The Fairy of the Stream)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "FOLKTALE",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3362,
+      "ruleVector": [
+        0.641,
+        0.324,
+        0.018,
+        0.018
+      ],
+      "mlVector": [
+        0.3362,
+        0.2274,
+        0.2108,
+        0.2256
+      ],
+      "hybridFixed": "FOLKTALE",
+      "hybridFixedTop": 0.4886,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.5496,
+      "selection": {
+        "weight": 0.7,
+        "threshold": 0,
+        "innerMacroF1": 0.896,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo9m000cawura7gvmbxo",
+      "title": "Yumad diya tu bubungan (The Mountain Native)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3118,
+      "ruleVector": [
+        0.072,
+        0.305,
+        0.318,
+        0.305
+      ],
+      "mlVector": [
+        0.3118,
+        0.2172,
+        0.226,
+        0.245
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.275,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.275,
+      "selection": {
+        "weight": 0.5,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgocr000dawur922xnfd3",
+      "title": "Tagbanwa tu Batasan (The Fairy of Misfortune)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3378,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.3378,
+        0.1956,
+        0.2293,
+        0.2372
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2939,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.2763,
+      "selection": {
+        "weight": 0.7,
+        "threshold": 0,
+        "innerMacroF1": 0.896,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgofz000eawurnhvtejos",
+      "title": "Batong (Beans)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3065,
+      "ruleVector": [
+        0.023,
+        0.023,
+        0.93,
+        0.023
+      ],
+      "mlVector": [
+        0.1937,
+        0.2655,
+        0.3065,
+        0.2342
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.6182,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4312,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.958,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgoj3000fawur8q4u714a",
+      "title": "Gitanom na tabako (Planted Tobacco)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3123,
+      "ruleVector": [
+        0.023,
+        0.023,
+        0.93,
+        0.023
+      ],
+      "mlVector": [
+        0.213,
+        0.2437,
+        0.3123,
+        0.231
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.6211,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4358,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9167,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgom7000gawur9w6ejezs",
+      "title": "Tubo (Sugar Cane)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2938,
+      "ruleVector": [
+        0.045,
+        0.045,
+        0.865,
+        0.045
+      ],
+      "mlVector": [
+        0.2346,
+        0.2485,
+        0.2938,
+        0.223
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.5794,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4081,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9167,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgopd000hawurnc0h6dkn",
+      "title": "Lubi (Coconut)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3039,
+      "ruleVector": [
+        0.045,
+        0.045,
+        0.865,
+        0.045
+      ],
+      "mlVector": [
+        0.2178,
+        0.2369,
+        0.3039,
+        0.2415
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.5844,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4161,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.958,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgosl000iawur72f32ymm",
+      "title": "Damgo (Dream)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2561,
+      "ruleVector": [
+        0.045,
+        0.045,
+        0.865,
+        0.045
+      ],
+      "mlVector": [
+        0.2525,
+        0.2489,
+        0.2561,
+        0.2424
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.5606,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.3779,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0.3,
+        "innerMacroF1": 0.8741,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.0952,
+        "innerCoverage": 0.8095
+      }
+    },
+    {
+      "id": "cmvnxgovq000jawurtx7fu6gl",
+      "title": "Anino (Shadow)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "PROVERB",
+      "mlTop": 0.3074,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.1928,
+        0.3074,
+        0.2765,
+        0.2233
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2787,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.2959,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.958,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgoyx000kawurm8pvofao",
+      "title": "Uling (Charcoal)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2637,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2406,
+        0.2572,
+        0.2637,
+        0.2385
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2569,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.261,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.958,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgp23000lawurh0cascmz",
+      "title": "Kahayag (Light)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.264,
+      "ruleVector": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "mlVector": [
+        0.2413,
+        0.2502,
+        0.264,
+        0.2445
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.257,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2612,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.958,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    }
+  ],
+  "framework-only-legacy8": [
+    {
+      "id": "cmvnxgn290000awurstdp4fdh",
+      "title": "Ka nilugdang iyan on usab paibabow",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.3076,
+      "ruleVector": [
+        0.021,
+        0.087,
+        0.021,
+        0.788
+      ],
+      "mlVector": [
+        0.2461,
+        0.2176,
+        0.2287,
+        0.3076
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5478,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.4517,
+      "selection": {
+        "weight": 0.3,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnad0001awur5hbvddjs",
+      "title": "Kapoit to Kanak Kahimtang",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.3376,
+      "ruleVector": [
+        0.039,
+        0.039,
+        0.039,
+        0.726
+      ],
+      "mlVector": [
+        0.2143,
+        0.2103,
+        0.2379,
+        0.3376
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5318,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.4153,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgndm0002awurbswjwf5u",
+      "title": "Kasaysayan tu Katribuhan",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.3796,
+      "ruleVector": [
+        0.069,
+        0.292,
+        0.069,
+        0.292
+      ],
+      "mlVector": [
+        0.223,
+        0.1865,
+        0.211,
+        0.3796
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.3358,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.3621,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgngu0003awurd1ls30t7",
+      "title": "Opaw on tu Kabubunganan",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.3362,
+      "ruleVector": [
+        0.021,
+        0.087,
+        0.021,
+        0.788
+      ],
+      "mlVector": [
+        0.2336,
+        0.2093,
+        0.2209,
+        0.3362
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5621,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.4265,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnk20004awurerpzucdc",
+      "title": "Kadikiluman",
+      "trueLabel": "SONG",
+      "majority": "RIDDLE",
+      "rulesOnly": "SONG",
+      "mlOnly": "SONG",
+      "mlTop": 0.2828,
+      "ruleVector": [
+        0.022,
+        0.022,
+        0.022,
+        0.845
+      ],
+      "mlVector": [
+        0.2639,
+        0.2168,
+        0.2366,
+        0.2828
+      ],
+      "hybridFixed": "SONG",
+      "hybridFixedTop": 0.5639,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.4514,
+      "selection": {
+        "weight": 0.3,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnne0005awur0f5n5v8w",
+      "title": "Panultihon (Life is hard)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "PROVERB",
+      "mlTop": 0.282,
+      "ruleVector": [
+        0.022,
+        0.845,
+        0.022,
+        0.022
+      ],
+      "mlVector": [
+        0.2361,
+        0.282,
+        0.2662,
+        0.2157
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.5635,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.6761,
+      "selection": {
+        "weight": 0.7,
+        "threshold": 0,
+        "innerMacroF1": 0.9053,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnql0006awurlinvhtmg",
+      "title": "Panultihon (Trust slowly)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3085,
+      "ruleVector": [
+        0.089,
+        0.376,
+        0.089,
+        0.089
+      ],
+      "mlVector": [
+        0.219,
+        0.2586,
+        0.3085,
+        0.2139
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.3173,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.2821,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 1,
+        "innerAccuracy": 1,
+        "innerRisk": 0,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgntr0007awurbl837ni7",
+      "title": "Panultihon (Peace and cure loneliness)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "SONG",
+      "mlTop": 0.2728,
+      "ruleVector": [
+        0.021,
+        0.788,
+        0.021,
+        0.087
+      ],
+      "mlVector": [
+        0.2302,
+        0.2306,
+        0.2665,
+        0.2728
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.5093,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3421,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9556,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgnwx0008awurjw4x5974",
+      "title": "Panultihon (Change your life)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2942,
+      "ruleVector": [
+        0.022,
+        0.845,
+        0.022,
+        0.022
+      ],
+      "mlVector": [
+        0.2087,
+        0.2689,
+        0.2942,
+        0.2283
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.5569,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.3841,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9556,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo030009awurc7f4qx96",
+      "title": "Panultihon (Attitude matters most)",
+      "trueLabel": "PROVERB",
+      "majority": "RIDDLE",
+      "rulesOnly": "PROVERB",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2837,
+      "ruleVector": [
+        0.016,
+        0.601,
+        0.304,
+        0.016
+      ],
+      "mlVector": [
+        0.2332,
+        0.2485,
+        0.2837,
+        0.2346
+      ],
+      "hybridFixed": "PROVERB",
+      "hybridFixedTop": 0.4247,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.319,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9556,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo3c000aawurlj0566ik",
+      "title": "Kan isda diya tu sapa (The Fish in the Stream)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "FOLKTALE",
+      "mlOnly": "SONG",
+      "mlTop": 0.2735,
+      "ruleVector": [
+        0.839,
+        0.023,
+        0.023,
+        0.023
+      ],
+      "mlVector": [
+        0.2642,
+        0.2165,
+        0.2458,
+        0.2735
+      ],
+      "hybridFixed": "FOLKTALE",
+      "hybridFixedTop": 0.5516,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.3792,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo6g000bawuri9kyo1sb",
+      "title": "Diwata duun tu wuhig (The Fairy of the Stream)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "FOLKTALE",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3362,
+      "ruleVector": [
+        0.57,
+        0.289,
+        0.016,
+        0.016
+      ],
+      "mlVector": [
+        0.3362,
+        0.2274,
+        0.2108,
+        0.2256
+      ],
+      "hybridFixed": "FOLKTALE",
+      "hybridFixedTop": 0.4531,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.5232,
+      "selection": {
+        "weight": 0.8,
+        "threshold": 0,
+        "innerMacroF1": 0.896,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgo9m000cawura7gvmbxo",
+      "title": "Yumad diya tu bubungan (The Mountain Native)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3118,
+      "ruleVector": [
+        0.056,
+        0.237,
+        0.246,
+        0.237
+      ],
+      "mlVector": [
+        0.3118,
+        0.2172,
+        0.226,
+        0.245
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.241,
+      "hybridNested": "SONG",
+      "hybridNestedTop": 0.241,
+      "selection": {
+        "weight": 0.5,
+        "threshold": 0,
+        "innerMacroF1": 0.9606,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgocr000dawur922xnfd3",
+      "title": "Tagbanwa tu Batasan (The Fairy of Misfortune)",
+      "trueLabel": "FOLKTALE",
+      "majority": "RIDDLE",
+      "rulesOnly": "FOLKTALE",
+      "mlOnly": "FOLKTALE",
+      "mlTop": 0.3378,
+      "ruleVector": [
+        0.09,
+        0.09,
+        0.09,
+        0.09
+      ],
+      "mlVector": [
+        0.3378,
+        0.1956,
+        0.2293,
+        0.2372
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2139,
+      "hybridNested": "FOLKTALE",
+      "hybridNestedTop": 0.1396,
+      "selection": {
+        "weight": 0.8,
+        "threshold": 0,
+        "innerMacroF1": 0.896,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgofz000eawurnhvtejos",
+      "title": "Batong (Beans)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3065,
+      "ruleVector": [
+        0.021,
+        0.021,
+        0.85,
+        0.021
+      ],
+      "mlVector": [
+        0.1937,
+        0.2655,
+        0.3065,
+        0.2342
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.5782,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4152,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.958,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgoj3000fawur8q4u714a",
+      "title": "Gitanom na tabako (Planted Tobacco)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3123,
+      "ruleVector": [
+        0.021,
+        0.021,
+        0.85,
+        0.021
+      ],
+      "mlVector": [
+        0.213,
+        0.2437,
+        0.3123,
+        0.231
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.5811,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.4198,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9167,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgom7000gawur9w6ejezs",
+      "title": "Tubo (Sugar Cane)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2938,
+      "ruleVector": [
+        0.038,
+        0.038,
+        0.734,
+        0.038
+      ],
+      "mlVector": [
+        0.2346,
+        0.2485,
+        0.2938,
+        0.223
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.5139,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.3819,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.9167,
+        "innerAccuracy": 0.9048,
+        "innerRisk": 0.0952,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgopd000hawurnc0h6dkn",
+      "title": "Lubi (Coconut)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.3039,
+      "ruleVector": [
+        0.038,
+        0.038,
+        0.734,
+        0.038
+      ],
+      "mlVector": [
+        0.2178,
+        0.2369,
+        0.3039,
+        0.2415
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.5189,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.3899,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.958,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgosl000iawur72f32ymm",
+      "title": "Damgo (Dream)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "RIDDLE",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2561,
+      "ruleVector": [
+        0.038,
+        0.038,
+        0.734,
+        0.038
+      ],
+      "mlVector": [
+        0.2525,
+        0.2489,
+        0.2561,
+        0.2424
+      ],
+      "hybridFixed": "RIDDLE",
+      "hybridFixedTop": 0.4951,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.3517,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0.25,
+        "innerMacroF1": 0.8741,
+        "innerAccuracy": 0.8571,
+        "innerRisk": 0.0952,
+        "innerCoverage": 0.9048
+      }
+    },
+    {
+      "id": "cmvnxgovq000jawurtx7fu6gl",
+      "title": "Anino (Shadow)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "PROVERB",
+      "mlTop": 0.3074,
+      "ruleVector": [
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "mlVector": [
+        0.1928,
+        0.3074,
+        0.2765,
+        0.2233
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.2162,
+      "hybridNested": "PROVERB",
+      "hybridNestedTop": 0.2709,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.958,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgoyx000kawurm8pvofao",
+      "title": "Uling (Charcoal)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.2637,
+      "ruleVector": [
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "mlVector": [
+        0.2406,
+        0.2572,
+        0.2637,
+        0.2385
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.1944,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.236,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.958,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    },
+    {
+      "id": "cmvnxgp23000lawurh0cascmz",
+      "title": "Kahayag (Light)",
+      "trueLabel": "RIDDLE",
+      "majority": "RIDDLE",
+      "rulesOnly": "UNCLASSIFIED",
+      "mlOnly": "RIDDLE",
+      "mlTop": 0.264,
+      "ruleVector": [
+        0.125,
+        0.125,
+        0.125,
+        0.125
+      ],
+      "mlVector": [
+        0.2413,
+        0.2502,
+        0.264,
+        0.2445
+      ],
+      "hybridFixed": "UNCLASSIFIED",
+      "hybridFixedTop": 0.1945,
+      "hybridNested": "RIDDLE",
+      "hybridNestedTop": 0.2362,
+      "selection": {
+        "weight": 0.2,
+        "threshold": 0,
+        "innerMacroF1": 0.958,
+        "innerAccuracy": 0.9524,
+        "innerRisk": 0.0476,
+        "innerCoverage": 1
+      }
+    }
+  ]
+}

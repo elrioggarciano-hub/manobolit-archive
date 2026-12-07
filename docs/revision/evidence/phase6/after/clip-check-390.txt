@@ -1,0 +1,52 @@
+# 390 px clipping check (content cut off inside a container; not caught by the page-overflow audit)
+## Before the fix
+/admin › Evaluation History: card 816 px wide in a 390 px viewport (measured with m-eval.js before the grid fix; first clip run below was after that fix)
+/: 0 clipped
+/dashboard: 0 clipped
+/explore: 0 clipped
+/archive/cmvnxgp23000lawurh0cascmz: 0 clipped
+/classification: 0 clipped
+/translator: 0 clipped
+/about: 0 clipped
+/manual: 0 clipped
+/admin › Archive Entries: 0 clipped
+/admin › Review Queue: 2 clipped
+   BUTTON w=57 right=398 "ALL"
+   BUTTON w=90 right=496 "📖 Hide Taxonomy"
+/admin › Trained Model: 2 clipped
+   H2 w=357 right=394 "🧪 Trained Model (Genre Classifier)"
+   CODE w=357 right=394 "notebooks/ManoboLit_Genre_Classifier_Trainer.ipynb"
+/admin › Dataset & Taxonomies: 3 clipped
+   SPAN w=81 right=396 "(ANDRES_1985)"
+   SPAN w=81 right=396 "(ANDRES_1985)"
+   SPAN w=81 right=407 "(ANDRES_1985)"
+/admin › Classification Rules: 0 clipped
+/admin › Training Corpus: 0 clipped
+/admin › Lexicon & Dictionary: 0 clipped
+/admin › Vocabulary Review: 0 clipped
+/admin › Evaluation History: 0 clipped
+/admin › Audit Log: 0 clipped
+/admin › User Manual & PDF: 0 clipped
+TOTAL 7
+
+## After the fixes
+/: 0 clipped
+/dashboard: 0 clipped
+/explore: 0 clipped
+/archive/cmvnxgp23000lawurh0cascmz: 0 clipped
+/classification: 0 clipped
+/translator: 0 clipped
+/about: 0 clipped
+/manual: 0 clipped
+/admin › Archive Entries: 0 clipped
+/admin › Review Queue: 0 clipped
+/admin › Trained Model: 0 clipped
+/admin › Dataset & Taxonomies: 0 clipped
+/admin › Classification Rules: 0 clipped
+/admin › Training Corpus: 0 clipped
+/admin › Lexicon & Dictionary: 0 clipped
+/admin › Vocabulary Review: 0 clipped
+/admin › Evaluation History: 0 clipped
+/admin › Audit Log: 0 clipped
+/admin › User Manual & PDF: 0 clipped
+TOTAL 0

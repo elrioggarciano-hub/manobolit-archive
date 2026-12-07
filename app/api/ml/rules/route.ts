@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
+import { syncRuleTerms } from '@/lib/classification/ruleTerms'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
 import { ruleRowToRule, validateRuleInput } from '@/lib/classification/ruleStore'
@@ -56,7 +58,9 @@ export async function POST(request: NextRequest) {
         sortOrder: (last._max.sortOrder ?? 0) + 1,
       },
     })
+    if (rule.type !== 'LOCATION') await syncRuleTerms([rule.id], 'ADMIN_ADDED')
     await ensureActiveModels(true)
+    await recordAudit({ action: 'CREATE', entityType: 'ClassificationRule', entityId: rule.id, summary: `Created ${rule.type} rule ${rule.id} (${rule.value})`, after: rule })
     return NextResponse.json({ rule: ruleRowToRule(rule) }, { status: 201 })
   } catch (error) {
     console.error('POST /api/ml/rules error:', error)

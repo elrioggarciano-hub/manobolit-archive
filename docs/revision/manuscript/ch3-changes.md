@@ -1,0 +1,419 @@
+# Chapter 3 (Methodology): Revision Changes
+
+Base document: Manuscript_Chapter_1-5_Final nagud.pdf (30 November 2026), the version defended on 1 December 2026. Page numbers are the printed page numbers of that PDF. Revision date: 6 December 2026.
+
+## How to use this document
+
+Each change gives its location, the current text (shortened), the revised text to paste into your Word file, and the minutes item it answers. Minutes items are numbered as in the official minutes (F-TGN-004, items 1 to 16). "Summary" refers to the summary paragraph of the minutes.
+
+Text marked **[TO VERIFY: …]** depends on a decision or on data that only the proponents can supply. Do not submit the chapter until every such mark is resolved. All marks are listed again at the end of this document.
+
+Every number in the revised text was taken from the system or from the saved evaluation records on 4 to 6 December 2026. The evidence files are named in the notes, under docs/revision/evidence/ in the project folder.
+
+## Minutes items answered in this chapter
+
+| Minutes item | Where in Chapter 3 |
+|---|---|
+| 1. Separate test set; classification of a new entry | Changes 3.11, 3.20 |
+| 2. Rule score, model score and final decision for every result | Changes 3.5, 3.6, 3.8 |
+| 3. Keyword list per genre based on literature; highlighting | Changes 3.5, 3.6 |
+| 4. Criteria and evidence for theme, genre and location | Changes 3.6, 3.10 |
+| 5. Lexicon coverage; recomputed confidence; words with no equivalent | Change 3.12 |
+| 6. Automatic translation while typing | Change 3.12 |
+| 7–11. Vocabulary expansion, new-word detection, duplicates, admin queue, lexicon dashboard | Changes 3.3, 3.13 |
+| 12–13. Audio linked to transcription; full demonstration | Changes 3.15, 3.21 |
+| 14. Final-score formula and abstention | Changes 3.7, 3.8, 3.9 |
+| 15. Evaluation report with confusion matrix, precision, recall, F1 | Change 3.20 |
+| 16. Actual test results behind 72.7%, 77%, 90.9% and 0.79 | Changes 3.7, 3.20, 3.22 |
+| Summary: translation to English, Bisaya and Cebuano | Change 3.12 |
+| Summary: integrate existing Manobo dictionaries | Change 3.13 |
+
+## Changes
+
+### Change 3.1 — Software Process Model (p. 29), new closing paragraph
+
+**Location:** end of "Software Process Model", after "…followed these steps to make sure everything was done correctly."
+
+**Answers:** general (documents how the post-defense revision was carried out).
+
+::: revised
+After the final defense on December 1, 2026, the panel's resolutions, as recorded in the official minutes, were treated as a new set of requirements. The system went through one more pass of the same steps: the requirements were taken from the minutes, the affected modules were redesigned and implemented, and the whole system was tested again before the manuscript was revised. Changes to the database were made only by adding tables and columns through versioned migrations, so that no archived record was removed or overwritten.
+:::
+
+### Change 3.2 — Functional requirements (pp. 30–31), replace the list
+
+**Location:** "User Requirements", "Functional Requirements", items 1 to 12.
+
+**Answers:** items 2, 3, 4, 5, 6, 7–11, 12, 14 and 15.
+
+**Why:** the list must describe what the revised system does. Items 1, 5, 9, 11 and 12 are unchanged; items 2, 3, 4, 6, 7, 8 and 10 are revised; items 13 to 15 are new.
+
+::: revised
+1. Provide a searchable digital archive. Store entries with complete metadata, audio, transcription, translations, and provenance. Search and filter by genre, theme, keyword, municipality, and barangay.
+2. Perform rule-based genre classification supported by machine learning. Classify entries using rules based on Eugenio's (1993) taxonomy, combined with a trained model. For every result, show the rule score, the machine-learning score, and the final score of each genre, the formula that combines them, and the threshold. Mark an entry as Unclassified, with the reason, when the final score is below the threshold or the text is too short.
+3. Perform thematic classification. Assign themes using rules based on Andres's (1985) framework, supported by the themes of the most similar verified entries, and show the evidence for each theme.
+4. Explain each classification. Show the matched rule terms highlighted in the Manobo text and its translation, the learned words, the similar entries, the genre definition, and the basis of the location (named in the text, recorded with the entry, taken from the source, or not identified).
+5. Validate Manobo language content. Validate each word through finite-state affix decomposition against the SIL Webonary dictionary and the Agusan Manobo Bible.
+6. Provide automatic translation support. Translate Agusan Manobo to English or Bisaya (Cebuano) while the user types, matching verified phrases before single words. Show the share of words found in verified sources, a quality label, and the list of words with no equivalent.
+7. Support audio playback and transcription. Play the archived recordings with their full transcriptions displayed, and keep the recording playing while browsing other pages. Support the manual transcription of a new recording and record how each transcription was produced.
+8. Generate analytics and reports. Produce frequency charts, a barangay distribution map, and statistics. Report the evaluation of the classification engine with its date, data, confusion matrix, precision, recall, and F1-score.
+9. Export archive records. Export cultural heritage records and reports as CSV and JSON.
+10. Manage classification knowledge. Allow reviewers to manage rules, rule keywords with their source, lexicon, locations, and the trained model without changing the program.
+11. Support user role management. Differentiate access privileges between administrators and general users.
+12. Allow submission of new oral heritage entries. Accept new entries for automated classification, review, and storage.
+13. Detect and review new vocabulary. Extract the words of new entries that are not yet in the lexicon into a review queue, flag possible duplicates and spelling variants, and add a word to the lexicon only after an administrator approves it with a meaning.
+14. Keep evaluation records. Save every evaluation of the classification engine with its date, protocol, dataset version, and results, so that each reported figure can be traced to its source.
+15. Record administrator actions. Keep an audit log of every change made by an administrator, with the date and the values before and after the change.
+:::
+
+### Change 3.3 — Non-functional requirement 6, Security (p. 33)
+
+**Location:** "6. Security".
+
+::: revised
+6. Security. Protect archived data from unauthorized access through authentication and access control, and record every administrator change in an audit log.
+:::
+
+### Change 3.4 — System Requirements (p. 33), one sentence
+
+**Location:** "The Google Gemini service is used only to word the explanation…"
+
+**Current text:**
+
+> The Google Gemini service is used only to word the explanation of a classification from the evidence that the system itself produced; it never decides the genre.
+
+::: revised
+When it is configured, the Google Gemini service is used only to word the explanation of a classification from the evidence that the system itself produced; it never decides the genre, and a fixed template is used when it is not available. [TO VERIFY: whether the Gemini key is set on the deployed system (Vercel). If it is not, write "A fixed template words the explanation" and delete the Gemini sentence.]
+:::
+
+### Change 3.5 — Rule-Based Classification Engine Design, first paragraph (p. 34)
+
+**Location:** first paragraph under "Rule-Based Classification Engine Design".
+
+**Answers:** items 2 and 3.
+
+**Why:** the current text says the engine "averages" the two scores and gives no account of where the keywords come from. The panel asked for a keyword list per genre based on related literature (item 3).
+
+::: revised
+The ManoboLit Archive uses a rule-based classification engine to sort oral heritage entries into genres and themes. The genre rules come from Eugenio's (1993) taxonomy, and the theme rules from Andres's (1985) framework. The rules are stored in the ClassificationRule table, where reviewers can add, edit, or deactivate them, so no rule is written in the program code. Every keyword, phrase, and context clue of a rule is also kept as a separate record in a keyword repository (the RuleTerm table), with its language, its provenance (taken from the framework literature, discovered from verified entries, or added by an administrator), its citation, and notes. The repository shows, for each term, which rule profile uses it and how many verified entries of each genre contain it, so that a term taken from the archive itself can be told apart from a term taken from the literature. A machine-learning model trained on the human-verified entries supports the rules. The engine combines the rule score and the model score with fixed weights (Formula 7) and shows both scores with every result.
+
+At the time of revision, the repository holds 904 terms (444 genre terms and 460 theme terms). Their literature citations have not yet been recorded. [TO VERIFY: enter the source and page of each genre term from Eugenio (1993) and of each theme term from Andres (1985), then replace this sentence with the number of cited terms. Terms that cannot be traced to the literature should be marked "discovered from verified entries" or removed from the production rule profile.]
+:::
+
+**Note:** of the 444 genre terms, 342 occur in none of the 22 archive texts, and 42 terms used in production occur only in verified entries of their own genre (evidence/phase3/rule-terms-summary.txt). The second figure is the reason for the term-held-out evaluation in Change 3.20.
+
+### Change 3.6 — The eight processing steps (pp. 34–35), replace steps 5 and 8 and add a location step
+
+**Location:** the numbered list "When a new oral heritage entry is processed, the engine follows eight steps".
+
+**Answers:** items 2, 4 and 14.
+
+**Why:** step 5 omits the minimum-text rule and the reasons for abstaining; step 8 omits the score card, the highlighting and the location. The list becomes nine steps; change "eight steps" to "nine steps" in the sentence before it.
+
+::: revised
+5. Combination and Decision. The rule score and the model score of each genre are combined with fixed weights into a final score (Formula 7). The genre with the highest final score is accepted only if that score reaches the threshold and the text has at least three words; otherwise, the entry is marked Unclassified, with the reason, for review (Formula 8).
+
+8. Location Identification. The location of the entry is taken, in order of priority, from a place named in the text, the location recorded with the entry, or the source citation. A place name counts only as a capitalized whole word found in the barangay list; a name shared by two places is treated as ambiguous and not used. When none applies, the location is reported as "Location Not Identified". The system never guesses a location.
+
+9. Classification Output. The genre, themes, location and its basis, matched rule terms, similar entries, and validation status are stored in the Classification table together with the score card: the rule score, the model score, and the final score of every genre, the weights, the threshold, and any reason for abstaining. The matched rule terms are highlighted in the Manobo text and the translation, and the result is displayed with an explanation.
+:::
+
+### Change 3.7 — Formula 7 (p. 37), replace the sentence about the weight
+
+**Location:** after Formula 7.
+
+**Answers:** items 14 and 16.
+
+**Current text:**
+
+> The weight was fixed in advance and was not tuned on the test data.
+
+**Why:** this sentence is not accurate. The weight 0.5 and the threshold 0.35 were set by the proponents and then checked on the same 22 entries that are used to evaluate the engine; no separate test data existed. The revised text says so and reports what a proper selection procedure chose.
+
+::: revised
+The weight w = 0.5 and the threshold τ = 0.35 (Formula 8) were set by the proponents before the revision and were checked on the same 22 verified entries that are used to evaluate the engine, because no separate labelled data existed. They were therefore not chosen on independent data. During the revision, the weight and the threshold were also selected by nested cross-validation (see Data Analysis), which chose w = 0.2 and τ = 0 for the rule profile used in production. [TO VERIFY: decision D1. Either keep w = 0.5 and τ = 0.35 as fixed values and say so, or adopt w = 0.2 and τ = 0 and update Formulas 7 and 8, Table 1 and Figure 4. Note that τ = 0 means the engine abstains only when the text is too short.]
+
+The final score is a weighted blend of two scores between 0 and 1. It is not a calibrated probability that the genre is correct; how often the engine is correct is reported separately in Chapter 4.
+:::
+
+### Change 3.8 — Formula 8 (p. 37), revised decision rule
+
+**Location:** Formula 8 and the sentence before it.
+
+**Answers:** items 2 and 14.
+
+::: revised
+Formula 8. Decision with abstention. The genre with the highest final score is chosen only if that score reaches τ = 0.35 and the text of the entry has at least m = 3 words; otherwise, the entry is Unclassified and is sent to an administrator. The reason is shown with the result: "below the threshold", "too little text", or both.
+
+ĝ = arg max_g S(g), if max_g S(g) ≥ τ and words(d) ≥ m; otherwise UNCLASSIFIED, where τ = 0.35 and m = 3.
+
+The result also carries two warnings that do not change the decision: "no rule evidence" when no genre rule matched the text, and "rules and model disagree" when the genre with the highest rule score differs from the genre with the highest model score.
+:::
+
+**Note:** rewrite the equation in the Word equation editor in the same style as the current Formula 8. The minimum of three words is a policy value; it was not tuned.
+
+### Change 3.9 — Paragraph after Formula 8 on the built-in models (p. 37)
+
+**Location:** "When no model from Google Colab has been uploaded, the system uses its built-in learned models instead… the threshold is 0.27, and the top two genres must differ by at least 0.012."
+
+**Answers:** item 14.
+
+**Why:** the displayed and saved decision now always uses Formula 8, whichever model supplies the machine-learning score. The 0.27 and 0.012 values are no longer used for the decision.
+
+::: revised
+When no trained model is active, the machine-learning score in Formula 7 is the average of four models trained in the system on the same verified entries (Naive Bayes, word TF-IDF similarity, character n-gram similarity, and k-nearest neighbors). The decision rule (Formula 8) and its threshold stay the same, and the result is labelled so that the user knows that the built-in models supplied the machine-learning score.
+:::
+
+### Change 3.10 — Formulas 9 to 11, themes (pp. 37–38), new paragraph after Formula 11
+
+**Location:** after "A theme found by both keeps its higher confidence, and at most six themes are shown."
+
+**Answers:** item 4.
+
+**Why:** when an archive entry is classified, the most similar verified entry is the entry itself, so its own verified themes are counted as evidence. Phase 7 test C8 found this for all 63 themes shown for the 22 archive entries.
+
+::: revised
+When an entry that is already in the archive is classified, its own verified record is among the similar entries of Formula 10, so its own themes support the result. The system discloses this with every theme to which it applies. The themes shown for archive entries are therefore a description of the archive, not evidence that the theme rules work on new texts. The similar-entry memory also contains author-written training texts that are not field data. [TO VERIFY: the number of author-written training texts in the TrainingCorpusDocument table at submission time, and whether to keep them.]
+:::
+
+### Change 3.11 — Table 1, worked example (p. 38), one sentence after the table
+
+**Location:** after "…the entry would have been marked Unclassified and sent to an administrator."
+
+**Answers:** item 2.
+
+::: revised
+The same quantities (the rule score, the model score, both weighted contributions, and the final score of each genre, with the threshold and any reason for abstaining) are displayed as a score card with every classification in the system, and they are stored with each saved classification.
+:::
+
+### Change 3.12 — Translation (p. 40), replace the section
+
+**Location:** the whole "Translation" section.
+
+**Answers:** items 5 and 6; summary point on English, Bisaya and Cebuano.
+
+**Why:** the current section does not describe the automatic translation, the order of matching, the coverage and quality indicators, or the list of words with no equivalent, all of which the panel asked for.
+
+::: revised
+Translation
+
+Translation runs automatically while the user types: one request is sent when the user stops typing for a short moment (400 milliseconds on the Translator page and 600 milliseconds on the Classification page and the entry form), and a newer request cancels an older one. Agusan Manobo is translated to English or to Bisaya (Cebuano, ISO 639-3 code ceb), and English or Bisaya to Agusan Manobo. [TO VERIFY: the minutes list "English, Bisaya, and Cebuano" separately. The system treats Bisaya and Cebuano as one language. Either state here that "Bisaya" in this study means Cebuano, or note that a separate Cebuano translation requires a source of Cebuano translations that the study does not have.]
+
+Each input passes through the following steps, and each word is counted once:
+
+1. Phrase matching. The longest verified phrase translations from the source studies are matched first, without overlap. Answer labels of riddles ("Answer: …", "Tubag: …") are removed from the stored phrases before matching, so that a riddle is translated without giving its answer away.
+2. Word lookup. Each remaining word is looked up in the lexicon and the verified word list.
+3. Affix decomposition. A word that is not listed is reduced to an SIL Webonary root by removing one known prefix or suffix (see Lexical Validation).
+4. Learned suggestion. For Manobo and Bisaya, a word pair learned from the verified line pairs with IBM Model 1 (Brown et al., 1993), trained for 15 iterations of expectation-maximization, is shown when its probability is at least 0.5. A learned suggestion is marked as such and is not counted as translated.
+5. Untranslated words. Every word that is still not translated is listed for manual review.
+
+Formula 12a. Translation coverage. The share of the words of the input that were translated by a verified phrase, a lexicon entry, or an affix decomposition. Learned suggestions are not counted.
+
+Coverage = (words translated in steps 1 to 3) / (number of words in the input)
+
+The coverage is shown with a quality label: "Verified phrase" when the whole input matches one verified translation; "High coverage" when the coverage is at least 0.8; "Partial" from 0.5 to below 0.8; "Low" above 0 and below 0.5; and "No match" when no word was found. The label describes how much of the input was found in verified sources. It does not measure whether the translation is correct, and word-by-word output is labelled as a gloss that has not been checked for grammar or meaning in context.
+:::
+
+**Note:** Formula 12a is a new number placed after Formula 12, so the formulas after it keep their numbers. Renumber all formulas in order if your format requires it.
+
+### Change 3.13 — New section after "Translation": Vocabulary Extraction and Review
+
+**Location:** insert a new section between "Translation" (p. 40) and "Learning from New Entries".
+
+**Answers:** items 7, 8, 9, 10 and 11; summary point on integrating existing Manobo dictionaries.
+
+::: revised
+Vocabulary Extraction and Review
+
+The lexicon is expanded only through review. When an entry is created or edited, every word of its title and transcription is checked against the lexicon (Lexical Validation, states 1 to 4) and the verified word list. A word that is not found is added to a review queue (the PendingVocabulary table) with the number of times it occurs and the lines in which it occurs. It is never added to the lexicon automatically, and a word that is already in the queue is counted again rather than added twice.
+
+For each queued word, the system shows possible duplicates without merging them: a spelling variant (for example, o and u written for the same sound), the same word with a known prefix or suffix, or a similar spelling (Formula 12b). It also shows whether the word occurs in the Agusan Manobo Bible.
+
+Formula 12b. Spelling similarity. For two forms a and b of four or more letters, where lev(a, b) is the least number of single-letter insertions, deletions, and substitutions that turn a into b:
+
+similarity(a, b) = 1 − lev(a, b) / max(|a|, |b|), and the pair is flagged when similarity(a, b) ≥ 0.8.
+
+An administrator approves, edits, or rejects each queued word. Approval requires an English or Bisaya translation or a definition, and it is refused when the same spelling is already in the lexicon, unless the administrator marks it as a different meaning. The reviewer and the date are recorded, every decision is written to the audit log, and an approved word becomes a lexicon entry with the status "Approved".
+
+Words from an existing dictionary or word list are brought in through the same queue. An import requires the identifier of the source, its citation, and its license or permission, which stay attached to every imported word, and the source's translations are shown to the reviewer as proposals. A lexicon dashboard shows the number of distinct forms, the original lexicon, the words added through review, the size of the queue, and the number of entries from each source.
+
+At the time of revision, the lexicon held 266 original rows (158 from SIL Webonary and 108 from the archive word list), which represent 198 distinct Manobo forms, and the review queue held 406 candidate forms extracted from the 22 entries. No queued word has yet been approved, because a meaning must come from a speaker or a cited source. [TO VERIFY: the counts at submission time, and the dictionary sources that were imported with their licenses (decision Q4).]
+:::
+
+### Change 3.14 — Learning from New Entries (pp. 40–41), add items 6 and 7
+
+**Location:** the numbered list under "Learning from New Entries", after item 5.
+
+**Answers:** items 8 and 1.
+
+::: revised
+6. The words of the entry that are not yet in the lexicon are added to the review queue (see Vocabulary Extraction and Review).
+7. An entry can be verified only with a genre. A result marked Unclassified cannot be confirmed as a genre, and an unreviewed machine transcription cannot be verified, so neither can enter the training or evaluation data.
+:::
+
+### Change 3.15 — Audio Playback and Transcription Display (p. 41), replace the section
+
+**Location:** the whole section.
+
+**Answers:** items 12 and 13.
+
+**Why:** the panel asked that uploaded audio be linked to the analysis through transcription or manual lyrics. No speech-recognition model exists for Agusan Manobo, so the methodology must say how a new recording becomes text.
+
+::: revised
+Audio, Transcription, and Display
+
+Each entry with a recording has an audio player, and its complete Manobo transcription is displayed beside it with the English and Bisaya translations. A persistent player keeps the recording playing while the user browses other pages. Line-by-line synchronization of the transcription with the recording is not included.
+
+A new recording becomes text through manual transcription. The entry editor provides a transcription player with three-second skips, playback at 0.5, 0.75, and 1 times the normal speed, and keyboard shortcuts that work while typing. Each transcription records how it was produced: copied from the source study or document; typed by a person while listening to the recording; a speech-recognition draft corrected by a person who listened to the recording; or a speech-recognition draft not yet reviewed. The name of the person and the date are required when a person listened to the recording. The transcription and its translation are then classified and translated like any other entry. A recording can also be played on the Classification page next to the text box without being uploaded.
+
+Automatic speech recognition is not used. The Massively Multilingual Speech (MMS) project of Meta lists Agusan Manobo (msm) for language identification only, with no speech-recognition model (Pratap et al., 2024). [TO VERIFY: add this reference to the reference list (full entry in the Chapter 2 change document), or cite the MMS language-coverage page with its access date of December 4, 2026.] The system has an optional, switched-off connection for a speech-recognition service, and its output can only be stored as a draft that a person must review before the entry can be verified. A candidate model for a related Manobo variety would first have to be measured on the 21 archived recordings with word and character error rates. [TO VERIFY: decision Q6. If such a model is tested, report its error rates here; otherwise keep this paragraph as it is.]
+:::
+
+### Change 3.16 — Figure 4 description (pp. 43–44)
+
+**Location:** the paragraph under Figure 4.
+
+**Answers:** items 2 and 14.
+
+::: revised
+Figure 4 describes the process followed to classify a literature entry written in Manobo and English. The entry is cleaned and scored by the genre rules and by the trained model at the same time. The two scores are combined with fixed weights into a final score; if the final score reaches 0.35 and the text has at least three words, the genre is assigned, and the themes, the location, and the lexical validation follow. Otherwise, the entry is flagged as Unclassified, with the reason, for manual administrator review. In both cases, the result is saved to the database with its score card and explanation.
+:::
+
+**Figure to update:** add the minimum-text check, the location step, and "save with score card" to the diagram.
+
+### Change 3.17 — Figure 5 description, the database (pp. 44–45)
+
+**Location:** the paragraph under Figure 5.
+
+**Answers:** items 3, 10, 11 and 15.
+
+::: revised
+Figure 5 illustrates the database structure of the ManoboLit Archive System. LiteratureEntry stores the literary works with their metadata, audio, full transcription, and provenance, including how each transcription was produced. Classification keeps every classification result with its score card, and ClassificationReview keeps each decision of a reviewer; both are linked to an entry. ClassificationRule and CategoryDefinition hold the genre and theme rules and definitions of Eugenio (1993) and Andres (1985), and RuleTerm holds each rule keyword with its language, provenance, and citation. LexiconEntry holds the dictionary words with their source and verification status, PendingVocabulary holds the words waiting for review, and BibleVerse holds the Agusan Manobo Bible used in lexical validation. ParallelTranslation holds the verified line translations. TrainingCorpusDocument holds the verified texts used for training, MLModelRegistry holds the trained models, and BarangayLocation holds the coordinates used in the distribution map. DatasetVersion, EvaluationRun, and EvaluationResult keep every evaluation of the classification engine with the exact data it used, and AuditLog records every change made by an administrator. Because these tables are edited through the administrator panel, the classification knowledge lives in the database and not in the program code.
+:::
+
+**Figure to update:** redraw the entity relationship diagram with the six added tables (RuleTerm, PendingVocabulary, AuditLog, DatasetVersion, EvaluationRun, EvaluationResult) and the new columns (LexiconEntry verification fields; LiteratureEntry transcription source, transcriber, date and notes; Classification score card).
+
+### Change 3.18 — Figure 9 and Figure 10 descriptions (pp. 49–50)
+
+**Location:** the paragraphs under Figures 9 and 10.
+
+**Answers:** items 2 and 16.
+
+::: revised
+Figure 9 shows the page of an entry. It contains the audio player, the Manobo transcription displayed beside the recording, the genre and themes with the narrator and source, the classification analysis with its final score and the rule and machine-learning scores that make it up, the "Why this genre?" explanation, the recording metadata, and the location of the source barangay on the map.
+
+Figure 10 shows the research dashboard. It summarizes the archive by genre according to Eugenio (1993) and by theme according to Andres (1985), maps the source barangays, and exports the cultural heritage records as CSV and JSON. It also shows the leave-one-out figures recorded when the active model was trained, labelled as in-sample figures, next to the stricter estimate from the saved evaluation records (Chapter 4).
+:::
+
+**Figures to update:** replace Figures 9 and 10 with current screenshots. Revised screens are in docs/revision/evidence/minutes-fixes/ (dashboard-labels.png, entry-final-score.png).
+
+### Change 3.19 — Implementation (p. 51), add two sentences
+
+**Location:** end of the "Implementation" paragraph.
+
+**Answers:** general (data provenance).
+
+::: revised
+The way each existing transcription was produced (copied from the source study or typed from the recording) was not recorded at the time and is left blank in the system rather than assumed. [TO VERIFY: decision Q7. State how the 22 transcriptions were produced, and confirm the recording locations of the five folk songs. The source document lists song 1 at Sitio Dam, Barangay Tudela, and songs 2 to 5 at Sta. Maria, Trento; the database lists songs 1 to 4 at Tudela.]
+:::
+
+### Change 3.20 — Data Analysis (pp. 54–55), replace the paragraph on classification accuracy and Formula 14
+
+**Location:** from "The accuracy of the classification engine is measured with leave-one-out cross-validation…" to Formula 14. Keep the paragraph on thematic analysis that follows.
+
+**Answers:** items 1, 15 and 16.
+
+**Why:** the current text says that no entry is judged by a model that has already seen it. That is true for the machine-learning model, but the rule keywords were partly written while reading the same 22 entries, and the weight and threshold were checked on them. The panel asked for a separate test set and for the actual results behind each reported figure.
+
+::: revised
+The classification engine was evaluated on the 22 verified entries, the only labelled data available: 8 riddles, 5 proverbs, 4 folktales, and 5 folk songs. Because the rule keywords were partly written while reading these entries, and the weight and the threshold were checked on them, an ordinary leave-one-out test would overstate the accuracy of the rules. The evaluation therefore used three safeguards.
+
+1. Nested leave-one-out cross-validation. Each entry in turn is held out, and the model is trained on the other 21. When the weight and the threshold are selected, they are selected inside each fold using only the other 21 entries: the weight w from 0 to 1 in steps of 0.1 by the highest macro F1-score, and the threshold τ from 0 to 0.7 in steps of 0.05 by the lowest risk, where risk = (errors + c × abstentions) / n with an abstention cost c = 0.5.
+2. Term-held-out rules. In each fold, every rule keyword that occurs only in the held-out entry is removed before that entry is scored, because such a keyword could not exist for a text the rule authors had never read.
+3. Frozen and saved records. The list of entries, their labels, and a fingerprint of their content are frozen before each run, and every run is saved in the system with its date, protocol, dataset version, results, confusion matrix, and the prediction for every entry, so that each reported figure can be traced and reproduced.
+
+Six systems were compared: the majority class, the rules alone, the machine-learning model alone, the combined engine with the fixed values (w = 0.5, τ = 0.35), the combined engine with the values selected inside the folds, and the combined engine without abstention. An abstention (Unclassified) counts as an error.
+
+Formula 14. Classification metrics. For each genre g, with TP, FP, and FN as the true positives, false positives, and false negatives, and n as the number of entries:
+
+Accuracy = (number of entries whose predicted genre equals the verified genre) / n
+
+Precision(g) = TP(g) / (TP(g) + FP(g)); Recall(g) = TP(g) / (TP(g) + FN(g)); F1(g) = 2 × Precision(g) × Recall(g) / (Precision(g) + Recall(g))
+
+The macro average is the mean over the genres, and the weighted average weights each genre by its number of entries. Coverage is the share of entries for which the engine gave a genre, and accuracy on answered entries is the share of those answers that are correct.
+
+None of these figures is an independent test, because the 22 entries are also the data from which the rules were written. An independent test requires new oral literature pieces whose genres are assigned by an expert and which were never used to write the rules or to train the model. The system includes a hold-out test procedure for such pieces: it trains on all verified entries, tests only on the new pieces, rejects a piece whose genre has no training examples, which has no text, or whose text is nearly the same as an archived entry (Jaccard similarity of their character 5-grams of 0.8 or more), and records a fingerprint of the test file. [TO VERIFY: decision Q3. If new expert-labelled pieces are collected, report the hold-out test here and in Chapter 4. If not, keep this paragraph and state the limitation in Chapter 5.]
+
+Two threats to validity are reported with the results. First, the sample is small, so one entry changes the accuracy by 4.5 percentage points. Second, genre and source are confounded: all five folk songs come from Maravilla (2024) and all other entries from Catipay and Curato (2024), so the model may recognize the style of a source rather than the genre, and a test that holds out one source at a time is not possible.
+:::
+
+**Note:** typeset the formulas with the equation editor. The figures for each system are given in the Chapter 4 changes. Evidence: evidence/phase3/nested-cv-results.txt and the Evaluation History page of the admin panel.
+
+### Change 3.21 — Testing (pp. 58–62)
+
+**Location:** "Levels of Testing" and Table 2.
+
+**Answers:** items 1, 13 and 16.
+
+**(a)** Add these items to the list of modules under "Unit Testing":
+
+::: revised
+- Translation pipeline, coverage, and quality labels
+- Vocabulary extraction, duplicate detection, and lexicon import
+- Transcription provenance and word and character error rates
+- Evaluation metrics and the nested selection of the weight and threshold
+:::
+
+**(b)** Add this item to the scenarios under "Integration Testing":
+
+::: revised
+- Saving an entry and confirming that the classification stored with it is the same as the result of the Classification page for the same text
+:::
+
+**(c)** Add a new level after "Integration Testing":
+
+::: revised
+Database Testing
+
+Saving, retrieving, linking, and deleting records, duplicate prevention, vocabulary approval and rejection, evaluation records, and the audit log are tested against the live database inside transactions that are always rolled back, and the number of rows in every affected table is compared before and after each run, so that testing never changes the archive.
+:::
+
+**(d)** Replace "Classification Accuracy Testing":
+
+::: revised
+Classification Accuracy Testing
+
+The classification engine is evaluated with nested leave-one-out cross-validation and term-held-out rules on the verified archive (Formula 14), comparing the majority class, the rules alone, the trained model alone, and the combined engine. Every run is saved and must reproduce the same figures when it is run again. An independent hold-out test is run when new expert-labelled pieces are available.
+:::
+
+**(e)** Replace the first and last rows of Table 2:
+
+| Quality Characteristic | Acceptance Criterion |
+|---|---|
+| Functional Suitability | All functional requirements work with no critical defect; every evaluation is saved and reproducible; the evaluation reports the combined engine against the rules alone and the model alone |
+| Reliability | The same entry receives the same classification in repeated tests, and the classification saved with an entry equals the result of the Classification page |
+
+**Why (e):** the current criterion "the combined engine is more accurate than the rules alone" was met only on in-sample figures. Under the term-held-out evaluation, the combined engine (59.1%) is more accurate than the rules alone (50.0%) but less accurate than the model alone (72.7%); Chapter 4 must report all three.
+
+### Change 3.22 — Deployment (p. 63), one sentence
+
+**Location:** "To ensure data security and continuous operation, database changes are applied through versioned migrations…"
+
+::: revised
+To ensure data security and continuous operation, database changes are applied through versioned migrations that only add tables and columns, every administrator change is recorded in the audit log, and the full archive can be exported to CSV and JSON as a backup copy.
+:::
+
+## Items to verify before submission
+
+| Mark | Change | What is needed | Decision |
+|---|---|---|---|
+| Keyword citations | 3.5 | Source and page for each genre and theme term, or reclassify the term | Item 3, D4 |
+| Gemini on Vercel | 3.4 | Whether the Gemini key is set in the deployed system | — |
+| Weight and threshold | 3.7 | Keep w = 0.5 and τ = 0.35, or adopt w = 0.2 and τ = 0 | D1 |
+| Author-written training texts | 3.10 | Their number at submission, and whether to keep them | — |
+| Bisaya and Cebuano | 3.12 | Whether "Bisaya" means Cebuano in this study | Q1 |
+| Dictionary sources | 3.13 | Sources imported, with licenses; final counts | Q4 |
+| MMS reference | 3.15 | Add the reference or cite the page with its access date | — |
+| Speech recognition | 3.15 | Whether a related-variety model is tested | Q6 |
+| Transcription source; song locations | 3.19 | How the 22 transcriptions were produced; locations of the five songs | Q7 |
+| Hold-out test | 3.20 | New expert-labelled pieces | Q3 |

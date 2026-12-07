@@ -147,7 +147,7 @@ export default function Footer() {
                   >
                     <span>
                       {opt.label}{' '}
-                      <span style={{ fontSize: '11px', color: isSelected ? '#f0908f' : '#64748b', marginLeft: '4px' }}>
+                      <span style={{ fontSize: '11px', color: isSelected ? '#f0908f' : '#94a3b8', marginLeft: '4px' }}>
                         ({opt.shortLabel})
                       </span>
                     </span>
@@ -204,18 +204,18 @@ export default function Footer() {
             flexWrap: 'wrap',
             gap: '12px',
             fontSize: '12px',
-            color: '#64748b'
+            color: '#94a3b8'
           }}
         >
           <span>&copy; {new Date().getFullYear()} ManoboLit Archive. {t('footer_rights')}</span>
           <div style={{ display: 'flex', gap: '16px' }}>
-            <Link href="/privacy" className="btn-anim" style={{ color: '#64748b', textDecoration: 'none' }}>
+            <Link href="/privacy" className="btn-anim" style={{ color: '#94a3b8', textDecoration: 'none' }}>
               {t('footer_privacy')}
             </Link>
-            <Link href="/terms" className="btn-anim" style={{ color: '#64748b', textDecoration: 'none' }}>
+            <Link href="/terms" className="btn-anim" style={{ color: '#94a3b8', textDecoration: 'none' }}>
               {t('footer_terms')}
             </Link>
-            <Link href="/ethics" className="btn-anim" style={{ color: '#64748b', textDecoration: 'none' }}>
+            <Link href="/ethics" className="btn-anim" style={{ color: '#94a3b8', textDecoration: 'none' }}>
               {t('footer_ethical_access')}
             </Link>
           </div>

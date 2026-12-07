@@ -36,6 +36,10 @@ export default async function EditEntryPage({ params }: Props) {
     culturalElements: (JSON.parse(entry.culturalElements || '[]') as string[]).join(', '),
     isPinned: entry.isPinned,
     sourceOrder: entry.sourceOrder?.toString() || '',
+    transcriptionSource: entry.transcriptionSource || '',
+    transcribedBy: entry.transcribedBy || '',
+    transcribedAt: entry.transcribedAt ? entry.transcribedAt.toISOString().slice(0, 10) : '',
+    transcriptionNotes: entry.transcriptionNotes || '',
   }
 
   return (

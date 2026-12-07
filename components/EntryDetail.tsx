@@ -20,6 +20,8 @@ interface Classification {
   predictionSource?: string | null
   modelVersion?: string | null
   probabilities?: Record<string, number> | null
+  /** rule, ML and final score per genre (saved since 2026-12-06) */
+  scoreCard?: { rows: { genre: string; ruleScore: number; mlScore: number; final: number }[]; weights: { rule: number; ml: number }; threshold: number; abstained: boolean } | null
 }
 
 interface Entry {
@@ -77,8 +79,13 @@ const getAnalysisText = (entry: Entry, latest?: Classification) => {
   let text =
     latest.classifiedGenre === 'UNCLASSIFIED'
       ? `${source.charAt(0).toUpperCase() + source.slice(1)} was not confident enough to assign a genre, so the entry was sent for human review.`
-      : `Predicted as ${pretty(latest.classifiedGenre)} by ${source}${latest.modelVersion ? ` (version ${latest.modelVersion})` : ''} with ${pct}% probability.`
-  if (alternatives.length) text += ` Next most likely: ${alternatives.join(', ')}.`
+      : `Predicted as ${pretty(latest.classifiedGenre)} by ${source}${latest.modelVersion ? ` (version ${latest.modelVersion})` : ''}, with a final score of ${pct}%.`
+  const top = latest.scoreCard?.rows.find(r => r.genre === latest.classifiedGenre)
+  if (top && latest.scoreCard) {
+    text += ` Final score = ${latest.scoreCard.weights.rule} × rule score (${Math.round(top.ruleScore * 100)}%) + ${latest.scoreCard.weights.ml} × machine-learning score (${Math.round(top.mlScore * 100)}%).`
+  }
+  if (alternatives.length) text += ` Next highest: ${alternatives.join(', ')}.`
+  text += ' The final score is a blend of the two, not a probability of being correct.'
   if (entry.reviewStatus === 'VERIFIED') {
     text += ` Genre confirmed by a human reviewer as ${pretty(entry.verifiedGenre || entry.genre)}.`
   }
@@ -87,7 +94,7 @@ const getAnalysisText = (entry: Entry, latest?: Classification) => {
 
 export default function EntryDetail({ entry, locationStats }: { entry: Entry; locationStats?: LocationStat[] }) {
   const latestClassification = entry.classifications?.[0]
-  // The stored model probability, shown as-is (never replaced by another number).
+  // The stored final score, shown as-is (never replaced by another number).
   const confidence = latestClassification ? Math.round((latestClassification.confidenceScore || 0) * 100) : 0
   // Credit the recorded performer; 'AI Generated' only when no vocalist/narrator is on record (see Terms)
   const narratorLabel = entry.type === 'FOLK_SONG'
@@ -357,7 +364,7 @@ export default function EntryDetail({ entry, locationStats }: { entry: Entry; lo
             {/* Confidence Slider */}
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '9px', fontWeight: 800, marginBottom: '6px', letterSpacing: '0.05em' }}>
-                <span style={{ color: 'var(--brand-accent)' }}>CONFIDENCE LEVEL</span>
+                <span style={{ color: 'var(--brand-accent)' }}>FINAL SCORE</span>
                 <span style={{ color: 'var(--text-primary)' }}>{confidence}%</span>
               </div>
               <div style={{ height: '2px', background: '#fee2e2', position: 'relative' }}>

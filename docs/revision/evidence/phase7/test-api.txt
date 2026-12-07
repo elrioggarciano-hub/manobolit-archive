@@ -1,0 +1,62 @@
+# npx ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/test-api.ts http://localhost:3100 — 2026-12-06T18:15:14+08:00
+# Prisma query logging and the stack traces of retried connect timeouts removed; retries are listed in brackets.
+c:\Users\admin\Downloads\ManoboLit-Archive1\scripts\evaluation\test-api.ts:53:96
+  (database read timed out; retry 1)
+Server: http://localhost:3100
+Row counts before: {"entries":22,"classifications":44,"reviews":31,"pending":406,"lexicon":300,"pt":257,"audit":5,"runs":8}
+Authentication and roles
+  PASS              A1   Login with a wrong password is refused — HTTP 401, cookie set: false
+  PASS              A2   Login with no password is refused — HTTP 401
+  PASS              A3   Login with the correct password issues an HttpOnly session cookie — HTTP 200, HttpOnly: true, SameSite=Lax: true (password read from .env, not printed)
+  PASS              A4   Admin-only reads refuse a visitor without a session — /api/ml/evaluations 401, /api/ml/vocabulary 401, /api/ml/audit 401, /api/ml/transcribe 401
+  PASS              A5   Admin-only reads succeed with the session cookie — /api/ml/evaluations 200, /api/ml/vocabulary 200, /api/ml/audit 200, /api/ml/transcribe 200
+  PASS              A6   A tampered session cookie is refused — HTTP 401
+  PASS              A7   Every write without a session is refused (401) — POST /api/entries 401; PUT /api/entries/:id 401; DELETE /api/entries/:id 401; POST /api/review 401; POST /api/ml/vocabulary 401; PATCH /api/ml/vocabulary/:id 401; POST /api/ml/rules 401; POST /api/ml/lexicon 401; POST /api/ml/transcribe 401; POST /api/admin/manual 401
+  PASS              A8   Admin page redirects a visitor to the login page — HTTP 307 → /admin/login?next=%2Fadmin
+  PASS              A9   Admin page opens with a session — HTTP 200
+  PASS              A10  Public pages open without a session (visitor role) — / 200, /explore 200, /classification 200, /translator 200, /dashboard 200
+  PASS              A11  Logout clears the session cookie in the browser — HTTP 200, cookie cleared: true
+  NEEDS IMPROVEMENT A12  A copy of the token made before logout stops working — HTTP 200: sessions are stateless signed tokens, so a copied token stays valid until it expires; logout only clears the browser cookie
+Translation (inputs read from the database)
+  PASS              T1   Known word (archive word list) — "abot" → "arrive" (stored: "arrive"), via WORD, coverage 1
+  PASS              T2   Unknown word (pending queue) is not presented as translated — "diyat" → "diyat", translated words 0, listed as untranslated: yes, quality NONE
+  PASS              T2b  Translating does not add words to the queue or the lexicon — pending 406 → 406
+  PASS              T3   Known phrase is translated as a whole (stored pair) — "bubungan si kanak pig ugpaan" → "the mountains are my home", exact phrase: true, quality VERIFIED_PHRASE
+  PASS              T4   Unknown phrase is translated word by word, not as a stored phrase — "tu maintok pad angud" → "to small still / yet angud", 3/4 words translated (3 lexicon, 0 affix, 0 learned), untranslated: angud, quality PARTIAL
+  PASS              T5   Two sentences in one input are both translated — 2 phrase matches; output "the mountains are my home. the mountains have become barren."
+  NEEDS IMPROVEMENT T6   Context-dependent word: the sense is chosen by context or the alternatives are shown — "tu katribuhan 18 century": "katribuhan" has 3 stored glosses ("tribe", "tribal community", "the indigenous tribe collectiv…"); the system output "tribe" and does not show the other senses or flag the word as ambiguous (the first stored gloss is always used)
+  PASS              T7   Incomplete translation is labelled partial, with the missing word listed — "abot diyat" → "arrive diyat", coverage 0.5, quality PARTIAL ("Partial")
+  PASS              T8   Manobo → Bisaya (Cebuano) uses the stored Bisaya side — → "ang bukid maoy akong gipuy-an"
+  PASS              T9   English → Manobo uses the stored Manobo side — "the mountains are my home" → "bubungan si kanak pig ugpaan"
+  PASS              T10  Empty input is refused — HTTP 400
+Classification (all verified archive entries; explainEntryId only, so no Classification row is written)
+[TrainedModel] Loaded auto-20261126-141054 (22 samples).
+[Models] Rebuilt from 17 corpus docs (database) + 22 verified entries.
+  local side: model auto-20261126-141054, lexicon database, rules database
+  PASS              C1   Classification API answers for every verified entry — 22/22 HTTP 200
+  PASS              C2   Final score = w × rule score + (1 − w) × ML score in every row — 22/22 entries; w = 0.5
+  PASS              C3   Decision and abstention follow the rule (top final ≥ τ and ≥ minimum words, else Unclassified) — 22/22; τ = 0.35, minimum 3 words
+  PASS              C4   ML scores equal the active trained model run locally on the same input — 22/22; largest difference 0.0005 (scores are rounded to 3 decimals); model auto-20261126-141054
+  PASS              C5   Response names the model version that produced the ML scores — 22/22
+  PASS              C6   Rule scores equal the rule engine run locally on the same input — 22/22; largest difference 0.0000
+  PASS              C7   Location is never guessed (basis is recorded, named in the text, the source, or not identified) — 22/22
+  PASS              C8   Every reported theme carries evidence — 22/22 entries; 63 themes, of which 63 are supported by the entry itself being in the model's memory (in-sample; disclosed in the response)
+c:\Users\admin\Downloads\ManoboLit-Archive1\scripts\evaluation\test-api.ts:298:53
+  (database read timed out; retry 1)
+  PASS              C9   Text outside the archive and the training data is processed (pipeline check, not accuracy) — MRK.1.1 (Marcos): decision UNCLASSIFIED [BELOW_THRESHOLD], top final 0.26, location NOT_IDENTIFIED. A Bible verse is not oral literature, so the genre is not scored
+  PASS              C10  Too little text abstains with the reason given — "abot" → UNCLASSIFIED [TOO_LITTLE_TEXT, BELOW_THRESHOLD]
+  PASS              C11  Empty classification request is refused — HTTP 400
+Retrieval and validation through the API
+  PASS              R1   Archive entries are retrieved — HTTP 200, 22 entries returned (database: 22)
+  PASS              R2   A single entry is retrieved with its stored text unchanged — "Kasaysayan tu Katribuhan": title and transcription identical to the database row
+  PASS              R3   Vocabulary queue totals match the database — API total 406, database 406 pending
+  PASS              R4   Evaluation history lists every saved run with its results — API 8 runs, database 8
+  PASS              R5   Speech recognition reports that it is not configured (no claim of Manobo ASR) — configured: false; reason: "No speech-recognition model for Agusan Manobo is configured. Meta MMS lists Agusan Manobo …"
+c:\Users\admin\Downloads\ManoboLit-Archive1\scripts\evaluation\test-api.ts:335:59
+  (database read timed out; retry 1)
+  (PATCH /api/ml/vocabulary/cmx8mgwim003bq8urc6y8popm → HTTP 500; retry 1)
+  PASS              R6   Approval without a meaning is refused through the API and nothing changes — HTTP 400 "Give at least an English or Bisaya translation, or a definition, before approvin…"; status still PENDING
+  PASS              R7   Approval of an unknown id is refused — HTTP 404
+Row counts after:  {"entries":22,"classifications":44,"reviews":31,"pending":406,"lexicon":300,"pt":257,"audit":5,"runs":8}
+  PASS              Z1   Nothing was written to the database — all counts unchanged
+40 passed, 0 failed, 2 need improvement (of 42)

@@ -1,0 +1,16 @@
+Parsing
+  PASS C1 CSV: BOM, quoted commas, doubled quotes, CRLF, blank lines
+  PASS C2 column aliases (Word / Cebuano / POS / Page)
+  PASS C3 source must have id, citation, licence and importer
+Plan
+  PASS P1 actions per row
+  PASS P2 lexicon comparison: same gloss vs differing gloss (one of several glosses counts as same)
+  PASS P3 a repeated word becomes a second sense of the first row
+  PASS P4 duplicate hints: o/u spelling variant, prefix + listed word; never merged
+  PASS P5 evidence lines carry the citation; a listing counts 0 occurrences
+Apply (in-memory table)
+  PASS A1 new rows are PENDING with the source glosses as proposals and a provenance note
+  PASS A2 an existing pending word keeps its proposals and its text evidence; the source is added
+  PASS A3 re-importing the same source does not duplicate rows, evidence or notes
+
+11 tests passed

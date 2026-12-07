@@ -121,6 +121,7 @@ export default function Header() {
                 <input
                   type="text"
                   placeholder={t('search_placeholder')}
+                  aria-label={t('search_placeholder')}
                   className="pl-9 pr-4 py-2 text-xs border-0 placeholder-slate-500 focus:outline-none input-anim"
                   style={{
                     borderRadius: '4px',
@@ -208,6 +209,7 @@ export default function Header() {
               <input
                 type="text"
                 placeholder={t('search_placeholder')}
+                aria-label={t('search_placeholder')}
                 className="w-full pl-9 pr-4 py-2 text-xs border border-[var(--border-color)] placeholder-slate-500 focus:outline-none input-anim"
                 style={{
                   borderRadius: '6px',

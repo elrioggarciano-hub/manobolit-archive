@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
+import { syncRuleTerms } from '@/lib/classification/ruleTerms'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
 import { ruleRowToRule, validateRuleInput } from '@/lib/classification/ruleStore'
@@ -27,14 +29,18 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
         where: { id: params.id },
         data: { keywords: JSON.stringify(keywords), source: existing.source?.includes('DISCOVERED') ? existing.source : `${existing.source || 'EXPERT'}+DISCOVERED` },
       })
+      // approved from rule discovery: the term was found in archive entries
+      await syncRuleTerms([updated.id], 'DISCOVERED_FROM_ENTRIES')
       await ensureActiveModels(true)
-      return NextResponse.json({ rule: ruleRowToRule(updated) })
+      await recordAudit({ action: 'UPDATE', entityType: 'ClassificationRule', entityId: updated.id, summary: `Updated rule ${updated.id} (${updated.value})`, after: updated })
+    return NextResponse.json({ rule: ruleRowToRule(updated) })
     }
 
     if (Object.keys(body).length === 1 && 'isActive' in body) {
       const updated = await prisma.classificationRule.update({ where: { id: params.id }, data: { isActive: Boolean(body.isActive) } })
       await ensureActiveModels(true)
-      return NextResponse.json({ rule: ruleRowToRule(updated) })
+      await recordAudit({ action: 'UPDATE', entityType: 'ClassificationRule', entityId: updated.id, summary: `Updated rule ${updated.id} (${updated.value})`, after: updated })
+    return NextResponse.json({ rule: ruleRowToRule(updated) })
     }
 
     const merged = { ...existing, ...body }
@@ -52,7 +58,9 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
         ...(body.isActive !== undefined ? { isActive: Boolean(body.isActive) } : {}),
       },
     })
+    await syncRuleTerms([updated.id], 'ADMIN_ADDED')
     await ensureActiveModels(true)
+    await recordAudit({ action: 'UPDATE', entityType: 'ClassificationRule', entityId: updated.id, summary: `Updated rule ${updated.id} (${updated.value})`, after: updated })
     return NextResponse.json({ rule: ruleRowToRule(updated) })
   } catch (error) {
     console.error('PUT /api/ml/rules/[id] error:', error)
@@ -64,7 +72,9 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
   if (!(await isAdmin(request))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
+    const before = await prisma.classificationRule.findUnique({ where: { id: params.id } })
     await prisma.classificationRule.delete({ where: { id: params.id } })
+    await recordAudit({ action: 'DELETE', entityType: 'ClassificationRule', entityId: params.id, summary: `Deleted rule ${params.id}`, before })
     await ensureActiveModels(true)
     return NextResponse.json({ success: true })
   } catch (error) {

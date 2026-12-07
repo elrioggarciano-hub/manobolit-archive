@@ -1,0 +1,65 @@
+# Server log extract (dev server, 2026-12-06). Query lines removed; the full log stayed in the session scratchpad.
+# Shows: translation requests answered in 18-70 ms, then a database connect timeout, then every translation request waiting until the client gave up (150 s / 300 s), with no query sent.
+47:prisma:error 
+211:  code: 'ETIMEDOUT',
+216:prisma:error 
+240:prisma:error 
+242:GET /api/ml/vocabulary error: PrismaClientKnownRequestError: 
+244:  code: 'ETIMEDOUT',
+249:prisma:error 
+251:GET /api/ml/audit error: PrismaClientKnownRequestError: 
+253:  code: 'ETIMEDOUT',
+258:prisma:error 
+260:GET /api/ml/evaluations error: PrismaClientKnownRequestError: 
+262:  code: 'ETIMEDOUT',
+268:prisma:error 
+270:prisma:error 
+272:prisma:error 
+274:prisma:error 
+314: ○ Compiling /api/translate ...
+315: ✓ Compiled /api/translate in 5.2s (490 modules)
+316:[Alignment] Trained IBM Model 1 on 42 parallel texts + 1020 lexicon seeds.
+317: POST /api/translate 200 in 8564ms
+318: POST /api/translate 200 in 23ms
+319: POST /api/translate 200 in 70ms
+320: POST /api/translate 200 in 22ms
+321: POST /api/translate 200 in 27ms
+322: POST /api/translate 200 in 21ms
+323: POST /api/translate 200 in 22ms
+324: POST /api/translate 200 in 18ms
+325: POST /api/translate 200 in 22ms
+326: POST /api/translate 400 in 16ms
+327: ✓ Compiled /api/classify in 496ms (496 modules)
+328:prisma:error 
+330:[Lexicon] Database lexicon unavailable; using data/lexicon.json: 
+334: POST /api/classify 200 in 25785ms
+335: POST /api/classify 200 in 1989ms
+336: POST /api/classify 200 in 495ms
+337: POST /api/classify 200 in 1067ms
+338: POST /api/classify 200 in 518ms
+339: POST /api/classify 200 in 180ms
+340: POST /api/classify 200 in 198ms
+341: POST /api/classify 200 in 219ms
+342: POST /api/classify 200 in 791ms
+343: POST /api/classify 200 in 229ms
+344: POST /api/classify 200 in 204ms
+345: POST /api/classify 200 in 325ms
+346: POST /api/classify 200 in 174ms
+347: POST /api/classify 200 in 241ms
+348: POST /api/classify 200 in 184ms
+349: POST /api/classify 200 in 204ms
+350: POST /api/classify 200 in 189ms
+351: POST /api/classify 200 in 183ms
+352: POST /api/classify 200 in 511ms
+353: POST /api/classify 200 in 164ms
+354: POST /api/classify 200 in 181ms
+355: POST /api/classify 200 in 332ms
+377: POST /api/translate 200 in 306070ms
+399: POST /api/translate 200 in 150024ms
+400: POST /api/translate 200 in 149996ms
+401: POST /api/translate 200 in 150015ms
+402: POST /api/translate 200 in 40005ms
+403:prisma:error 
+405:[Lexicon] Database lexicon unavailable; using data/lexicon.json: 
+407: POST /api/classify 200 in 23102ms
+408: POST /api/translate 200 in 60004ms

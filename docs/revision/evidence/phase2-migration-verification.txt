@@ -1,0 +1,34 @@
+## lexicon status/collection
+┌─────────┬───────────────────┬────────────────────┬──────────────�
+│ (index) │ kind              │ verificationStatus │ collection     │ count │
+├─────────┼───────────────────┼────────────────────┼──────────────�
+│ 0       │ 'DIALECT_VARIANT' │ 'BASELINE'         │ null           │ '7'   │
+│ 1       │ 'PHRASE'          │ 'BASELINE'         │ null           │ '12'  │
+│ 2       │ 'PREFIX'          │ 'BASELINE'         │ null           │ '12'  │
+│ 3       │ 'SUFFIX'          │ 'BASELINE'         │ null           │ '3'   │
+│ 4       │ 'WEBONARY'        │ 'BASELINE'         │ 'BASELINE_266' │ '158' │
+│ 5       │ 'WORD'            │ 'BASELINE'         │ 'BASELINE_266' │ '108' │
+└─────────┴───────────────────┴────────────────────┴──────────────�
+## new tables
+┌─────────┬─────────────────────┐
+│ (index) │ table_name          │
+├─────────┼─────────────────────┤
+│ 0       │ 'AuditLog'          │
+│ 1       │ 'DatasetVersion'    │
+│ 2       │ 'EvaluationResult'  │
+│ 3       │ 'EvaluationRun'     │
+│ 4       │ 'PendingVocabulary' │
+└─────────┴─────────────────────┘
+## jobs
+┌─────────┬─────────────┬───────────────────┬─────────────────────�
+│ (index) │ status      │ promotionDecision │ errorMessage                                                                                           │
+├─────────┼─────────────┼───────────────────┼─────────────────────�
+│ 0       │ 'COMPLETED' │ 'ACTIVATED'       │ null                                                                                                   │
+│ 1       │ 'FAILED'    │ null              │ 'Marked FAILED by migration 20261204: still RUNNING more than 1 hour after start (serverless timeout)' │
+└─────────┴─────────────┴───────────────────┴─────────────────────�
+## entries untouched
+┌─────────┬───────┐
+│ (index) │ count │
+├─────────┼───────┤
+│ 0       │ '22'  │
+└─────────┴───────┘

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { revalidateTag } from 'next/cache'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
@@ -109,6 +110,7 @@ export async function POST(request: NextRequest) {
     ])
     invalidateTrainedModelCache()
     revalidateTag('entries') // refresh dashboard accuracy and cached pages
+    await recordAudit({ action: 'ACTIVATE', entityType: 'MLModelRegistry', entityId: artifact.version, summary: `Uploaded and activated Colab model ${artifact.version} (parity ${parity.count} cases)`, after: { version: artifact.version, metrics: m } })
 
     return NextResponse.json({
       success: true,
@@ -138,6 +140,7 @@ export async function PATCH(request: NextRequest) {
     ])
     invalidateTrainedModelCache()
     revalidateTag('entries') // refresh dashboard accuracy and cached pages
+    await recordAudit({ action: 'ACTIVATE', entityType: 'MLModelRegistry', entityId: version, summary: `Re-activated model ${version} (rollback)` })
     return NextResponse.json({ success: true, active: version })
   } catch (error) {
     console.error('PATCH /api/ml/models/trained error:', error)

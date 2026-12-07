@@ -20,7 +20,19 @@
     "eval:translation": "npm run eval:dataset && ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/eval-alignment.ts",
     "test:auto-trainer": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/test-auto-trainer.ts",
     "test:unit": "npm run eval:dataset && ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/test-blend.ts",
-    "notebook:build": "python -I scripts/evaluation/build_notebook.py"
+    "notebook:build": "python -I scripts/evaluation/build_notebook.py",
+    "test:translation": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/test-translation-pipeline.ts",
+    "test:vocabulary": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/test-vocabulary.ts",
+    "scan:vocabulary": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/scan-vocabulary.ts",
+    "test:import": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/test-import.ts",
+    "import:vocabulary": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/import-vocabulary.ts",
+    "eval:holdout": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/eval-holdout.ts",
+    "test:transcription": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/test-transcription.ts",
+    "eval:asr": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/eval-asr.ts",
+    "eval:nested": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/eval-nested.ts",
+    "test:decision": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/test-decision.ts",
+    "test:database": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/test-database.ts",
+    "test:api": "ts-node -P scripts/evaluation/tsconfig.json scripts/evaluation/test-api.ts"
   },
   "prisma": {
     "seed": "npm run seed"

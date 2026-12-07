@@ -116,6 +116,7 @@ export default function ArchiveClient({ entries }: { entries: Entry[] }) {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t('hero_search_placeholder')}
+                aria-label={t('hero_search_placeholder')}
                 style={{
                   width: '100%',
                   border: 'none',

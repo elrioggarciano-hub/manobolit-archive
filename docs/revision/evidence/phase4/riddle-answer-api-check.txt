@@ -1,0 +1,11 @@
+# /api/translate on the 8 riddle rows whose stored English ends with the editor's answer (2026-12-04, dev server).
+# Before the fix, msm→en returned: "Even if you shoot it, it will be still alive. answer: anino (shadow)" (ui-checks.txt U3).
+
+msm→en "Inggad pusilon, buhi gihapon"
+   → "Even if you shoot it, it will be still alive."  [4/4, VERIFIED_PHRASE]
+msm→en "Si marites maputi kan bana din maitom"
+   → "Marite is white, her husband is red, her son is black."  [7/7, VERIFIED_PHRASE]
+en→msm "Even if you shoot it, it will be still alive."
+   → "Inggad pusilon, buhi gihapon."  [10/10, VERIFIED_PHRASE]
+en→ceb "Even if you shoot it, it will be still alive."
+   → "Even if ikaw shoot it, it mo / mag / ug be pa alive."  [3/10, LOW]

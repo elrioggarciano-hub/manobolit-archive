@@ -1,9 +1,13 @@
-// Rule-based + machine-learning decision.
+// Rule-based + machine-learning decision (used by lib/classification/mlClient.ts).
 // final(genre) = RULE_WEIGHT × rule score (Eugenio/Andres rules, softmax-normalised)
 //              + (1 − RULE_WEIGHT) × probability from the Colab-trained model.
-// LOOCV on the 22-entry archive (2026-11-22): rules alone 77.3%, trained model alone 72.7%,
-// combined 90.9% (identical for rule weights 0.3 / 0.5 / 0.7); with the 0.35 abstention threshold the
-// system answered 77% of entries, all correctly, and sent the rest to human review.
+// /api/classify now builds its decision with lib/classification/decision.ts (buildScoreCard), which
+// uses the same formula and exposes every term of it.
+// Evaluation (docs/revision/evidence/phase3/nested-cv-results.txt, 22 verified entries, 2026-12-04):
+// the earlier 90.9% is the argmax of this blend at w = 0.5 with the production rule profile, on
+// entries the rule terms were partly written from; with the 0.35 threshold it answers 77.3% of
+// entries. When rule terms found only in the held-out entry are removed, the blend at w = 0.5 scores
+// 72.7% (framework-only) or 54.5% (strict), against 72.7% for the trained model alone.
 
 import { RULE_WEIGHT } from './hybrid'
 

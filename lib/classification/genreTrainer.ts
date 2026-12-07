@@ -308,6 +308,23 @@ function pipelineProba(p: FittedPipeline, doc: GramCounts, classes: string[]): n
   })
 }
 
+/**
+ * Fits the pipeline (TF-IDF + logistic regression, refit from scratch) on `train` and returns class
+ * probabilities for each `test` row, aligned to `classes`. Used by the nested cross-validation in
+ * lib/evaluation/nestedCv.ts so that every fold refits the model on its own training rows only.
+ */
+export function fitAndPredictProba(
+  train: TrainingRow[],
+  test: TrainingRow[],
+  classes: string[],
+  cfg: TrainerConfig = DEFAULT_TRAINER_CONFIG
+): number[][] {
+  const { answerRegex, stripRegex } = buildPreprocessRegexes(cfg.preprocessing)
+  const grams = (r: TrainingRow) => countGrams(preprocessText(r as any, cfg.preprocessing.fields, answerRegex, stripRegex), cfg.ngramRange)
+  const p = fitPipeline(train.map(grams), train.map(r => r.genre), cfg)
+  return test.map(r => pipelineProba(p, grams(r), classes))
+}
+
 // ── Metrics (scikit-learn definitions, zero_division=0) ──────────────────────
 
 const round4 = (x: number) => Math.round(x * 10000) / 10000
@@ -362,6 +379,16 @@ export interface TrainResult {
   artifact: TrainedModelArtifact & { trainer: string; datasetFingerprint?: string }
   skippedGenres: string[]
   durationMs: number
+  /** Out-of-fold (LOOCV) predictions per usable row, for storing an EvaluationRun. Not part of the artifact. */
+  cv: {
+    ids: (string | undefined)[]
+    yTrue: string[]
+    mlPred: string[]
+    mlTop: number[]
+    rulePred?: string[]
+    blendPred?: string[] // with abstention: 'UNCLASSIFIED' when the top blended score < threshold
+    blendTop?: number[]
+  }
 }
 
 /** Genres with fewer than the minimum number of verified examples cannot be learned yet. */
@@ -400,6 +427,7 @@ export function trainGenreModel(allRows: TrainingRow[], cfg: TrainerConfig = DEF
 
   // 2. Rule-based + ML (the system's actual decision) and rules alone
   let combined: Record<string, any> = {}
+  let cvRule: string[] | undefined, cvBlend: string[] | undefined, cvBlendTop: number[] | undefined
   if (rows.every(r => r.ruleScores && typeof r.ruleScores === 'object')) {
     const Rm = rows.map(r => classes.map(c => r.ruleScores![c] ?? 0))
     const blend = Rm.map((rr, i) => rr.map((v, k) => cfg.ruleWeight * v + (1 - cfg.ruleWeight) * proba[i][k]))
@@ -407,6 +435,9 @@ export function trainGenreModel(allRows: TrainingRow[], cfg: TrainerConfig = DEF
     const blendPred = blend.map(b => classes[argmax(b)])
     const answered = blend.map(b => Math.max(...b) >= cfg.unclassifiedThreshold)
     const ansIdx = answered.map((a, i) => (a ? i : -1)).filter(i => i >= 0)
+    cvRule = rulePred
+    cvBlend = blendPred.map((g, i) => (answered[i] ? g : 'UNCLASSIFIED'))
+    cvBlendTop = blend.map(b => round4(Math.max(...b)))
     combined = {
       ruleBasedPlusML: {
         ...summary(y, blendPred, classes),
@@ -494,5 +525,10 @@ export function trainGenreModel(allRows: TrainingRow[], cfg: TrainerConfig = DEF
     parityTests: probeInputs.map(input => ({ input, probabilities: pipelineProba(final, countGrams(prep(input), cfg.ngramRange), classes) })),
   }
 
-  return { artifact, skippedGenres, durationMs: Date.now() - started }
+  return {
+    artifact,
+    skippedGenres,
+    durationMs: Date.now() - started,
+    cv: { ids: rows.map(r => r.id), yTrue: y, mlPred: pred, mlTop: topP.map(round4), rulePred: cvRule, blendPred: cvBlend, blendTop: cvBlendTop },
+  }
 }

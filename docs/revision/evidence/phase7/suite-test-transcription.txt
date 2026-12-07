@@ -1,0 +1,19 @@
+# npm run test:transcription — 2026-12-06T17:30:00+08:00
+Error rates
+  PASS W1 substitution + deletion: ref "a b c d", hyp "a x c" → S1 D1, WER 2/4
+  PASS W2 insertion: ref "a b", hyp "a b c" → I1, WER 1/2; empty reference → rate null
+  PASS W3 same normalisation as the system: stress marks, case and punctuation do not count
+  PASS W4 editorial riddle answer is not part of the reference
+  PASS W5 pooled WER = total errors ÷ total reference words (not the mean of per-item rates)
+  PASS W6 CER counts characters: "wuhig" vs "wohig" = 1/5
+ASR adapter
+  PASS A1 only https recordings in this project's audio bucket are accepted
+  PASS A2 without ASR_URL the adapter refuses with 501 and says why
+  PASS A3 with a service: text and model returned; error status and missing text are reported
+Provenance
+  PASS P1 validation: unknown source, missing name, source without text
+  PASS P2 valid input is stored; empty fields mean "not recorded"
+  PASS P3 an unreviewed machine draft blocks verification; other sources do not
+
+12 tests passed
+# exit code: 0

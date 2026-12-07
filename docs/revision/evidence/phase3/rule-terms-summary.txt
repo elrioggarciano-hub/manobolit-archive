@@ -1,0 +1,20 @@
+# Keyword repository backfill and term summary — 2026-12-04T07:26Z
+sync: {"created":904,"reactivated":0,"retired":0}
+terms in rules: 904
+by rule type: {"GENRE":444,"THEME":460}
+by language (detected from the archive): {"UNSPECIFIED":714,"ENGLISH":105,"MANOBO":85}
+by provenance: {"NOT_RECORDED":904}
+by evaluation exclusion: {"none":696,"LABEL_TERM":56,"CORPUS_TUNED":105,"STRICT_ONLY":47}
+
+GENRE terms: 444; occurring in at least one verified entry: 102
+  of those, occurring ONLY in entries of the rule's own genre: 89
+  …and still used by the strict profile: 36
+  …and still used by the production (framework-only) profile: 42
+  CHANT     production terms found only in CHANT entries: —
+  EPIC      production terms found only in EPIC entries: —
+  FOLKTALE  production terms found only in FOLKTALE entries: stream(2), one day(2)
+  LEGEND    production terms found only in LEGEND entries: —
+  MYTH      production terms found only in MYTH entries: —
+  PROVERB   production terms found only in PROVERB entries: abusar(1), abusing(1), antus(1), bayho(1), buntas(1), cure(1), edible(1), kalinuw(1), kinaiya(1), kuun(1), malisud(1), mismo(1), paminug(1), salig(1), swim(1), tambi(1), yangoy(1), behavior is not edible(1), bring peace(1), kan kinaiya nu(1), kunag ka kuun(1), marujow dag ahaun(1), not edible(1), peace and cure loneliness(1), tambi tu kamingow(1), your face is beautiful(1)
+  RIDDLE    production terms found only in RIDDLE entries: amonohon(1), pag aslag(2), tu maintok pad(2)
+  SONG      production terms found only in SONG entries: kamingaw(2), katribuhan(2), kumpaniya(1), lantawod(1), lugdang(1), naupow(1), pananom(1), tears(2), tribu(1), dasigon ko iyu(1), naupow on tu mgo bubungan(1)

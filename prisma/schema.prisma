@@ -23,6 +23,11 @@ model LiteratureEntry {
   audioFile         String?
   audioDuration     Int?
   transcriptSync    String?   // JSON [{ start: seconds, text }] — line timings set by a reviewer for synchronized playback
+  // Transcription provenance (migration 20261204_revision_phase5); NULL = not recorded
+  transcriptionSource String?   // SOURCE_DOCUMENT | MANUAL_FROM_RECORDING | AUTOMATIC_REVIEWED | AUTOMATIC_DRAFT
+  transcribedBy       String?
+  transcribedAt       DateTime?
+  transcriptionNotes  String?
   isPinned          Boolean  @default(false) // set by an admin: listed first in the Archive Explorer
   sourceOrder       Int?     // set by an admin: number of the piece in its source study; orders pieces of the same type
   source            String
@@ -70,7 +75,8 @@ model Classification {
   rulesApplied     String          // JSON array stored as string
   predictionSource String          @default("RULE_BASED") // "RULE_BASED" | "ML_PIPELINE" | "HYBRID"
   modelVersion     String?
-  probabilities    String?         // JSON map of class probabilities
+  probabilities    String?         // JSON map: final (blended) score per genre
+  scoreCard        String?         // JSON ScoreCard: rule, ML and final score per genre, weights, abstention (NULL before 2026-12-06)
   reviewStatus     String?
   timestamp        DateTime        @default(now())
 }
@@ -199,11 +205,121 @@ model LexiconEntry {
   source       String?
   sortOrder    Int      @default(0)
   isActive     Boolean  @default(true)
+  // Provenance and verification (migration 20261204_revision_phase2)
+  // BASELINE = row that existed before the final-defense revision (the original 266-word lexicon and its
+  // phrases/affixes); APPROVED = added later through vocabulary review; REJECTED = kept for audit, not used.
+  verificationStatus String    @default("APPROVED")
+  collection         String?   // e.g. "BASELINE_266" for the original 158 SIL Webonary + 108 archive word rows
+  dialect            String?   // language variety / community where the form was recorded
+  exampleSentence    String?
+  reviewedBy         String?
+  reviewedAt         DateTime?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
   @@index([kind])
   @@index([manobo])
+  @@index([verificationStatus])
+}
+
+// Words found in uploaded/entered texts that are not yet in the lexicon. Never used for translation
+// until an administrator approves them (approval creates a LexiconEntry with verificationStatus APPROVED).
+model PendingVocabulary {
+  id                 String    @id @default(cuid())
+  word               String    // surface form as first seen
+  normalized         String    @unique // lowercase, diacritics folded, punctuation stripped
+  occurrences        Int       @default(1)
+  contexts           String    @default("[]") // JSON [{ sourceType, sourceId, sourceTitle, line }]
+  bibleAttested      Boolean   @default(false) // occurs in the Agusan Manobo NT (supporting evidence only)
+  possibleDuplicates String    @default("[]") // JSON [{ form, lexiconId?, pendingId?, similarity, reason }]
+  status             String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  proposedEnglish    String?
+  proposedBisaya     String?
+  proposedDefinition String?
+  proposedPos        String?
+  proposedDialect    String?
+  reviewedBy         String?
+  reviewedAt         DateTime?
+  reviewNotes        String?
+  approvedLexiconId  String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@index([status])
+}
+
+// Record of every administrator change (who, what, when, before/after).
+model AuditLog {
+  id         String   @id @default(cuid())
+  action     String   // CREATE | UPDATE | DELETE | VERIFY | APPROVE | REJECT | RETRAIN | IMPORT | ACTIVATE
+  entityType String   // LiteratureEntry | LexiconEntry | PendingVocabulary | ClassificationRule | ...
+  entityId   String?
+  actor      String   @default("admin")
+  summary    String
+  before     String?  // JSON snapshot (trimmed)
+  after      String?  // JSON snapshot (trimmed)
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+// A frozen, fingerprinted list of labelled records used by an evaluation (dataset version tracking).
+model DatasetVersion {
+  id          String   @id @default(cuid())
+  fingerprint String   @unique
+  task        String   // GENRE | THEME
+  description String
+  size        Int
+  labelCounts String   // JSON { label: count }
+  records     String   // JSON [{ id, title, label, group, contentHash }]
+  createdAt   DateTime @default(now())
+
+  runs EvaluationRun[]
+}
+
+// One evaluation (protocol + dataset version + configuration); results per compared system below.
+model EvaluationRun {
+  id               String          @id @default(cuid())
+  task             String          // GENRE | THEME | TRANSLATION
+  protocol         String          // LOOCV | GROUPED_KFOLD | HOLDOUT_TEST | NESTED_CV
+  datasetVersionId String?
+  datasetVersion   DatasetVersion? @relation(fields: [datasetVersionId], references: [id])
+  modelVersion     String?
+  trainSize        Int
+  testSize         Int
+  config           String          // JSON: features, C, rule weight, threshold, seeds, folds
+  notes            String?
+  triggeredBy      String          @default("system")
+  durationMs       Int?
+  createdAt        DateTime        @default(now())
+
+  results EvaluationResult[]
+
+  @@index([task, createdAt])
+}
+
+model EvaluationResult {
+  id                 String        @id @default(cuid())
+  runId              String
+  run                EvaluationRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+  system             String        // MAJORITY | ML_ONLY | RULES_STRICT | RULES_FRAMEWORK | HYBRID
+  accuracy           Float
+  macroPrecision     Float
+  macroRecall        Float
+  macroF1            Float
+  weightedPrecision  Float?
+  weightedRecall     Float?
+  weightedF1         Float?
+  microF1            Float?
+  coverage           Float?        // share of test items answered (not abstained)
+  accuracyOnAnswered Float?
+  labels             String        // JSON [label]
+  confusionMatrix    String        // JSON number[][] (rows = true, cols = predicted; last col = UNCLASSIFIED when present)
+  perClass           String        // JSON { label: { precision, recall, f1, support } }
+  predictions        String?       // JSON [{ id, title, trueLabel, predicted, score }]
+
+  @@index([runId])
 }
 
 model ClassificationRule {
@@ -223,6 +339,30 @@ model ClassificationRule {
   updatedAt      DateTime @updatedAt
 
   @@index([type])
+}
+
+// Keyword repository: one row per term of a genre/theme rule, with metadata the rule's JSON lists cannot
+// hold. Scoring still reads the rule's lists (ClassificationRule.keywords/phrases/contextClues); rows are
+// kept in step by lib/classification/ruleTerms.ts. Rows are never deleted: a term removed from its rule
+// keeps its history with inRule = false.
+model RuleTerm {
+  id            String   @id @default(cuid())
+  ruleId        String   // ClassificationRule.id
+  ruleType      String   // GENRE | THEME
+  value         String   // genre / theme code
+  term          String
+  termType      String   // keyword | phrase | context
+  language      String   @default("UNSPECIFIED") // MANOBO | ENGLISH | BISAYA | UNSPECIFIED
+  languageBasis String?  // DETECTED_FROM_ARCHIVE | SET_BY_ADMIN
+  provenance    String   @default("NOT_RECORDED") // FRAMEWORK_LITERATURE | DISCOVERED_FROM_ENTRIES | ADMIN_ADDED | NOT_RECORDED
+  citation      String?
+  notes         String?
+  inRule        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([ruleId, termType, term])
+  @@index([ruleType, value])
 }
 
 model BarangayLocation {

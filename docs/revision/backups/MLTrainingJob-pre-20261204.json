@@ -1,0 +1,28 @@
+[
+ {
+  "id": "cmvx92ckp000v07jpsn7cb21y",
+  "status": "RUNNING",
+  "trigger": "MANUAL",
+  "datasetSize": 22,
+  "newRecordsCount": 0,
+  "candidateVersion": null,
+  "evaluationResults": null,
+  "promotionDecision": null,
+  "errorMessage": null,
+  "startedAt": "2026-10-31T19:07:52.489Z",
+  "completedAt": null
+ },
+ {
+  "id": "cmwxmr70w000008lhso7auihe",
+  "status": "COMPLETED",
+  "trigger": "MANUAL",
+  "datasetSize": 22,
+  "newRecordsCount": 0,
+  "candidateVersion": "auto-20261126-141054",
+  "evaluationResults": "{\"accuracy\":0.7273,\"macroF1\":0.6885,\"ruleBasedPlusML\":{\"accuracy\":0.9091,\"macroPrecision\":0.9167,\"macroRecall\":0.9063,\"macroF1\":0.9022,\"ruleWeight\":0.5,\"coverageAtThreshold\":0.7727,\"accuracyOnAnswered\":1},\"majorityBaseline\":0.3636}",
+  "promotionDecision": "ACTIVATED",
+  "errorMessage": null,
+  "startedAt": "2026-11-26T06:10:49.040Z",
+  "completedAt": "2026-11-26T06:10:56.611Z"
+ }
+]

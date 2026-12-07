@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { classifyEntry, EntryLike } from '@/lib/classification/engine'
 import { AlgorithmMode } from '@/lib/classification/hybrid'
-import { getLatestSnapshot, ensureActiveModels } from '@/lib/classification/retrain'
+import { getLatestSnapshot } from '@/lib/classification/retrain'
 import { prisma } from '@/lib/database/prisma'
-import { getActiveTrainedModel, predictWithCompiled } from '@/lib/classification/trainedModel'
-import { blendRulesWithModel } from '@/lib/classification/ruleMlBlend'
+import { loadDecisionModels, decideGenre, serializeScoreCard } from '@/lib/classification/decide'
 import { ruleIndex } from '@/lib/classification/rules'
+import { DECISION_CONFIG } from '@/lib/classification/decision'
+import { resolveLocation } from '@/lib/classification/location'
+import { locateTerms, TermHit } from '@/lib/classification/highlight'
+import { getGazetteer } from '@/lib/geoStore'
 import { explainClassification, toExplainLang, ExplanationEvidence } from '@/lib/classification/explain'
-import { getBaseLexicon } from '@/lib/translation/lexiconStore'
-import { dialectVariantGroups } from '@/lib/translation/lexicon'
 
 // POST /api/classify
 // Rule-based genre/theme classification (Eugenio 1993 / Andres 1985 rule base stored in the database)
@@ -56,47 +57,29 @@ export async function POST(request: NextRequest) {
       province,
     }
 
-    // Load models trained on base corpus + all human-verified entries (rebuilt after cold start / new verifications)
-    // Only the lexicon entries are needed (dialect variants), not the Bible attestation index
-    const lexicon = await getBaseLexicon()
-    const activeModels = { ...(await ensureActiveModels()), dialectVariants: dialectVariantGroups(lexicon) }
+    // Models: rule base (database), in-app learned models, dialect variants, and the Colab-trained model
+    const models = await loadDecisionModels()
+    const { activeModels, trainedModel } = models
     const snapshot = getLatestSnapshot()
 
-    // 1a. Primary local path: the Colab-trained model (scikit-learn artifact uploaded by an admin)
-    const trainedModel = await getActiveTrainedModel()
-    const trained = trainedModel
-      ? predictWithCompiled(trainedModel, {
-          transcription: transcription || additionalContext || '',
-          translation: translation || text || '',
-        })
-      : null
-
-    // 1b. Rule-based + ML ensemble computed in-app (rules 50% + NB/TF-IDF/Char N-gram/k-NN 50%);
-    //     the final answer when no Colab model has been uploaded.
-    const result = classifyEntry(
+    // The decision: w × rule score + (1 − w) × ML score, with explicit abstention reasons (score card).
+    // Same function as the classification saved when an entry is created or edited (lib/classification/decide.ts).
+    //   trained  = the Colab-trained model's prediction (ML score), null when no model is active
+    //   result   = rules + in-app learned models (themes, location, explanations; ML score when no model is active)
+    //   ruleOnly = rule engine alone (Eugenio 1993 / Andres 1985 rule base): the rule score
+    const { scoreCard, trained, result, ruleOnly, genreRuleIds, source: finalSource, modelVersion: finalVersion } = decideGenre(
       entryLike,
-      additionalContext || '',
-      'ALL',
-      algorithmMode as AlgorithmMode,
-      activeModels
+      { transcription, translation, text: rawText, additionalContext, algorithmMode: algorithmMode as AlgorithmMode },
+      models,
+      snapshot.id
     )
+    const blended = trained ? scoreCard : null
 
-    // 1c. Rule-based classification (Eugenio 1993 / Andres 1985 rule base from the database)
-    const ruleOnly = classifyEntry(entryLike, additionalContext || '', 'ALL', 'RULE_BASED', activeModels)
-
-    // Final local decision: rule scores combined with the Colab-trained model's probabilities
-    const blended = trained
-      ? blendRulesWithModel(ruleOnly.genre.allScores, trained.probabilities, trainedModel!.artifact.unclassifiedThreshold)
-      : null
-
-    // 2. The system's own rule-based + ML engine decides the genre.
-    const finalPredictedGenre = blended ? blended.genre : result.genre.value
-    const finalConfidence = blended ? blended.confidence : result.genre.confidence
-    const finalSource = blended ? 'RULES_PLUS_COLAB_MODEL' : 'RULES_PLUS_LEARNED_ENSEMBLE'
-    const finalVersion = trained ? trained.modelVersion : snapshot.id
+    const finalPredictedGenre = scoreCard.decision
+    const finalConfidence = scoreCard.confidence
 
     // 3a. Explanation of the system's own decision, from the evidence it actually produced (XAI)
-    const distribution = blended ? blended.distribution : result.genre.allScores
+    const distribution = scoreCard.rows.map(r => ({ genre: r.genre, confidence: r.final }))
     const finalRule = activeModels.rules.genre.find(r => r.value === finalPredictedGenre)
     const knnForExplain = classifyEntry(entryLike, additionalContext || '', 'ALL', 'KNN_MEMORY', activeModels).algorithmicBreakdown?.knn
     // When explaining an archive entry, never cite the entry itself as "similar"
@@ -105,11 +88,21 @@ export async function POST(request: NextRequest) {
       .filter(n => n.genre === finalPredictedGenre && n.id.startsWith('verified-'))
       .map(n => n.id.slice('verified-'.length))
       .filter(id => id !== selfId)
-    const [definitions, neighborRows] = await Promise.all([
+    // ids of verified entries cited as evidence for themes
+    const themeNeighborIds = Array.from(new Set(result.themes.flatMap(t => t.neighborIds || [])))
+      .filter(id => id.startsWith('verified-'))
+      .map(id => id.slice('verified-'.length))
+      .filter(id => id !== selfId)
+    const lookupIds = Array.from(new Set([...neighborIds, ...themeNeighborIds]))
+    const [definitions, neighborRows, gazetteer, storedEntry] = await Promise.all([
       prisma.categoryDefinition.findMany({ where: { type: 'GENRE' }, select: { code: true, title: true, description: true } }).catch(() => []),
-      neighborIds.length
-        ? prisma.literatureEntry.findMany({ where: { id: { in: neighborIds } }, select: { id: true, title: true, genre: true } }).catch(() => [])
+      lookupIds.length
+        ? prisma.literatureEntry.findMany({ where: { id: { in: lookupIds } }, select: { id: true, title: true, genre: true } }).catch(() => [])
         : Promise.resolve([] as { id: string; title: string; genre: string }[]),
+      getGazetteer(),
+      selfId
+        ? prisma.literatureEntry.findUnique({ where: { id: selfId }, select: { source: true, communityLocation: true, barangay: true, municipality: true, province: true } }).catch(() => null)
+        : Promise.resolve(null),
     ])
     const def = (code: string) => definitions.find(d => d.code === code)
     const label = (code: string) => def(code)?.title || code.charAt(0) + code.slice(1).toLowerCase()
@@ -173,11 +166,54 @@ export async function POST(request: NextRequest) {
 
     const isUnclassified = predictedValue === 'UNCLASSIFIED'
 
+    // Rule terms that matched, located in the text as written (for highlighting)
+    const rIndex = ruleIndex(activeModels.rules)
+    const finalThemeRuleIds = new Set(result.themes.map(t => t.ruleId))
+    const termHits: TermHit[] = []
+    for (const [id, d] of Object.entries(ruleOnly.ruleDetails)) {
+      if (!genreRuleIds.has(id) || !d.matched.length) continue
+      for (const m of d.matched) termHits.push({ term: m.term, ruleId: id, ruleType: 'GENRE', value: rIndex[id]?.value || id, termType: m.type })
+    }
+    for (const [id, d] of Object.entries(result.ruleDetails)) {
+      if (!finalThemeRuleIds.has(id) || rIndex[id]?.type !== 'THEME') continue
+      for (const m of d.matched) termHits.push({ term: m.term, ruleId: id, ruleType: 'THEME', value: rIndex[id].value, termType: m.type })
+    }
+    const located = locateTerms({ transcription, translation }, termHits)
+
+    // Location by priority: named in the text → recorded metadata → source document → not identified
+    const locationResolution = resolveLocation(
+      {
+        transcription,
+        translation,
+        source: storedEntry?.source ?? body.source,
+        communityLocation: storedEntry?.communityLocation ?? communityLocation,
+        barangay: storedEntry?.barangay ?? barangay,
+        municipality: storedEntry?.municipality ?? municipality,
+        province: storedEntry?.province ?? province,
+      },
+      gazetteer
+    )
+
+    // Theme explanations: which rule terms and/or which similar verified entries support each theme
+    const titleOf = (vid: string) => neighborRows.find(r => `verified-${r.id}` === vid)?.title
+    const themeExplanations = result.themes.map(t => ({
+      value: t.value,
+      confidence: t.confidence,
+      basis: t.basis || (t.ruleId === 'KNN_THEME' ? 'SIMILAR_ENTRIES' : 'RULE'),
+      ruleName: t.ruleId !== 'KNN_THEME' ? rIndex[t.ruleId]?.name : undefined,
+      matchedTerms: t.matchedTerms || [],
+      similarEntries: (t.neighborIds || []).filter(id => id !== `verified-${selfId}`).map(titleOf).filter((x): x is string => !!x),
+      // Disclosures: the entry itself is in the model's memory (in-sample), and/or the vote came from
+      // training-corpus documents that are not verified archive entries
+      fromThisEntry: Boolean(selfId && (t.neighborIds || []).includes(`verified-${selfId}`)),
+      corpusDocuments: (t.neighborIds || []).filter(id => !id.startsWith('verified-')).length,
+    }))
+
     const honestResponse = {
       genre: {
         value: predictedValue,
         confidence: finalConfidence,
-        allScores: blended ? blended.distribution : result.genre.allScores,
+        allScores: distribution,
         predictionSource: finalSource,
         modelVersion: finalVersion,
         isUncertain: isUnclassified,
@@ -192,7 +228,13 @@ export async function POST(request: NextRequest) {
       algorithm: trained
         ? `Rule-based classification (Eugenio 1993 / Andres 1985) + ${trainedModel!.artifact.algorithm} trained in Google Colab on human-verified entries`
         : 'Rule-based classification (Eugenio 1993 / Andres 1985) + in-app learned models (Naive Bayes, TF-IDF, Char N-gram, k-NN)',
-      ruleWeight: 0.5,
+      ruleWeight: DECISION_CONFIG.ruleWeight,
+      // Transparent decision: per-genre rule score, ML score, weights, final score, abstention reasons
+      scoreCard,
+      highlights: located.highlights,
+      unlocatedTerms: located.unlocated,
+      locationResolution,
+      themeExplanations,
       ruleNames: ruleIndex(activeModels.rules),
       algorithmMode,
       predictionSource: finalSource,
@@ -238,7 +280,9 @@ export async function POST(request: NextRequest) {
             rulesApplied: JSON.stringify(result.rulesApplied),
             predictionSource: finalSource,
             modelVersion: finalVersion,
-            probabilities: JSON.stringify(perModelScores.trainedModel ?? perModelScores.hybrid),
+            // final (blended) score per genre, as for entries saved through /api/entries; the split is in scoreCard
+            probabilities: JSON.stringify(Object.fromEntries(scoreCard.rows.map(r => [r.genre, r.final]))),
+            scoreCard: serializeScoreCard(scoreCard),
           },
         })
       } catch (dbErr: any) {

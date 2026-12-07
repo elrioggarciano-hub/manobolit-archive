@@ -35,9 +35,11 @@ const getCachedClassificationEntries = unstable_cache(
       communityLocation: e.communityLocation || '',
       municipality: e.municipality || '',
       barangay: e.barangay || '',
+      audioFile: e.audioFile || null,
+      transcriptionSource: e.transcriptionSource || null,
     }))
   },
-  ['classification-entries-v6'],
+  ['classification-entries-v7'],
   { tags: ['entries'] }
 )
 

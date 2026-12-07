@@ -1,0 +1,34 @@
+# Phase 6 functional UI checks (Puppeteer, system Chrome, dev server :3100) — 2026-12-04T19:20:16+08:00
+# Read-only: every request other than GET, /api/translate and /api/classify was blocked (none was attempted).
+# R1–R10: archive entry "Kahayag (Light)" (has an 11 s recording). R11–R14: custom text "Inggad pusilon, buhi gihapon"
+# (archive entry "Anino (Shadow)"), with a generated 3 s silent WAV as the local recording. R15–R16: defense mode.
+# R17–R18: Admin › Archive Entries.
+
+R1 report tabs: Summary (selected) | Score card & evidence | Words & translation | Recording
+R2 summary cards:
+   genre: PREDICTED GENRE ⏎ Not classified ⏎ Sent to a human reviewer. Highest score: Riddle (Tigmo) (32.4%). ⏎ Genre recorded in the archive: Riddle (Tigmo)
+   abstention: ABSTENTION STATUS ⏎ Abstained ⏎ No genre reached the minimum score; the entry is sent to a human reviewer.
+   scores: SCORES FOR RIDDLE (TIGMO) ⏎ Rule-based score ⏎ 25.0% ⏎ ML model score ⏎ 39.9% ⏎ Final combined score ⏎ 32.4% ⏎ final = 0.5 × rule score + 0.5 × ML score; answer = highest final score, if it is at least 0.35. The final score is used as the confidence; it is not a calibrated probability.
+   model: MODEL ⏎ auto-20261126-141054 ⏎ Trained model (TF-IDF + Logistic Regression) · rule profile: framework-only ⏎ Machine prediction, not reviewed by a human.
+   themes: PREDICTED THEME ⏎ Identity And Self Discovery score 81.1% ⏎ Why: Score card & evidence tab.
+   location: IDENTIFIED LOCATION ⏎ Brgy. San Andres, Bunawan, Agusan del Sur ⏎ Recorded with the entry (not predicted). Recorded with the entry by the researcher (no place is named in the text).
+R3 score chart rows: 4
+R4 headline location (column): → ⏎ GEOGRAPHIC ORIGIN ⏎ Brgy. San Andres, Bunawan, Agusan del Sur ⏎ RECORDED WITH THE ENTRY (NOT PREDICTED)
+R5 old score card no longer inside the narrow column: true
+R6 evidence tab has score card / matched terms / location / themes: SCORE CARD=true MATCHED RULE TERMS=true LOCATION=true WHY THESE THEMES=true | show/hide button present: false
+R7b whole-text phrase note: The whole text matched one stored translation pair: every archive text is also stored as a phrase pair in the translation table, so this is most likely the entry’s own translation. This coverage therefore does not show how many of its words the lexicon knows.
+R7 words tab: MANOBO WORDS IN THE LEXICON ⏎ The whole text matched one stored translation pair: every archive text is also stored as a phrase pair in the translation table, so this is most likely the entry’s own translation. This coverage therefore does not show how many of its words the lexicon knows. ⏎ 12 of 12 words found (100.0% coverage: phrases 12, listed words 0, by affix 0). Coverage says which words the lexicon knows, not
+R8 English: ENGLISH TRANSLATION ⏎ You don't go through the door, you come from outside but you come inside. Answer: Light ⏎ From the archive (human translation). The classifier read this English together with the Manobo text.
+R8 Bisaya: BISAYA (CEBUANO) TRANSLATION ⏎ Dili moagi sa pultahan, gikan sa gawas apan mosulod sa sulod. Tubag: Kahayag ⏎ From the archive (human translation) ⏎ The archive keeps one translation for Bisaya and Cebuano.
+R9 recording tab: ORIGINAL RECORDING ⏎ ⏪ 3 s ⏎ ▶ Play ⏎ 3 s ⏩ ⏎ 0:00 / 0:11 ⏎ Speed ⏎ 0.5× ⏎ 0.75× ⏎ 1× ⏎ Shortcuts while typing: Alt+K play/pause · Alt+J back 3 s · Alt+L forward 3 s ⏎ HOW THE TRANSCRIPTION WAS MADE ⏎ Not recorded for this entry. ⏎ ORIGINAL TEXT (MANOBO) ⏎ Kunag Baja to pultahan, likat diyat gawas p
+R10 rationale cards (abstention wording / empty state): 💡 ⏎ Classification Rationale (Why Was This Classified?) ⏎ Intelligent analysis based on indigenous vocabulary, textual markers, and folkloric rules ⏎ Rule-Based + Machine Learning ⏎ 🌿 ⏎ 1. TEXTUAL EVIDENCE ⏎ Words in the text that support the classification (matched rule terms and words the model learned): ⏎ No rule term or learned word stood out in this text. ⏎ 📜 ⏎ 2. CLASSIFICATION RULE ⏎ No genre was assigned: no score reached the minimum, so the entry goes to a human reviewer. Highest sco
+R11 custom report title: Classification report | Text entered on this page
+R12 custom English origin: ENGLISH TRANSLATION ⏎ Even if you shoot it, it will be still alive. ⏎ Automatic, from the lexicon (coverage below; not a verified translation). The classifier read this English together with the Manobo text.
+R13 custom recording tab: RECORDING · silence-3s.wav (on this computer only) ⏎ ⏪ 3 s ⏎ ▶ Play ⏎ 3 s ⏩ ⏎ 0:00 / 0:03 ⏎ Speed ⏎ 0.5× ⏎ 0.75× ⏎ 1× ⏎ Shortcuts while typing: Alt+K play/pause · Alt+J back 3 s · Alt+L forward 3 s ⏎ 
+R14 report removed after the text is edited (no stale result): true
+R15 benchmark caveat: Read with care. This is leave-one-out on the same 22 archive entries the rule terms were partly written from, using the in-app learned models (not the trained Logistic Regression model). It is not an independent test and overstates how well the system generalises. For the leakage-controlled results (nested cross-validation, rule terms from the held-out entry removed) see Admin › Evaluation History.
+R16 engine description: The system combines a trained machine-learning model (TF-IDF features with Logistic Regression) with expert rules based on Eugenio (1993) to suggest the Genre, Key Themes, and Geographic Provenance of Manobo oral literature and folk songs. Every suggestion shows its scores and evidence, and only a human reviewer confirms it.
+R17 entries listed: 22 → 21 with "With a recording"; every listed one has a recording: true; entries without one before: 1
+R18 status line sample: ● Verified 🎙 Recording · 0:11 · transcription source not recorded
+W blocked write requests: none
+X page errors: none

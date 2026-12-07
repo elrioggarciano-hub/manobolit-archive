@@ -1,0 +1,28 @@
+# npm run test:database — 2026-12-06T18:16:29+08:00 (after the connection-timeout change in lib/database/prisma.ts)
+Row counts before: {"entries":22,"classifications":44,"reviews":31,"pending":406,"lexicon":300,"audit":5,"runs":8,"results":40}
+  PASS DB1 New entry is saved and retrieved with all fields — id cmxbosgvl00002ourk3mlgbeu; 17 fields read back equal, incl. transcriptionSource=MANUAL_FROM_RECORDING
+  PASS DB2 Classification and review rows are linked to their entry and cascade on delete — 1 classification + 1 review read through the relation; 0 left after deleting the entry
+  PASS DB3 Duplicate pending vocabulary is prevented (unique normalised form) — second insert of the same normalised form skipped (0 rows); still 1 row
+  PASS DB4 Approval creates an APPROVED lexicon entry, links it, records the reviewer and an audit entry — lexicon row cmxbosii100052our31i9qn2h (APPROVED by phase7-test); pending → APPROVED with approvedLexiconId; audit APPROVE row cmxbosinr00062ourw9gyra7w
+  PASS DB5 An already decided word cannot be approved again; a word without a meaning cannot be approved — 409 on re-approval; refused without English/Bisaya/definition
+  PASS DB6 Approval refuses a form that is already in the lexicon (duplicate prevention) — form read from the lexicon refused with 409 ("already in the lexicon")
+  PASS DB7 Rejection records status, reviewer and an audit entry — status REJECTED, reviewedBy phase7-test, audit REJECT row present
+  PASS DB8 Imported words keep their source citation and licence — context keeps sourceId, citation and page ref; review notes keep citation + licence; status PENDING, not in the lexicon
+  PASS DB9 Evaluation run is saved with its results and read back through the relation — run + 1 result; confusion matrix JSON round-trips
+  PASS DB10 Audit entries are written and retrieved — before/after snapshots stored as JSON
+prisma:error 
+Invalid `tx.pendingVocabulary.create()` invocation in
+C:\Users\admin\Downloads\ManoboLit-Archive1\scripts\evaluation\test-database.ts:182:40
+
+  179 let code = ''
+  180 await inRollback(async tx => {
+  181   await tx.pendingVocabulary.create({ data: { word: 'zzqxunique', normalized: 'zzqxunique' } })
+→ 182   try { await tx.pendingVocabulary.create(
+Unique constraint failed on the constraint: `PendingVocabulary_normalized_key`
+  PASS DB11 Database rejects a second row with the same normalised form (unique index, P2002) — second create failed with P2002 (unique constraint)
+  PASS DB12 Existing records are retrieved with their relations — entry "Anino (Shadow)" with 1 review(s); latest evaluation run NESTED_CV with 5 results and dataset version 22 entries
+Row counts after:  {"entries":22,"classifications":44,"reviews":31,"pending":406,"lexicon":300,"audit":5,"runs":8,"results":40}
+  PASS DB13 Nothing was left in the database (all counts unchanged) — all 8 table counts equal before and after
+
+13 passed, 0 failed
+# exit code: 0

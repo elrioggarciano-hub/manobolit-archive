@@ -1,0 +1,195 @@
+# Read-only DB snapshot, 2026-12-04T14:05:11+08:00
+
+## table counts (101ms)
+┌─────────┬─────────────────────────────────┬─────────────┐
+├─────────┼─────────────────────────────────┼─────────────┤
+│ 0       │ 'BarangayLocation'              │ '3'         │
+│ 1       │ 'BibleVerse'                    │ '7825'      │
+│ 2       │ 'CategoryDefinition'            │ '18'        │
+│ 3       │ 'Classification'                │ '44'        │
+│ 4       │ 'ClassificationReview'          │ '31'        │
+│ 5       │ 'ClassificationRule'            │ '31'        │
+│ 6       │ 'ClassifierSnapshot'            │ '0'         │
+│ 7       │ 'LexiconEntry'                  │ '300'       │
+│ 8       │ 'LiteratureEntry'               │ '22'        │
+│ 9       │ 'MLModelRegistry'               │ '4'         │
+│ 10      │ 'MLTrainingJob'                 │ '2'         │
+│ 11      │ 'ParallelTranslation'           │ '257'       │
+│ 12      │ 'SystemManual'                  │ '1'         │
+│ 13      │ 'TrainingCorpusDocument'        │ '17'        │
+└─────────┴─────────────────────────────────┴─────────────┘
+
+## entries by type/genre/status (80ms)
+┌─────────┬───────────────────┬────────────┬───────────────┬──────────────┬───────┐
+│ (index) │ type              │ genre      │ verifiedGenre │ reviewStatus │ count │
+├─────────┼───────────────────┼────────────┼───────────────┼──────────────┼───────┤
+│ 0       │ 'FOLK_SONG'       │ 'SONG'     │ 'SONG'        │ 'VERIFIED'   │ '5'   │
+│ 1       │ 'ORAL_LITERATURE' │ 'FOLKTALE' │ 'FOLKTALE'    │ 'VERIFIED'   │ '4'   │
+│ 2       │ 'ORAL_LITERATURE' │ 'PROVERB'  │ 'PROVERB'     │ 'VERIFIED'   │ '5'   │
+│ 3       │ 'ORAL_LITERATURE' │ 'RIDDLE'   │ 'RIDDLE'      │ 'VERIFIED'   │ '8'   │
+└─────────┴───────────────────┴────────────┴───────────────┴──────────────┴───────┘
+
+## entries audio/location (80ms)
+┌─────────┬───────────────────┬───────┬────────────┬───────────────┬────────────────┬─────────────┬─────────┐
+│ (index) │ type              │ total │ with_audio │ with_barangay │ municipalities │ with_bisaya │ with_en │
+├─────────┼───────────────────┼───────┼────────────┼───────────────┼────────────────┼─────────────┼─────────┤
+│ 0       │ 'FOLK_SONG'       │ '5'   │ '4'        │ '5'           │ '1'            │ '5'         │ '5'     │
+│ 1       │ 'ORAL_LITERATURE' │ '17'  │ '17'       │ '17'          │ '1'            │ '17'        │ '17'    │
+└─────────┴───────────────────┴───────┴────────────┴───────────────┴────────────────┴─────────────┴─────────┘
+
+## verified hash ok (78ms)
+┌─────────┬──────────┬────────────┐
+│ (index) │ verified │ hash_match │
+├─────────┼──────────┼────────────┤
+│ 0       │ '22'     │ '22'       │
+└─────────┴──────────┴────────────┘
+
+## lexicon by kind/source (79ms)
+┌─────────┬───────────────────┬────────────────────────────────────────┬──────────┬───────┐
+│ (index) │ kind              │ source                                 │ isActive │ count │
+├─────────┼───────────────────┼────────────────────────────────────────┼──────────┼───────┤
+│ 0       │ 'DIALECT_VARIANT' │ 'Field documentation (Agusan del Sur)' │ true     │ '7'   │
+│ 1       │ 'PHRASE'          │ 'ManoboLit Archive (22 entries)'       │ true     │ '12'  │
+│ 2       │ 'PREFIX'          │ 'Agusan Manobo morphology'             │ true     │ '12'  │
+│ 3       │ 'SUFFIX'          │ 'Agusan Manobo morphology'             │ true     │ '3'   │
+│ 4       │ 'WEBONARY'        │ 'SIL Webonary'                         │ true     │ '158' │
+│ 5       │ 'WORD'            │ 'ManoboLit Archive (22 entries)'       │ true     │ '108' │
+└─────────┴───────────────────┴────────────────────────────────────────┴──────────┴───────┘
+
+## lexicon distinct manobo words (WORD+WEBONARY) (80ms)
+┌─────────┬───────┬────────────────┬─────────┬─────────────┬──────────┬──────────┐
+│ (index) │ rows  │ distinct_forms │ with_en │ with_bisaya │ with_def │ with_pos │
+├─────────┼───────┼────────────────┼─────────┼─────────────┼──────────┼──────────┤
+│ 0       │ '266' │ '198'          │ '266'   │ '266'       │ '140'    │ '266'    │
+└─────────┴───────┴────────────────┴─────────┴─────────────┴──────────┴──────────┘
+
+## parallel translations (82ms)
+┌─────────┬─────────────┬────────────┬───────┐
+│ (index) │ category    │ isVerified │ count │
+├─────────┼─────────────┼────────────┼───────┤
+│ 0       │ 'PARTICLE'  │ true       │ '18'  │
+│ 1       │ 'VERB'      │ true       │ '41'  │
+│ 2       │ 'ADVERB'    │ true       │ '6'   │
+│ 3       │ 'PRONOUN'   │ true       │ '18'  │
+│ 4       │ 'CULTURAL'  │ true       │ '17'  │
+│ 5       │ 'SENTENCE'  │ true       │ '22'  │
+│ 6       │ 'PHRASE'    │ true       │ '12'  │
+│ 7       │ 'NOUN'      │ true       │ '88'  │
+│ 8       │ 'ADJECTIVE' │ true       │ '35'  │
+└─────────┴─────────────┴────────────┴───────┘
+
+## rules (82ms)
+┌─────────┬────────────┬────────────────┬──────────┬──────────┬───────┐
+│ (index) │ type       │ framework      │ source   │ isActive │ count │
+├─────────┼────────────┼────────────────┼──────────┼──────────┼───────┤
+│ 0       │ 'GENRE'    │ 'EUGENIO_1993' │ 'EXPERT' │ true     │ '8'   │
+│ 1       │ 'LOCATION' │ 'PROVENANCE'   │ 'EXPERT' │ true     │ '6'   │
+│ 2       │ 'THEME'    │ 'ANDRES_1985'  │ 'EXPERT' │ true     │ '17'  │
+└─────────┴────────────┴────────────────┴──────────┴──────────┴───────┘
+
+## categories (84ms)
+┌─────────┬─────────┬────────────────┬─────────────────────────────────┬──────────────────────────────────────┬─────────┐
+│ (index) │ type    │ framework      │ code                            │ title                                │ isDraft │
+├─────────┼─────────┼────────────────┼─────────────────────────────────┼──────────────────────────────────────┼─────────┤
+│ 0       │ 'GENRE' │ 'EUGENIO_1993' │ 'CHANT'                         │ 'Ritual Chant (Babaylan Invocation)' │ false   │
+│ 1       │ 'GENRE' │ 'EUGENIO_1993' │ 'EPIC'                          │ 'Epic (Ulaging Cycle)'               │ false   │
+│ 2       │ 'GENRE' │ 'EUGENIO_1993' │ 'FOLKTALE'                      │ 'Folktale (Sugilanon)'               │ false   │
+│ 3       │ 'GENRE' │ 'EUGENIO_1993' │ 'LEGEND'                        │ 'Legend (Tudtul)'                    │ false   │
+│ 4       │ 'GENRE' │ 'EUGENIO_1993' │ 'MYTH'                          │ 'Myth (Oggayam / Origin Narratives)' │ false   │
+│ 5       │ 'GENRE' │ 'EUGENIO_1993' │ 'PROVERB'                       │ 'Proverb (Panultihon)'               │ false   │
+│ 6       │ 'GENRE' │ 'EUGENIO_1993' │ 'RIDDLE'                        │ 'Riddle (Tigmo)'                     │ false   │
+│ 7       │ 'GENRE' │ 'EUGENIO_1993' │ 'SONG'                          │ 'Folk Song (Lyrical Tradition)'      │ false   │
+│ 8       │ 'THEME' │ 'ANDRES_1985'  │ 'CREATION_MYTHS'                │ 'Creation Myths'                     │ false   │
+│ 9       │ 'THEME' │ 'ANDRES_1985'  │ 'DEATH_AND_AFTERLIFE'           │ 'Death & Afterlife'                  │ false   │
+│ 10      │ 'THEME' │ 'ANDRES_1985'  │ 'HEROIC_DEEDS'                  │ 'Heroic Deeds'                       │ false   │
+│ 11      │ 'THEME' │ 'ANDRES_1985'  │ 'HISTORICAL_EVENTS'             │ 'Historical Events'                  │ false   │
+│ 12      │ 'THEME' │ 'ANDRES_1985'  │ 'IDENTITY_AND_SELF_DISCOVERY'   │ 'Identity & Self-Discovery'          │ false   │
+│ 13      │ 'THEME' │ 'ANDRES_1985'  │ 'MORAL_LESSONS'                 │ 'Moral Lessons'                      │ false   │
+│ 14      │ 'THEME' │ 'ANDRES_1985'  │ 'NATURE_AND_ENVIRONMENT'        │ 'Nature & Environment'               │ false   │
+│ 15      │ 'THEME' │ 'ANDRES_1985'  │ 'SOCIAL_CUSTOMS'                │ 'Social Customs'                     │ false   │
+│ 16      │ 'THEME' │ 'ANDRES_1985'  │ 'SOCIAL_JUSTICE_AND_INEQUALITY' │ 'Social Justice & Inequality'        │ false   │
+│ 17      │ 'THEME' │ 'ANDRES_1985'  │ 'SPIRIT_WORLD'                  │ 'Spirit World'                       │ false   │
+└─────────┴─────────┴────────────────┴─────────────────────────────────┴──────────────────────────────────────┴─────────┘
+
+## models (108ms)
+┌─────────┬─────────────────────────┬────────────────────────────────────────────────────────────────┬────────────┬──────────┬─────────┬─────────────┬──────────────────────────┬──────────────┐
+│ (index) │ version                 │ algorithm                                                      │ status     │ accuracy │ macroF1 │ datasetSize │ createdAt                │ artifact_len │
+├─────────┼─────────────────────────┼────────────────────────────────────────────────────────────────┼────────────┼──────────┼─────────┼─────────────┼──────────────────────────┼──────────────┤
+│ 0       │ 'auto-20261126-141054'  │ 'Character n-gram TF-IDF (3-5, char_wb) + Logistic Regression' │ 'ACTIVE'   │ 0.7273   │ 0.6885  │ 22          │ 2026-11-26T06:10:54.524Z │ 559542       │
+│ 1       │ 'colab-20261123-013323' │ 'Character n-gram TF-IDF (3-5, char_wb) + Logistic Regression' │ 'ARCHIVED' │ 0.7273   │ 0.6885  │ 22          │ 2026-11-22T17:34:47.042Z │ 557114       │
+│ 2       │ 'colab-20261122-235351' │ 'Character n-gram TF-IDF (3-5, char_wb) + Logistic Regression' │ 'ARCHIVED' │ 0.7273   │ 0.6885  │ 22          │ 2026-11-22T15:56:09.381Z │ 556848       │
+│ 3       │ 'rules-baseline'        │ 'RuleBasedBaseline'                                            │ 'ARCHIVED' │ null     │ null    │ 0           │ 2026-10-31T18:27:05.374Z │ null         │
+└─────────┴─────────────────────────┴────────────────────────────────────────────────────────────────┴────────────┴──────────┴─────────┴─────────────┴──────────────────────────┴──────────────┘
+
+## active model metrics (79ms)
+┌─────────┬────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ version                │ metrics                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            │
+├─────────┼────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ 'auto-20261126-141054' │ '{"evaluation":"LOOCV","accuracy":0.7273,"macroF1":0.6885,"majorityBaseline":0.3636,"coverageAtThreshold":0.0455,"accuracyOnCovered":1,"perClass":{"FOLKTALE":{"precision":1,"recall":0.75,"f1-score":0.8571428571428571,"support":4},"PROVERB":{"precision":0.5,"recall":0.2,"f1-score":0.28571428571428575,"support":5},"RIDDLE":{"precision":0.7,"recall":0.875,"f1-score":0.7777777777777777,"support":8},"SONG":{"precision":0.7142857142857143,"recall":1,"f1-score":0.8333333333333333,"support":5},"accuracy":0.7272727272727273,"macro avg":{"precision":0.7285714285714286,"recall":0.70625,"f1-score":0.6884920634920635,"support":22},"weighted avg":{"precision":0.7123376623376623,"recall":0.7272727272727273,"f1-score":0.693001443001443,"support":22}},"confusionMatrix":{"labels":["FOLKTALE","PROVERB","RIDDLE","SONG"],"matrix":[[3,0,0,1],[0,1,3,1],[0,1,7,0],[0,0,0,5]]},"learningCurve":[{"trainSize":4,"accuracy":0.35},{"trainSize":6,"accuracy":0.475},{"trainSize":8,"accuracy":0.35},{"trainSize":10,"accuracy":0.5},{"trainSize":12,"accuracy":0.45},{"trainSize":14,"accuracy":0.525},{"trainSize":16,"accuracy":0.65},{"trainSize":18,"accuracy":0.625},{"trainSize":20,"accuracy":0.85}],"ruleBasedPlusML":{"accuracy":0.9091,"macroPrecision":0.9167,"macroRecall":0.9063,"macroF1":0.9022,"ruleWeight":0.5,"coverageAtThreshold":0.7727,"accuracyOnAnswered":1},"rulesOnly":{"accuracy":0.7727,"macroPrecision":0.7917,"macroRecall":0.7938,"macroF1":0.7781}}' │
+└─────────┴────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+## training jobs (80ms)
+┌─────────┬─────────────┬──────────┬───────────────────┬───────┐
+│ (index) │ status      │ trigger  │ promotionDecision │ count │
+├─────────┼─────────────┼──────────┼───────────────────┼───────┤
+│ 0       │ 'COMPLETED' │ 'MANUAL' │ 'ACTIVATED'       │ '1'   │
+│ 1       │ 'RUNNING'   │ 'MANUAL' │ null              │ '1'   │
+└─────────┴─────────────┴──────────┴───────────────────┴───────┘
+
+## training corpus docs (79ms)
+┌─────────┬────────────┬────────────────────┬─────────────────┬──────────┬───────┐
+│ (index) │ genre      │ source             │ overlapsArchive │ isActive │ count │
+├─────────┼────────────┼────────────────────┼─────────────────┼──────────┼───────┤
+│ 0       │ 'CHANT'    │ 'author-written'   │ false           │ true     │ '1'   │
+│ 1       │ 'EPIC'     │ 'author-written'   │ false           │ true     │ '2'   │
+│ 2       │ 'FOLKTALE' │ 'author-written'   │ false           │ true     │ '2'   │
+│ 3       │ 'LEGEND'   │ 'author-written'   │ false           │ true     │ '2'   │
+│ 4       │ 'MYTH'     │ 'author-written'   │ false           │ true     │ '3'   │
+│ 5       │ 'PROVERB'  │ 'archive-verbatim' │ true            │ true     │ '2'   │
+│ 6       │ 'RIDDLE'   │ 'archive-verbatim' │ true            │ true     │ '2'   │
+│ 7       │ 'SONG'     │ 'archive-verbatim' │ true            │ true     │ '3'   │
+└─────────┴────────────┴────────────────────┴─────────────────┴──────────┴───────┘
+
+## classifications logged (81ms)
+┌─────────┬──────────────────────────┬───────┐
+│ (index) │ predictionSource         │ count │
+├─────────┼──────────────────────────┼───────┤
+│ 0       │ 'RULES_PLUS_COLAB_MODEL' │ '26'  │
+│ 1       │ 'GEMINI_LLM_SEMANTIC'    │ '12'  │
+│ 2       │ 'RULE_BASED_FALLBACK'    │ '6'   │
+└─────────┴──────────────────────────┴───────┘
+
+## reviews (81ms)
+┌─────────┬─────────────┬───────┐
+│ (index) │ decision    │ count │
+├─────────┼─────────────┼───────┤
+│ 0       │ 'CONFIRMED' │ '31'  │
+└─────────┴─────────────┴───────┘
+
+## entry list (87ms)
+┌─────────┬──────────────────────────────────────────────────┬───────────────────┬────────────┬──────────────┬──────────────┬──────────────┬─────────────┬──────┬───────┐
+│ (index) │ title                                            │ type              │ genre      │ reviewStatus │ municipality │ barangay     │ sourceOrder │ tlen │ audio │
+├─────────┼──────────────────────────────────────────────────┼───────────────────┼────────────┼──────────────┼──────────────┼──────────────┼─────────────┼──────┼───────┤
+│ 0       │ 'Kasaysayan tu Katribuhan'                       │ 'FOLK_SONG'       │ 'SONG'     │ 'VERIFIED'   │ 'Trento'     │ 'Tudela'     │ 1           │ 804  │ true  │
+│ 1       │ 'Kapoit to Kanak Kahimtang'                      │ 'FOLK_SONG'       │ 'SONG'     │ 'VERIFIED'   │ 'Trento'     │ 'Tudela'     │ 2           │ 488  │ true  │
+│ 2       │ 'Ka nilugdang iyan on usab paibabow'             │ 'FOLK_SONG'       │ 'SONG'     │ 'VERIFIED'   │ 'Trento'     │ 'Tudela'     │ 3           │ 879  │ true  │
+│ 3       │ 'Opaw on tu Kabubunganan'                        │ 'FOLK_SONG'       │ 'SONG'     │ 'VERIFIED'   │ 'Trento'     │ 'Tudela'     │ 4           │ 632  │ true  │
+│ 4       │ 'Kadikiluman'                                    │ 'FOLK_SONG'       │ 'SONG'     │ 'VERIFIED'   │ 'Trento'     │ 'Sta Maria'  │ 5           │ 869  │ false │
+│ 5       │ 'Anino (Shadow)'                                 │ 'ORAL_LITERATURE' │ 'RIDDLE'   │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 28   │ true  │
+│ 6       │ 'Batong (Beans)'                                 │ 'ORAL_LITERATURE' │ 'RIDDLE'   │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 60   │ true  │
+│ 7       │ 'Damgo (Dream)'                                  │ 'ORAL_LITERATURE' │ 'RIDDLE'   │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 60   │ true  │
+│ 8       │ 'Diwata duun tu wuhig (The Fairy of the Stream)' │ 'ORAL_LITERATURE' │ 'FOLKTALE' │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 758  │ true  │
+│ 9       │ 'Gitanom na tabako (Planted Tobacco)'            │ 'ORAL_LITERATURE' │ 'RIDDLE'   │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 52   │ true  │
+│ 10      │ 'Kahayag (Light)'                                │ 'ORAL_LITERATURE' │ 'RIDDLE'   │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 66   │ true  │
+│ 11      │ 'Kan isda diya tu sapa (The Fish in the Stream)' │ 'ORAL_LITERATURE' │ 'FOLKTALE' │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 462  │ true  │
+│ 12      │ 'Lubi (Coconut)'                                 │ 'ORAL_LITERATURE' │ 'RIDDLE'   │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 30   │ true  │
+│ 13      │ 'Panultihon (Attitude matters most)'             │ 'ORAL_LITERATURE' │ 'PROVERB'  │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 65   │ true  │
+│ 14      │ 'Panultihon (Change your life)'                  │ 'ORAL_LITERATURE' │ 'PROVERB'  │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 45   │ true  │
+│ 15      │ 'Panultihon (Life is hard)'                      │ 'ORAL_LITERATURE' │ 'PROVERB'  │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 130  │ true  │
+│ 16      │ 'Panultihon (Peace and cure loneliness)'         │ 'ORAL_LITERATURE' │ 'PROVERB'  │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 58   │ true  │
+│ 17      │ 'Panultihon (Trust slowly)'                      │ 'ORAL_LITERATURE' │ 'PROVERB'  │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 71   │ true  │
+│ 18      │ 'Tagbanwa tu Batasan (The Fairy of Misfortune)'  │ 'ORAL_LITERATURE' │ 'FOLKTALE' │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 879  │ true  │
+│ 19      │ 'Tubo (Sugar Cane)'                              │ 'ORAL_LITERATURE' │ 'RIDDLE'   │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 43   │ true  │
+│ 20      │ 'Uling (Charcoal)'                               │ 'ORAL_LITERATURE' │ 'RIDDLE'   │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 37   │ true  │
+│ 21      │ 'Yumad diya tu bubungan (The Mountain Native)'   │ 'ORAL_LITERATURE' │ 'FOLKTALE' │ 'VERIFIED'   │ 'Bunawan'    │ 'San Andres' │ null        │ 386  │ true  │
+└─────────┴──────────────────────────────────────────────────┴───────────────────┴────────────┴──────────────┴──────────────┴──────────────┴─────────────┴──────┴───────┘

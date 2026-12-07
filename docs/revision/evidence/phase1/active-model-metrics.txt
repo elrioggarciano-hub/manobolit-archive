@@ -1,0 +1,243 @@
+artifact keys [
+  'format',                'version',
+  'createdAt',             'algorithm',
+  'trainer',               'classes',
+  'preprocessing',         'vectorizers',
+  'coef',                  'intercept',
+  'unclassifiedThreshold', 'trainedSamples',
+  'classCounts',           'metrics',
+  'topFeatures',           'parityTests',
+  'datasetFingerprint'
+]
+vocab size n/a vocabularySize field undefined analyzer undefined ngram undefined
+threshold 0.35 classes [ 'FOLKTALE', 'PROVERB', 'RIDDLE', 'SONG' ] trainedSamples 22
+{
+ "evaluation": "LOOCV",
+ "accuracy": 0.7273,
+ "macroF1": 0.6885,
+ "majorityBaseline": 0.3636,
+ "coverageAtThreshold": 0.0455,
+ "accuracyOnCovered": 1,
+ "confusionMatrix": {
+  "labels": [
+   "FOLKTALE",
+   "PROVERB",
+   "RIDDLE",
+   "SONG"
+  ],
+  "matrix": [
+   [
+    3,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    3,
+    1
+   ],
+   [
+    0,
+    1,
+    7,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    5
+   ]
+  ]
+ },
+ "learningCurve": [
+  {
+   "trainSize": 4,
+   "accuracy": 0.35
+  },
+  {
+   "trainSize": 6,
+   "accuracy": 0.475
+  },
+  {
+   "trainSize": 8,
+   "accuracy": 0.35
+  },
+  {
+   "trainSize": 10,
+   "accuracy": 0.5
+  },
+  {
+   "trainSize": 12,
+   "accuracy": 0.45
+  },
+  {
+   "trainSize": 14,
+   "accuracy": 0.525
+  },
+  {
+   "trainSize": 16,
+   "accuracy": 0.65
+  },
+  {
+   "trainSize": 18,
+   "accuracy": 0.625
+  },
+  {
+   "trainSize": 20,
+   "accuracy": 0.85
+  }
+ ],
+ "ruleBasedPlusML": {
+  "accuracy": 0.9091,
+  "macroPrecision": 0.9167,
+  "macroRecall": 0.9063,
+  "macroF1": 0.9022,
+  "ruleWeight": 0.5,
+  "coverageAtThreshold": 0.7727,
+  "accuracyOnAnswered": 1
+ },
+ "rulesOnly": {
+  "accuracy": 0.7727,
+  "macroPrecision": 0.7917,
+  "macroRecall": 0.7938,
+  "macroF1": 0.7781
+ }
+}
+artifact.metrics {
+ "evaluation": "LOOCV",
+ "accuracy": 0.7273,
+ "macroF1": 0.6885,
+ "majorityBaseline": 0.3636,
+ "coverageAtThreshold": 0.0455,
+ "accuracyOnCovered": 1,
+ "perClass": {
+  "FOLKTALE": {
+   "precision": 1,
+   "recall": 0.75,
+   "f1-score": 0.8571428571428571,
+   "support": 4
+  },
+  "PROVERB": {
+   "precision": 0.5,
+   "recall": 0.2,
+   "f1-score": 0.28571428571428575,
+   "support": 5
+  },
+  "RIDDLE": {
+   "precision": 0.7,
+   "recall": 0.875,
+   "f1-score": 0.7777777777777777,
+   "support": 8
+  },
+  "SONG": {
+   "precision": 0.7142857142857143,
+   "recall": 1,
+   "f1-score": 0.8333333333333333,
+   "support": 5
+  },
+  "accuracy": 0.7272727272727273,
+  "macro avg": {
+   "precision": 0.7285714285714286,
+   "recall": 0.70625,
+   "f1-score": 0.6884920634920635,
+   "support": 22
+  },
+  "weighted avg": {
+   "precision": 0.7123376623376623,
+   "recall": 0.7272727272727273,
+   "f1-score": 0.693001443001443,
+   "support": 22
+  }
+ },
+ "confusionMatrix": {
+  "labels": [
+   "FOLKTALE",
+   "PROVERB",
+   "RIDDLE",
+   "SONG"
+  ],
+  "matrix": [
+   [
+    3,
+    0,
+    0,
+    1
+   ],
+   [
+    0,
+    1,
+    3,
+    1
+   ],
+   [
+    0,
+    1,
+    7,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    5
+   ]
+  ]
+ },
+ "learningCurve": [
+  {
+   "trainSize": 4,
+   "accuracy": 0.35
+  },
+  {
+   "trainSize": 6,
+   "accuracy": 0.475
+  },
+  {
+   "trainSize": 8,
+   "accuracy": 0.35
+  },
+  {
+   "trainSize": 10,
+   "accuracy": 0.5
+  },
+  {
+   "trainSize": 12,
+   "accuracy": 0.45
+  },
+  {
+   "trainSize": 14,
+   "accuracy": 0.525
+  },
+  {
+   "trainSize": 16,
+   "accuracy": 0.65
+  },
+  {
+   "trainSize": 18,
+   "accuracy": 0.625
+  },
+  {
+   "trainSize": 20,
+   "accuracy": 0.85
+  }
+ ],
+ "ruleBasedPlusML": {
+  "accuracy": 0.9091,
+  "macroPrecision": 0.9167,
+  "macroRecall": 0.9063,
+  "macroF1": 0.9022,
+  "ruleWeight": 0.5,
+  "coverageAtThreshold": 0.7727,
+  "accuracyOnAnswered": 1
+ },
+ "rulesOnly": {
+  "accuracy": 0.7727,
+  "macroPrecision": 0.7917,
+  "macroRecall": 0.7938,
+  "macroF1": 0.7781
+ }
+}
+active model total features (coef length): total features 7355

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { prisma } from '@/lib/database/prisma'
 
 // GET /api/translate/dataset
@@ -89,6 +90,7 @@ export async function POST(request: NextRequest) {
       },
     })
 
+    await recordAudit({ action: 'CREATE', entityType: 'ParallelTranslation', entityId: created.id, summary: `Added parallel translation "${created.manobo.slice(0, 60)}"`, after: created })
     return NextResponse.json({ success: true, entry: created }, { status: 201 })
   } catch (error) {
     console.error('POST /api/translate/dataset error:', error)

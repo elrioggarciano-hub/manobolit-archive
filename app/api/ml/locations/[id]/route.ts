@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { revalidateTag } from 'next/cache'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
@@ -36,6 +37,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
       },
     })
     revalidateTag('entries')
+    await recordAudit({ action: 'UPDATE', entityType: 'BarangayLocation', entityId: location.id, summary: `Updated barangay ${location.barangay}, ${location.municipality}`, after: location })
     return NextResponse.json({ location })
   } catch (error) {
     console.error('PUT /api/ml/locations/[id] error:', error)
@@ -47,7 +49,9 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
   if (!(await isAdmin(request))) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   try {
+    const before = await prisma.barangayLocation.findUnique({ where: { id: params.id } })
     await prisma.barangayLocation.delete({ where: { id: params.id } })
+    await recordAudit({ action: 'DELETE', entityType: 'BarangayLocation', entityId: params.id, summary: `Deleted barangay ${before?.barangay ?? params.id}`, before })
     revalidateTag('entries')
     return NextResponse.json({ success: true })
   } catch (error) {

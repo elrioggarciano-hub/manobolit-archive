@@ -2,7 +2,9 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { requestAutoRetrain, describeRetrain } from '@/lib/classification/autoRetrainClient'
-import { genreColor as colorOfGenre } from '@/lib/genreTaxonomy'
+import { genreColor as colorOfGenre, genreInk } from '@/lib/genreTaxonomy'
+import { ScoreCard } from '@/lib/classification/decision'
+import SavedScoreCard from './SavedScoreCard'
 
 export interface ReviewEntry {
   id: string
@@ -30,10 +32,15 @@ export interface ReviewEntry {
   contentHash?: string | null
   suggestedGenre: string
   suggestedThemes: string[]
-  predictionSource: string
-  modelVersion: string
-  confidenceScore: number
+  hasClassification: boolean
+  predictionSource: string | null
+  modelVersion: string | null
+  /** final (blended) score of the suggested genre; null when there is no saved classification */
+  confidenceScore: number | null
   probabilities: Record<string, number>
+  /** rule, ML and final score per genre (saved since 2026-12-06; null for older classifications) */
+  scoreCard: ScoreCard | null
+  classifiedAt?: string | null
   reviewHistory?: Array<{
     id: string
     decision: string
@@ -168,7 +175,7 @@ export default function ReviewQueue() {
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
             {(['PENDING', 'VERIFIED', 'UNCERTAIN', 'ALL'] as const).map(tab => (
               <button
                 key={tab}
@@ -377,42 +384,17 @@ export default function ReviewQueue() {
                     </div>
                   </div>
 
-                  {/* Suggested Prediction Box */}
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      background: 'rgba(143, 0, 13, 0.04)',
-                      border: '1px solid rgba(143, 0, 13, 0.15)',
-                      borderRadius: '8px',
-                      padding: '10px 14px',
-                      fontSize: '13px',
-                    }}
-                  >
-                    <div>
-                      <span style={{ color: 'var(--text-secondary)', marginRight: '6px' }}>Suggested Category:</span>
-                      <strong style={{ color: genreColor, fontSize: '14px' }}>{entry.suggestedGenre}</strong>
-                      <span
-                        style={{
-                          marginLeft: '10px',
-                          padding: '2px 6px',
-                          borderRadius: '4px',
-                          fontSize: '10px',
-                          fontWeight: 700,
-                          background: entry.predictionSource === 'ML_PIPELINE' ? '#10b98122' : '#f59e0b22',
-                          color: entry.predictionSource === 'ML_PIPELINE' ? '#10b981' : '#f59e0b',
-                        }}
-                      >
-                        {entry.predictionSource} ({entry.modelVersion})
-                      </span>
-                    </div>
-
-                    <div style={{ color: 'var(--text-secondary)', fontSize: '12px' }}>
-                      Model Confidence: <strong>{Math.round(entry.confidenceScore * 100)}%</strong>
-                    </div>
-                  </div>
+                  {/* Suggested prediction: rule score, ML score, final score and abstention (same score card as the Classification page) */}
+                  <SavedScoreCard
+                    scoreCard={entry.scoreCard}
+                    suggestedGenre={entry.suggestedGenre}
+                    confidenceScore={entry.confidenceScore}
+                    predictionSource={entry.predictionSource}
+                    modelVersion={entry.modelVersion}
+                    classifiedAt={entry.classifiedAt}
+                    hasClassification={entry.hasClassification}
+                    genreLabel={code => categories.find(c => c.type === 'GENRE' && c.code === code)?.title || code}
+                  />
 
                   {/* Review Actions */}
                   <div
@@ -427,22 +409,24 @@ export default function ReviewQueue() {
                     }}
                   >
                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                      {/* An abstention ("Unclassified") is not a genre: there is nothing to confirm */}
                       <button
                         type="button"
-                        disabled={isSubmitting}
+                        disabled={isSubmitting || entry.suggestedGenre === 'UNCLASSIFIED'}
+                        title={entry.suggestedGenre === 'UNCLASSIFIED' ? 'The system did not assign a genre. Use "Correct Category" to choose one.' : undefined}
                         onClick={() => handleDecision(entry, 'CONFIRMED')}
                         style={{
                           padding: '8px 14px',
                           borderRadius: '6px',
                           border: 'none',
-                          background: '#10b981',
-                          color: '#fff',
+                          background: entry.suggestedGenre === 'UNCLASSIFIED' ? 'var(--bg-input)' : '#10b981',
+                          color: entry.suggestedGenre === 'UNCLASSIFIED' ? 'var(--text-secondary)' : '#fff',
                           fontWeight: 700,
                           fontSize: '12px',
-                          cursor: 'pointer',
+                          cursor: entry.suggestedGenre === 'UNCLASSIFIED' ? 'not-allowed' : 'pointer',
                         }}
                       >
-                        ✓ Confirm ({entry.suggestedGenre})
+                        {entry.suggestedGenre === 'UNCLASSIFIED' ? 'Nothing to confirm (no genre assigned)' : `✓ Confirm (${entry.suggestedGenre})`}
                       </button>
 
                       <button
@@ -641,7 +625,7 @@ export default function ReviewQueue() {
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong style={{ fontSize: '13px', color }}>{cat.title}</strong>
+                        <strong style={{ fontSize: '13px', color: genreInk(cat.code) }}>{cat.title}</strong>
                         {cat.isDraft && (
                           <span style={{ fontSize: '10px', background: '#f59e0b22', color: '#f59e0b', padding: '1px 5px', borderRadius: '4px' }}>
                             Draft

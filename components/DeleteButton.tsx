@@ -36,7 +36,7 @@ export default function DeleteButton({ id }: { id: string }) {
           padding: '6px 14px',
           background: '#7f1d1d22',
           border: '1px solid #ef444455',
-          color: '#f87171',
+          color: 'color-mix(in srgb, #ef4444 55%, var(--text-primary))',
           cursor: 'pointer',
           borderRadius: '6px',
           fontSize: '12px',

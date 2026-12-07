@@ -1,90 +1,63 @@
-// ML Service Client and TypeScript Hybrid Classification Bridge
-// Documents truthful provenance:
-// Rule-based classification (Eugenio 1993 / Andres 1985 rule base in the database) combined with ML:
-// 1. Primary: rule scores blended with the model trained in Google Colab (MLModelRegistry artifact).
-// 2. Fallback (no model uploaded): rules blended with the in-app learned models (NB + TF-IDF + Char N-Gram + k-NN).
+// The classification saved when an archive entry is created or edited (POST/PUT /api/entries).
+// Since Phase 7 it is the SAME decision as the Classification page (lib/classification/decide.ts):
+//   final(g) = w · rule score(g) + (1 − w) · ML score(g), with the score card's abstention rules,
+//   ML score = the model trained in Google Colab (MLModelRegistry artifact), or the in-app learned
+//   ensemble (NB + TF-IDF + Char N-Gram + k-NN) when no model is active.
+// The full score card is returned so it can be stored with the classification.
 
-import { classifyEntry, EntryLike } from './engine'
-import { getLatestSnapshot, ensureActiveModels } from './retrain'
-import { getActiveTrainedModel, predictWithCompiled } from './trainedModel'
-import { blendRulesWithModel } from './ruleMlBlend'
+import { getLatestSnapshot } from './retrain'
+import { loadDecisionModels, decideGenre, entryDecisionInput, StoredEntryText } from './decide'
+import { ScoreCard } from './decision'
 
 export interface MLPredictionResult {
   predictedGenre: string
+  /** final score of the top genre (blended, 0–1; not a calibrated probability) */
   confidence: number
+  /** final (blended) score per genre */
   probabilities: Record<string, number>
-  predictionSource: 'RULES_PLUS_COLAB_MODEL' | 'RULES_PLUS_LEARNED_ENSEMBLE' | 'ML_PIPELINE' | 'RULE_BASED'
+  scoreCard: ScoreCard
+  /** themes and rules from the rules + in-app models, as shown on the Classification page */
+  themes: string[]
+  rulesApplied: string[]
+  predictionSource: 'RULES_PLUS_COLAB_MODEL' | 'RULES_PLUS_LEARNED_ENSEMBLE'
   modelVersion: string
   modelSnapshotId: string
   trainedSamples: number
   isUncertain: boolean
   algorithm: string
   topFeatures: Array<{ feature: string; weight: number }>
-  errorDetail?: string
 }
 
-/**
- * Executes classification using the TypeScript Hybrid Architecture as the primary path.
- * Returns truthful provenance, snapshot metadata, and confidence scores.
- */
-export async function predictWithML(
-  entry: EntryLike | string,
-  uncertaintyThreshold: number = 0.35
-): Promise<MLPredictionResult> {
-  const models = await ensureActiveModels()
+export async function predictWithML(entry: StoredEntryText): Promise<MLPredictionResult> {
+  const models = await loadDecisionModels()
   const snapshot = getLatestSnapshot()
-
-  // Primary execution: rule-based scores (database rule base) combined with the Colab-trained model
-  const trainedModel = await getActiveTrainedModel()
-  if (trainedModel) {
-    const input = typeof entry === 'string'
-      ? { transcription: entry, translation: '' }
-      : { transcription: entry.transcription || '', translation: entry.translation || '' }
-    const p = predictWithCompiled(trainedModel, input)
-    const rules = classifyEntry(entry, '', 'ALL', 'RULE_BASED', models)
-    const a = trainedModel.artifact
-    const b = blendRulesWithModel(rules.genre.allScores, p.probabilities, a.unclassifiedThreshold)
-    const probabilities: Record<string, number> = {}
-    for (const x of b.distribution) probabilities[x.genre] = x.confidence
-    const topFeatures = b.isUnclassified ? [] : (a.topFeatures?.[b.genre] || []).slice(0, 10)
-    return {
-      predictedGenre: b.genre,
-      confidence: b.confidence,
-      probabilities,
-      predictionSource: 'RULES_PLUS_COLAB_MODEL',
-      modelVersion: a.version,
-      modelSnapshotId: a.version,
-      trainedSamples: a.trainedSamples,
-      isUncertain: b.isUnclassified || b.confidence < uncertaintyThreshold,
-      algorithm: `Rule-based (Eugenio/Andres) + ${a.algorithm} trained in Google Colab`,
-      topFeatures,
-    }
-  }
-
-  // Fallback: in-app learned ensemble (NB + TF-IDF + Char N-gram + k-NN)
-  const result = classifyEntry(entry, '', 'ALL', 'HYBRID_ENSEMBLE', models)
-  const predictedGenre = result.genre.value
-  const confidence = result.genre.confidence
+  const { entryLike, input } = entryDecisionInput(entry)
+  const d = decideGenre(entryLike, input, models, snapshot.id)
+  const sc = d.scoreCard
 
   const probabilities: Record<string, number> = {}
-  for (const s of result.genre.allScores) {
-    probabilities[s.genre] = s.confidence
-  }
+  for (const r of sc.rows) probabilities[r.genre] = r.final
 
-  const topFeatures = (result.algorithmicBreakdown?.topFeatures && result.algorithmicBreakdown.topFeatures.length > 0)
-    ? result.algorithmicBreakdown.topFeatures.map(f => ({ feature: f.term, weight: Math.round(f.tfidf * 1000) / 1000 }))
-    : []
+  const a = models.trainedModel?.artifact
+  const topFeatures = a
+    ? (sc.abstained ? [] : (a.topFeatures?.[sc.decision] || []).slice(0, 10))
+    : (d.result.algorithmicBreakdown?.topFeatures || []).map(f => ({ feature: f.term, weight: Math.round(f.tfidf * 1000) / 1000 }))
 
   return {
-    predictedGenre,
-    confidence,
+    predictedGenre: sc.decision,
+    confidence: sc.confidence,
     probabilities,
-    predictionSource: 'RULES_PLUS_LEARNED_ENSEMBLE',
-    modelVersion: snapshot.id,
-    modelSnapshotId: snapshot.id,
-    trainedSamples: snapshot.trainedSamples,
-    isUncertain: predictedGenre === 'UNCLASSIFIED' || confidence < uncertaintyThreshold,
-    algorithm: 'Rule-based (Eugenio/Andres) + in-app learned models (Multinomial NB + TF-IDF VSM + Char N-Gram + k-NN)',
+    scoreCard: sc,
+    themes: d.result.themes.map(t => t.value),
+    rulesApplied: d.result.rulesApplied,
+    predictionSource: d.source,
+    modelVersion: d.modelVersion,
+    modelSnapshotId: d.modelVersion,
+    trainedSamples: a ? a.trainedSamples : snapshot.trainedSamples,
+    isUncertain: sc.abstained,
+    algorithm: a
+      ? `Rule-based (Eugenio/Andres) + ${a.algorithm} trained in Google Colab`
+      : 'Rule-based (Eugenio/Andres) + in-app learned models (Multinomial NB + TF-IDF VSM + Char N-Gram + k-NN)',
     topFeatures,
   }
 }

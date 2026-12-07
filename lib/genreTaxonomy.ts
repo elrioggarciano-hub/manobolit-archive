@@ -22,6 +22,14 @@ export function genreColor(code: string | null | undefined): string {
   return PALETTE[h % PALETTE.length]
 }
 
+/**
+ * The genre color for TEXT: mixed with the theme's text color so it stays readable (WCAG AA) on both the
+ * light and the dark theme. Use genreColor() for fills, borders and chart swatches.
+ */
+export function genreInk(code: string | null | undefined): string {
+  return `color-mix(in srgb, ${genreColor(code)} 45%, var(--text-primary))`
+}
+
 /** "FOLK_SONG" → "Folk Song": used only when a code has no title in the taxonomy. */
 export function prettyCode(code: string): string {
   return code.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase())

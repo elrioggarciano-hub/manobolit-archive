@@ -740,6 +740,7 @@ export default function ExploreClient({
                 value={searchInput}
                 onChange={e => handleSearchChange(e.target.value)}
                 placeholder={t('explorer_search_placeholder')}
+                aria-label={t('explorer_search_placeholder')}
                 className="w-full pl-12 pr-10 py-3 bg-[var(--bg-surface)] border border-[var(--border-color)] text-[var(--text-primary)] placeholder-slate-400 focus:outline-none focus:border-[#8F000D] input-anim shadow-sm"
                 style={{
                   borderRadius: '0px',
@@ -748,6 +749,8 @@ export default function ExploreClient({
               />
               {searchInput && (
                 <button
+                  type="button"
+                  aria-label="Clear search"
                   onClick={() => handleSearchChange('')}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors btn-anim anim-scale-in"
                   style={{ background: 'transparent', border: 'none', padding: 0, cursor: 'pointer' }}
@@ -988,6 +991,8 @@ export default function ExploreClient({
               <div className="flex justify-center items-center gap-2 flex-wrap">
                 {/* Prev page button */}
                 <button
+                  type="button"
+                  aria-label="Previous page"
                   onClick={() => handlePageChange(Math.max(1, page - 1))}
                   disabled={page === 1}
                   className="w-8 h-8 flex items-center justify-center border border-[var(--border-color)] text-[var(--text-secondary)] transition-colors disabled:opacity-50 btn-anim"
@@ -1021,6 +1026,8 @@ export default function ExploreClient({
 
                 {/* Next page button */}
                 <button
+                  type="button"
+                  aria-label="Next page"
                   onClick={() => handlePageChange(Math.min(totalPages, page + 1))}
                   disabled={page === totalPages}
                   className="w-8 h-8 flex items-center justify-center border border-[var(--border-color)] text-[var(--text-secondary)] transition-colors disabled:opacity-50 btn-anim"

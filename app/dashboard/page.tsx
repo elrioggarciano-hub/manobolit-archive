@@ -26,7 +26,7 @@ const getProcessedDashboardData = unstable_cache(
 
     const totalEntries = allEntries.length
 
-    // Report honest out-of-sample LOOCV metrics from the latest verified classifier snapshot
+    // Metrics computed when the active model was trained (leave-one-out on the same verified entries)
     const snapshot = getLatestSnapshot()
     let loocvReport: any = null
     try {
@@ -65,6 +65,32 @@ const getProcessedDashboardData = unstable_cache(
         sampleSize: trained.artifact.trainedSamples, trainedSamples: trained.artifact.trainedSamples, vocabularySize: vocab,
         lastRetrainTime: trained.artifact.createdAt,
         method: 'Machine-learning component only — re-run the Colab notebook to include the rule-based combination',
+      }
+    }
+
+    // The stricter saved estimate (scripts/evaluation/eval-nested.ts → EvaluationRun): production rule profile,
+    // and in each fold every rule keyword found only in the held-out entry is removed. Read as saved; never typed in.
+    if (accuracyMetrics) {
+      try {
+        const run = await prisma.evaluationRun.findFirst({
+          where: { task: 'GENRE', protocol: 'NESTED_CV', config: { contains: '"rulesProfile":"framework-only-termLOO"' } },
+          orderBy: { createdAt: 'desc' },
+          include: { results: { select: { system: true, accuracy: true, coverage: true } } },
+        })
+        if (run) {
+          const by = (prefix: string) => run.results.find(r => r.system.startsWith(prefix))
+          accuracyMetrics.strict = {
+            runId: run.id.slice(-8),
+            date: run.createdAt.toISOString(),
+            n: run.trainSize + run.testSize,
+            hybrid: by('HYBRID_FIXED_W0.5_T0.35')?.accuracy,
+            coverage: by('HYBRID_FIXED_W0.5_T0.35')?.coverage ?? undefined,
+            rulesOnly: by('RULES_FRAMEWORK_ONLY_TERMLOO')?.accuracy,
+            mlOnly: by('ML_ONLY')?.accuracy,
+          }
+        }
+      } catch {
+        accuracyMetrics.strict = null
       }
     }
 
@@ -138,7 +164,7 @@ const getProcessedDashboardData = unstable_cache(
       genreTitles,
     }
   },
-  ['dashboard-processed-v10'],
+  ['dashboard-processed-v11'],
   // Refreshed when entries change (tag) and at least every 5 minutes, so model activations and other
   // database updates always reach the dashboard.
   { tags: ['entries'], revalidate: 300 }

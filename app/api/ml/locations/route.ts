@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { recordAudit } from '@/lib/audit/auditLog'
 import { revalidateTag } from 'next/cache'
 import { prisma } from '@/lib/database/prisma'
 import { verifySessionToken, SESSION_COOKIE_NAME } from '@/lib/auth/session'
@@ -57,6 +58,7 @@ export async function POST(request: NextRequest) {
       },
     })
     revalidateTag('entries') // refresh dashboard and entry maps
+    await recordAudit({ action: 'CREATE', entityType: 'BarangayLocation', entityId: location.id, summary: `Added barangay ${location.barangay}, ${location.municipality}`, after: location })
     return NextResponse.json({ location }, { status: 201 })
   } catch (error) {
     console.error('POST /api/ml/locations error:', error)

@@ -174,6 +174,7 @@ export default function LexiconManagement() {
         <input
           style={{ ...input, width: '220px', marginLeft: 'auto' }}
           placeholder="Search…"
+          aria-label="Search the lexicon"
           value={query}
           onChange={e => { setQuery(e.target.value); setLimit(PAGE) }}
         />
@@ -230,7 +231,7 @@ export default function LexiconManagement() {
                   <td style={{ padding: '9px 12px', whiteSpace: 'nowrap', textAlign: 'right' }}>
                     <button type="button" style={ghost} onClick={() => setForm({ ...r })}>Edit</button>{' '}
                     <button type="button" style={ghost} onClick={() => toggle(r)}>{r.isActive ? 'Disable' : 'Enable'}</button>{' '}
-                    <button type="button" style={{ ...ghost, color: '#ef4444' }} onClick={() => remove(r)}>Delete</button>
+                    <button type="button" style={{ ...ghost, color: 'color-mix(in srgb, #ef4444 55%, var(--text-primary))' }} onClick={() => remove(r)}>Delete</button>
                   </td>
                 </tr>
               ))}

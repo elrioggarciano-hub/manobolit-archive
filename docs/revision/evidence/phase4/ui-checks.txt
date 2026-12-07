@@ -1,0 +1,35 @@
+U1 custom mode shows a Manobo text box: true | English box: true
+U2 debounce: typed 28 characters at 60 ms each → 2 /api/translate requests: ["msm→en: \"Inggad pusilon, buhi gihapon\"","msm→ceb: \"Inggad pusilon, buhi gihapon\""]
+U2 classify button disabled while the English translation was pending: true
+U3 automatic translations: {
+ "english": "Even if you shoot it, it will be still alive.",
+ "enCoverage": "4/4 words translated (100%)",
+ "cebText": "bisan pusilon, buhi gihapon",
+ "cebCoverage": "0/4 words translated (0%)",
+ "label": "ENGLISH USED FOR CLASSIFICATION (AUTOMATIC — EDIT TO CORRECT IT)"
+}
+U4 classified with the automatic English: {"used":"The last classification used the automatic English translation (100% of words found in the lexicon).","badge":"⚠️ Flagged for Review","scoreCard":true}
+U5 after editing — label: ENGLISH USED FOR CLASSIFICATION (EDITED BY YOU) | used: The last classification used your edited English translation.
+U6 "Use the automatic translation again" restores it: true
+U7 archive entry badge: Archive entry · recorded genre: Riddle (Tigmo) | old "Validated" badges present: false
+U8 entry form: 2 translate requests after typing; suggestions shown for English and Bisaya; English field = "", Bisaya field = "" (must stay empty)
+U9 "Use this translation": English field = "Even if you shoot it, it will be still alive." | notice: Inserted the automatic English translation (4/4 words found in the lexicon). It is a word-by-word draft: review and correct it before saving. | compare toggle shown: true | Bisaya still empty: true
+U10 Manobo auto-translate asks first: "This writes a word-by-word lexicon rendering into the Manobo field. A transcription must come from the recording or the source document; use this only as a draft and have it checked by a speaker. Continue?" | dismissed → transcription unchanged: true
+Nothing was saved: the form was never submitted.
+Browser errors: console: Failed to load resource: the server responded with a status of 404 (Not Found)
+  console: Warning: Extra attributes from the server: %s%s data-theme 
+  console: Warning: Extra attributes from the server: %s%s data-theme 
+U11 entry form, 0% Bisaya suggestion: {"bisayaCoverage":"0/4 words translated (0%)","bisayaUseDisabled":true,"englishUseDisabled":false,"note":"No word was found in the lexicon, so there is nothing to insert; write this translation yourself."}
+U12 classification, nothing translatable: {"coverage":"0/3 words translated (0%)","englishBox":"","message":"No word was found in the lexicon, so no English is used. Type an English translation below, or classify on the Manobo text alone."}
+
+# Notes (2026-12-04)
+# - Headless system Chrome; dev server :3100 with GEMINI_API_KEY empty; admin cookie from createSessionToken().
+# - Typed text 'Inggad pusilon, buhi gihapon' is the real transcription of archive entry 'Anino (Shadow)'.
+#   'xqzv blorf trelk' (U12) is invented on purpose so that nothing can match.
+# - U1-U10 were run after the riddle-answer fix (riddle-answer-api-check.txt). In the first run, U3 showed the
+#   English as '... still alive. answer: anino (shadow)'.
+# - U11-U12 were added after blocking the insertion of 0%-coverage output.
+# - Nothing was saved: the entry form was never submitted. Classification of custom text writes nothing.
+# - Browser messages: favicon 404 and the data-theme hydration warning are pre-existing (see phase3/ui-checks.txt).
+# - Screenshots: ui-classification-auto-translation.png, ui-entry-form-suggestions.png (taken before the
+#   0%-coverage change: the Bisaya 'Use this translation' button in it is now disabled, see U11).

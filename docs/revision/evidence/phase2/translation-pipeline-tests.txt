@@ -1,0 +1,18 @@
+# npx ts-node scripts/evaluation/test-translation-pipeline.ts  (2026-12-04T14:31:18+08:00); legacy = lib/translation/fallback.ts at commit 74478d1
+Translation pipeline tests
+  PASS T1 exact verified phrase → VERIFIED_PHRASE, coverage 100%
+  PASS T2 phrase + unknown word → phrase counted once, unknown word listed
+  PASS T3 known single words → LEXICON hits, coverage 100% but not a verified phrase
+  PASS T4 unknown words only → coverage 0, quality NONE, all listed
+  PASS T5 invariant on every phrase in every direction: translated + untranslated = total, coverage ≤ 1
+  PASS T6 multiple sentences keep punctuation; repeated phrase matched twice
+  PASS T7 normalisation folds stress marks and case (Kapoít → kapoit)
+7 translation tests passed
+
+Legacy vs pipeline (msm→ceb and msm→en, each phrase followed by one archive word):
+  ceb "kasaysayan tu kahimtang tu katribuhan wuhig…" total=6 legacyMatched=8 pipelineTranslated=6
+  ceb "Mig dangat kan kadukilom Mig duma isab ka kam…" total=10 legacyMatched=11 pipelineTranslated=10
+  ceb "paminug, su sie maka daya ita tu kalinuw tamb…" total=12 legacyMatched=14 pipelineTranslated=12
+  ceb "kan diwata duun tu wuhig mig bantuy tukan wuh…" total=10 legacyMatched=11 pipelineTranslated=10
+  ceb "suboka nuka ligsok nu yumad, mig suroy kandin…" total=12 legacyMatched=13 pipelineTranslated=12
+  5 of 24 inputs counted differently by the legacy code

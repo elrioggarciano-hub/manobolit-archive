@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import Link from 'next/link'
-import { genreColor } from '@/lib/genreTaxonomy'
+import { genreColor, genreInk } from '@/lib/genreTaxonomy'
 import DeleteButton from '@/components/DeleteButton'
 import LogoutButton from '@/components/LogoutButton'
 import ReviewQueue from '@/components/admin/ReviewQueue'
@@ -14,6 +14,10 @@ import LexiconManagement from '@/components/admin/LexiconManagement'
 import LearnedSuggestions from '@/components/admin/LearnedSuggestions'
 import RuleManagement from '@/components/admin/RuleManagement'
 import LocationManagement from '@/components/admin/LocationManagement'
+import VocabularyReview from '@/components/admin/VocabularyReview'
+import AuditLogViewer from '@/components/admin/AuditLogViewer'
+import EvaluationHistory from '@/components/admin/EvaluationHistory'
+import KeywordRepository from '@/components/admin/KeywordRepository'
 
 export interface AdminEntry {
   id: string
@@ -24,6 +28,22 @@ export interface AdminEntry {
   province: string
   yearCollected: number | null
   createdAt: string | Date
+  hasRecording?: boolean
+  audioDuration?: number | null
+  transcriptionSource?: string | null
+  reviewStatus?: string | null
+}
+
+const REVIEW_STATUS_STYLE: Record<string, { label: string; color: string }> = {
+  VERIFIED: { label: 'Verified', color: '#16a34a' },
+  PENDING: { label: 'Pending review', color: '#d97706' },
+  UNCERTAIN: { label: 'Uncertain', color: '#9333ea' },
+}
+const SOURCE_SHORT: Record<string, string> = {
+  SOURCE_DOCUMENT: 'transcription from the source document',
+  MANUAL_FROM_RECORDING: 'transcribed from the recording',
+  AUTOMATIC_REVIEWED: 'machine draft, reviewed',
+  AUTOMATIC_DRAFT: 'machine draft, NOT reviewed',
 }
 
 // Genre colors come from lib/genreTaxonomy (computed from the genre code, no genre named here)
@@ -33,10 +53,12 @@ interface Props {
 }
 
 export default function AdminClient({ initialEntries }: Props) {
-  const [adminTab, setAdminTab] = useState<'entries' | 'review' | 'ml' | 'dataset' | 'rules' | 'corpus' | 'lexicon' | 'manual'>('entries')
+  const [adminTab, setAdminTab] = useState<'entries' | 'review' | 'ml' | 'dataset' | 'rules' | 'corpus' | 'lexicon' | 'vocabulary' | 'evaluation' | 'audit' | 'manual'>('entries')
   const [filterType, setFilterType] = useState<'ALL' | 'ORAL_LITERATURE' | 'FOLK_SONG'>('ALL')
   const [filterGenre, setFilterGenre] = useState<string>('ALL')
   const [searchQuery, setSearchQuery] = useState('')
+  const [recordingOnly, setRecordingOnly] = useState(false)
+  const recordingCount = useMemo(() => initialEntries.filter(e => e.hasRecording).length, [initialEntries])
   const [showGenreDrawer, setShowGenreDrawer] = useState(false)
 
   // Compute genres and counts
@@ -69,6 +91,9 @@ export default function AdminClient({ initialEntries }: Props) {
       // Genre filter
       if (filterGenre !== 'ALL' && entry.genre !== filterGenre) return false
 
+      // Recording filter
+      if (recordingOnly && !entry.hasRecording) return false
+
       // Search query
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase()
@@ -83,14 +108,15 @@ export default function AdminClient({ initialEntries }: Props) {
 
       return true
     })
-  }, [initialEntries, filterType, filterGenre, searchQuery])
+  }, [initialEntries, filterType, filterGenre, searchQuery, recordingOnly])
 
-  const isFiltered = filterType !== 'ALL' || filterGenre !== 'ALL' || searchQuery.trim() !== ''
+  const isFiltered = filterType !== 'ALL' || filterGenre !== 'ALL' || searchQuery.trim() !== '' || recordingOnly
 
   const handleClearFilters = () => {
     setFilterType('ALL')
     setFilterGenre('ALL')
     setSearchQuery('')
+    setRecordingOnly(false)
     setShowGenreDrawer(false)
   }
 
@@ -187,6 +213,9 @@ export default function AdminClient({ initialEntries }: Props) {
             { id: 'rules', label: '📏 Classification Rules' },
             { id: 'corpus', label: '🧠 Training Corpus' },
             { id: 'lexicon', label: '📖 Lexicon & Dictionary' },
+            { id: 'vocabulary', label: '🆕 Vocabulary Review' },
+            { id: 'evaluation', label: '📊 Evaluation History' },
+            { id: 'audit', label: '🕘 Audit Log' },
             { id: 'manual', label: '📄 User Manual & PDF' },
           ].map(tab => (
             <button
@@ -219,7 +248,12 @@ export default function AdminClient({ initialEntries }: Props) {
             <LocationManagement />
           </>
         )}
-        {adminTab === 'rules' && <RuleManagement />}
+        {adminTab === 'rules' && (
+          <>
+            <RuleManagement />
+            <KeywordRepository />
+          </>
+        )}
         {adminTab === 'corpus' && <TrainingCorpusManagement />}
         {adminTab === 'lexicon' && (
           <>
@@ -227,6 +261,9 @@ export default function AdminClient({ initialEntries }: Props) {
             <LexiconManagement />
           </>
         )}
+        {adminTab === 'vocabulary' && <VocabularyReview />}
+        {adminTab === 'evaluation' && <EvaluationHistory />}
+        {adminTab === 'audit' && <AuditLogViewer />}
         {adminTab === 'manual' && <ManualManagement />}
 
         {adminTab === 'entries' && (
@@ -512,7 +549,7 @@ export default function AdminClient({ initialEntries }: Props) {
                           cursor: 'pointer',
                           border: isSelected ? `2px solid ${color}` : `1px solid ${color}44`,
                           background: isSelected ? color : `${color}18`,
-                          color: isSelected ? '#ffffff' : color,
+                          color: isSelected ? '#ffffff' : genreInk(genre),
                           boxShadow: isSelected ? `0 2px 8px ${color}44` : 'none',
                         }}
                       >
@@ -543,6 +580,7 @@ export default function AdminClient({ initialEntries }: Props) {
                 <input
                   type="text"
                   placeholder="Search entries by title, genre, municipality..."
+                  aria-label="Search archive entries"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   className="input-anim"
@@ -577,6 +615,11 @@ export default function AdminClient({ initialEntries }: Props) {
                   </button>
                 )}
               </div>
+
+              <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'var(--text-secondary)', whiteSpace: 'nowrap', cursor: 'pointer' }}>
+                <input type="checkbox" checked={recordingOnly} onChange={e => setRecordingOnly(e.target.checked)} />
+                🎙 With a recording ({recordingCount})
+              </label>
 
               {/* Active Filter Info & Reset Button */}
               {isFiltered && (
@@ -721,7 +764,7 @@ export default function AdminClient({ initialEntries }: Props) {
                             <span
                               style={{
                                 background: color + '22',
-                                color,
+                                color: genreInk(entry.genre),
                                 border: `1px solid ${color}44`,
                                 padding: '1px 8px',
                                 borderRadius: '4px',
@@ -739,6 +782,19 @@ export default function AdminClient({ initialEntries }: Props) {
                                 · {entry.yearCollected}
                               </span>
                             )}
+                          </div>
+                          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center', marginTop: '4px', fontSize: '12px', color: 'var(--text-secondary)' }} data-testid="entry-status">
+                            {entry.reviewStatus && (
+                              <span style={{ fontWeight: 700, color: `color-mix(in srgb, ${(REVIEW_STATUS_STYLE[entry.reviewStatus] || { color: '#64748b' }).color} 55%, var(--text-primary))` }}>
+                                ● {(REVIEW_STATUS_STYLE[entry.reviewStatus] || { label: entry.reviewStatus }).label}
+                              </span>
+                            )}
+                            <span>
+                              {entry.hasRecording
+                                ? `🎙 Recording${entry.audioDuration ? ` · ${Math.floor(entry.audioDuration / 60)}:${String(Math.round(entry.audioDuration % 60)).padStart(2, '0')}` : ''}`
+                                : 'No recording'}
+                            </span>
+                            <span>· {entry.transcriptionSource ? SOURCE_SHORT[entry.transcriptionSource] || entry.transcriptionSource : 'transcription source not recorded'}</span>
                           </div>
                         </div>
                       </div>

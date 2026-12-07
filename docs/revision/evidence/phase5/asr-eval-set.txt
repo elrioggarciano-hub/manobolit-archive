@@ -1,0 +1,23 @@
+# ASR evaluation set: 21 recordings with a human transcription (of 21 entries with audio)
+# Reference = the entry's transcription with editorial "Answer: …" removed; transcription provenance: {"NOT_RECORDED":21}
+  FOLK_SONG       Ka nilugdang iyan on usab paibabow                145 words  228 s
+  FOLK_SONG       Kapoit to Kanak Kahimtang                          97 words  142 s
+  FOLK_SONG       Kasaysayan tu Katribuhan                          128 words  141 s
+  FOLK_SONG       Opaw on tu Kabubunganan                           114 words  138 s
+  ORAL_LITERATURE Anino (Shadow)                                      4 words  10 s
+  ORAL_LITERATURE Batong (Beans)                                     11 words  10 s
+  ORAL_LITERATURE Damgo (Dream)                                      11 words  10 s
+  ORAL_LITERATURE Diwata duun tu wuhig (The Fairy of the Stream)    142 words  56 s
+  ORAL_LITERATURE Gitanom na tabako (Planted Tobacco)                11 words  9 s
+  ORAL_LITERATURE Kahayag (Light)                                    12 words  11 s
+  ORAL_LITERATURE Kan isda diya tu sapa (The Fish in the Stream)     89 words  34 s
+  ORAL_LITERATURE Lubi (Coconut)                                      6 words  9 s
+  ORAL_LITERATURE Panultihon (Attitude matters most)                 13 words  7 s
+  ORAL_LITERATURE Panultihon (Change your life)                       8 words  5 s
+  ORAL_LITERATURE Panultihon (Life is hard)                          25 words  10 s
+  ORAL_LITERATURE Panultihon (Peace and cure loneliness)             11 words  7 s
+  ORAL_LITERATURE Panultihon (Trust slowly)                          12 words  7 s
+  ORAL_LITERATURE Tagbanwa tu Batasan (The Fairy of Misfortune)     165 words  76 s
+  ORAL_LITERATURE Tubo (Sugar Cane)                                   8 words  8 s
+  ORAL_LITERATURE Uling (Charcoal)                                    7 words  8 s
+  ORAL_LITERATURE Yumad diya tu bubungan (The Mountain Native)       67 words  32 s
