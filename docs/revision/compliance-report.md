@@ -12,7 +12,7 @@
 
 **Date of this report:** December 7, 2026 (updated after the hold-out test and the revision of the model on the same day)
 
-**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v7 (tracked and clean versions, 144 pages). Page numbers in this report refer to the clean version.
+**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v8 (tracked and clean versions, 144 pages). Page numbers in this report refer to the clean version.
 
 ## Purpose
 
