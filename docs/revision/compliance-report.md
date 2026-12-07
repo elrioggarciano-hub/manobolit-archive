@@ -205,7 +205,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 - The 406 forms are candidates, not confirmed words. They include particles, personal names, loanwords, and spelling variants. None has been approved, because each needs a meaning from a speaker or a cited source.
 - Reaching about 1,000 words also requires importing an existing Manobo dictionary whose licence allows it.
 
-[TO VERIFY: update the counts when words are approved or a dictionary is imported.]
+The counts are those of December 7, 2026.
 
 ### Item 8. Automatic detection of new words
 
@@ -316,7 +316,6 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Remaining:** record a new performance, upload it, type its lyrics, and show its classification, translation, and new words. The demonstration can be carried out before the panel.
 
-[TO VERIFY: describe the demonstration and its date here once it is done.]
 
 ## Items 14 to 16: Results and Metrics Visible in the System
 
@@ -386,7 +385,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 |---|---|---|
 | Clearly demonstrate the contributions of the machine-learning model and the rule-based approach | Score card on every result (item 2). The evaluation compares the rules alone, the model alone, and the combined engine (item 1) | Complied |
 | Adding genre-specific keywords | See item 3 | Partly complied |
-| More specific Manobo folk song classifications | Not done. The source study describes the five folk songs by theme, not by kind of song, so there are no subgenre labels to train or test on. Stated in Chapter 1, Delimitation, and Chapter 5, Recommendation 15 | Not yet complied [TO VERIFY: decision on subgenres] |
+| More specific Manobo folk song classifications | Not done. The source study describes the five folk songs by theme, not by kind of song, so there are no subgenre labels to train or test on. Stated in Chapter 1, Delimitation, and Chapter 5, Recommendation 15 | Not yet complied |
 | Phrase-level translation | Verified phrases are matched before single words (item 5) | Complied |
 | Integrating existing Manobo dictionaries | The SIL Webonary Agusan Manobo dictionary (158 entries) is integrated. An importer for further dictionaries, with source and licence, is ready. No further dictionary has been imported yet | Partly complied |
 | Translation from Manobo to English, Bisaya, and Cebuano | The system translates between Agusan Manobo and English and between Agusan Manobo and Bisaya. "Bisaya" and "Binisaya" are recorded names of Cebuano (ISO 639-3: ceb) in the Glottolog catalogue of languages, so Bisaya and Cebuano are one target language. Chapters 1 and 3 explain this with the citation | Complied |
