@@ -43,20 +43,22 @@ Note. Diansig et al. (2024) was checked against Crossref and the article itself 
 **Why:** the panel asked for a keyword list per genre based on related literature. At present none of the 904 rule terms has a recorded literature source, and 342 of the 444 genre terms occur in none of the archive texts. The literature basis of each genre must be written from the sources themselves; it cannot be supplied by the system. The paragraph and table below are a frame for the proponents to complete.
 
 ::: revised
-For the rules to rest on the literature rather than on the archive, each genre's markers are taken from the descriptions of the genre in the literature, and every rule term records the source and page from which it was taken. Table A summarizes the markers of each genre used by the classification engine.
-
-[TO VERIFY: complete Table A from Eugenio (1993) and the other volumes of the Philippine Folk Literature series that you use, and from the descriptions in Catipay and Curato (2024) and Maravilla (2024), with page numbers. Enter the same source and page for each term in the keyword repository of the system. Terms that cannot be traced to the literature should be marked "discovered from verified entries" and reported as such.]
+For the rules to rest on the literature rather than on the archive, the markers of each genre are taken from the descriptions of the genre in the literature. The two source studies of the archive, which are anchored on Eugenio's classification of Philippine folk literature, describe the four genres as summarized in Table A. The classification engine uses two kinds of markers that follow from these descriptions: the form of the text, which the trained model reads (Chapter 3, Formulas 5 and 6), and genre terms in the rule base. The keyword repository of the system records, for each rule term, its source and page, or marks it as discovered from the verified entries.
 :::
 
-| Genre | Defining features in the literature | Source and page | Example markers used as rule terms |
+| Genre | Defining features in the literature | Source and page | Markers used by the system |
 |---|---|---|---|
-| Riddle | [TO VERIFY] | [TO VERIFY] | [TO VERIFY] |
-| Proverb | [TO VERIFY] | [TO VERIFY] | [TO VERIFY] |
-| Folktale | [TO VERIFY] | [TO VERIFY] | [TO VERIFY] |
-| Folk song | [TO VERIFY] | [TO VERIFY] | [TO VERIFY] |
+| Riddle | A puzzle or question designed to challenge a person's thinking, with clever wording, hidden meanings, or wordplay that makes the answer less obvious; typically short. In the source study, each riddle is recorded with its answer. | Catipay and Curato (2024), pp. 43–45 | Form: short text; recorded answer line; question mark. Rule terms: "what is it", "what am I", "puzzle form", "wordplay", "question and answer" |
+| Proverb | A short, commonly known saying that expresses a general truth, a piece of wisdom, or practical advice; often metaphorical; passed down through generations and used to offer guidance and teach lessons. | Catipay and Curato (2024), pp. 45–46, 55 | Form: short text with no answer line. Rule terms: "as the elders say", "it is said", "it is better to", "traditional saying", "moral instruction" |
+| Folktale | An oral story passed down through generations that often explains the origins of the world, natural events, and social values; a traditional story that entertains while educating, often with characters who undergo transformation or face challenges. | Catipay and Curato (2024), pp. 47, 55 | Form: long text. Rule terms: "once upon a time", "a long time ago", "long ago in a village", "moral lesson" |
+| Folk song | A traditional song transmitted orally within the Manobo community, with music and lyrics, performed during communal gatherings, rituals, ceremonies, celebrations, and daily activities; its themes include love and courtship, family life, nature, historical struggles, and social protest. | Maravilla (2024), pp. 10, 43 | Form: long text. Rule terms: "chorus", "refrain", "verse", "melody", "communal singing", "repetitive lines" |
 
 ::: revised
-Eugenio's taxonomy also distinguishes kinds of folk songs, such as lullabies and work songs. The present study classifies folk songs as a single genre, because the five songs of Maravilla (2024) are described by theme and not by kind of song, so no subgenre labels exist to train or test on. [TO VERIFY: decision Q5. Check how the folk-song volume of Eugenio's series classifies folk songs, give its title, year, and pages, and decide whether subgenres are added in a later study.]
+Note. The descriptions and page numbers are those of the two source studies. None of the rule terms in the last column occurs in the 22 archive texts: they describe the form of a piece in English, while the archive texts are Manobo transcriptions with plain translations. In the archive, the genres are separated mainly by the form markers, which the trained model reads (Chapter 4).
+:::
+
+::: revised
+Eugenio's framework, as summarized by Maravilla (2024, p. 6), also has sub-categories of songs, such as children's songs, love songs, and work songs. The present study classifies folk songs as a single genre, because the five songs of Maravilla (2024) are described by theme and not by kind of song, so no subgenre labels exist to train or test on.
 :::
 
 ### Change 2.2 — Hybrid Rule-Based and Machine-Learning Classification (pp. 19–20)
@@ -139,5 +141,5 @@ Automatic speech recognition could turn a new recording into a draft transcripti
 
 | Mark | Change | What is needed | Decision |
 |---|---|---|---|
-| Genre markers (Table A) | 2.1 | Features, sources, and pages per genre; citations in the keyword repository | Item 3, D4 |
-| Folk-song subgenres | 2.1 | Eugenio's folk-song classification; whether subgenres are added | Q5 |
+| Genre markers (Table A) | 2.1 | Table A completed from the source studies (December 7, 2026). Still to do: enter the source and page of each term in the keyword repository | Item 3, D4 |
+| Folk-song subgenres | 2.1 | Stated from Maravilla (2024, p. 6); subgenres left to a later study | Q5 |

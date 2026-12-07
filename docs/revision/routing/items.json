@@ -1,100 +1,241 @@
 [
- {"no":1,"topic":"Classification (Machine Learning and Rule-Based Approach)",
-  "issue":"The system was tested using the same 22 entries used for training, with no testing on data outside the dataset.",
-  "resolution":"Prepare a separate test set that is not included in training and demonstrate that classification works on a new uploaded entry.",
-  "action":["(a) Separate test: five pieces printed by Diansig et al. (2024) in Leksika (1 folk song, 1 riddle, 3 proverbs; genres given by those authors), never used for the rules, the training, or the weight and threshold. The system as defended answered 0 of 5. After the model was revised (form features; model score alone when no genre rule matches), the model alone was correct on 4 of 5, and the deployed engine answered 4, of which 3 were correct. Saved in the system on December 7, 2026.",
-            "(b) Stricter evaluation on the 22 entries (nested leave-one-out; rule keywords taken only from the tested entry removed): deployed engine 86.4%, model alone 90.9%, rules alone 50.0%, all saved with date and data.",
-            "Limits stated in the manuscript: only 5 test pieces; the second run is not blind; final scores are close to the threshold, and a Bible verse also receives a genre."],
-  "pages":["Ch. 1: pp. 4, 8–9","Ch. 3: pp. 43–45, 68–71","Ch. 4: pp. 114–119 (Tables 9–9d)","Ch. 5: pp. 128, 131, 137"],
-  "status":"Partly complied. A blind test on new expert-labelled pieces is still needed; the new uploaded entry will be shown with item 13."},
- {"no":2,"topic":"Classification (Machine Learning and Rule-Based Approach)",
-  "issue":"The classification results appear rule-based or hardcoded despite being described as machine learning.",
-  "resolution":"Show the contribution of the rules and machine learning model to every result, including rule score, model score, and final decision.",
-  "action":["Every result shows a score card: for each genre, the rule score, the model score (Logistic Regression trained on the verified entries), their weighted parts, the final score, the threshold, and the decision.","The same decision is used on the Classification page, when an entry is saved, on the entry page, and in the Review Queue."],
-  "pages":["Ch. 3: pp. 40–46 (Formulas 1–8)","Ch. 4: pp. 91–100 (Figures 14–17a)"],
-  "status":"Complied"},
- {"no":3,"topic":"Classification (Machine Learning and Rule-Based Approach)",
-  "issue":"The genre keywords do not appear in the actual song lyrics.",
-  "resolution":"Develop a keyword list for each genre based on related literature and highlight the detected keywords in the lyrics.",
-  "action":["Detected keywords are highlighted in the Manobo text and the translation of every result.","All keywords are kept in a keyword repository (Admin › Classification Rules) with genre, language, provenance, and a field for the literature citation.","Check of the list: 342 of the 444 genre terms occur in none of the 22 texts; 42 occur only in entries of their own genre."],
-  "pages":["Ch. 2: pp. 17–18 (Table A)","Ch. 3: p. 40","Ch. 4: p. 97","Ch. 5: p. 138"],
-  "status":"Partly complied. Highlighting done; the source and page of each keyword are still to be recorded."},
- {"no":4,"topic":"Classification (Machine Learning and Rule-Based Approach)",
-  "issue":"The criteria for classifying the theme, genre, and location are not clearly presented.",
-  "resolution":"Display the criteria and supporting evidence for each classification on the result page.",
-  "action":["The result page has separate sections: genre (score card and highlighted rule terms), themes (rule terms and the similar verified entries that support each theme), and location (the place and its basis: named in the text, recorded with the entry, or the source; otherwise “Location Not Identified”)."],
-  "pages":["Ch. 3: p. 40","Ch. 4: pp. 93, 97–100"],
-  "status":"Complied"},
- {"no":5,"topic":"Translation",
-  "issue":"The automatic translation confidence is only 22%, and the English translation contains many errors.",
-  "resolution":"Increase lexicon coverage, recompute the confidence score, and identify words that have no equivalent in the lexicon.",
-  "action":["The confidence was replaced by coverage, the share of words translated from verified sources (Formula 12a), shown with a quality label.","Every word with no equivalent is listed under the translation; learned suggestions are marked and not counted as translated.","Phrases are matched before single words."],
-  "pages":["Ch. 3: pp. 49–51","Ch. 4: pp. 101, 120 (Table 9e)","Ch. 5: pp. 130, 138"],
-  "status":"Partly complied. Coverage will rise only as new words are approved with meanings (item 7)."},
- {"no":6,"topic":"Translation",
-  "issue":"The user still needs to press a button before the translation is generated.",
-  "resolution":"Make the translation automatic while typing or immediately after input.",
-  "action":["The Translator translates while the user types (0.4 s after the last keystroke), with no button. The New Entry form and the Classification page also suggest translations automatically."],
-  "pages":["Ch. 3: p. 50","Ch. 4: pp. 95, 101"],
-  "status":"Complied"},
- {"no":7,"topic":"Lexicon Expansion",
-  "issue":"The lexicon contains only 266 words and needs to be expanded, ideally to approximately 1,000 words.",
-  "resolution":"Upload all folk songs and oral literature and extract additional Manobo words that are not yet included in the existing lexicon.",
-  "action":["All 22 entries were scanned: of 1,297 word tokens, 524 are already in the lexicon; 406 new candidate forms were placed in the review queue.","The 266 words are 266 rows, representing 198 distinct forms.","An importer for existing dictionaries (with source and licence) is ready."],
-  "pages":["Ch. 2: p. 26","Ch. 3: p. 51","Ch. 4: pp. 102, 121 (Table 9f)","Ch. 5: p. 138"],
-  "status":"Partly complied. Extraction done; the words still need meanings from speakers or a cited dictionary before approval."},
- {"no":8,"topic":"Lexicon Expansion",
-  "issue":"Newly uploaded materials should automatically detect new Manobo words.",
-  "resolution":"Compare uploaded words against the existing lexicon and save only words that are not yet recorded.",
-  "action":["When an entry is created or edited, its words are compared with the lexicon; known words (including affixed forms) are skipped, and only unrecorded forms go to the review queue."],
-  "pages":["Ch. 3: pp. 51–53"],
-  "status":"Complied"},
- {"no":9,"topic":"Lexicon Expansion",
-  "issue":"Words that already exist in the database should not be saved again.",
-  "resolution":"Implement a duplicate-checking mechanism before saving new words.",
-  "action":["A word already in the lexicon or the queue is refused before saving, and the database enforces uniqueness. Possible duplicates (spelling variants, affixed forms, similar spellings, Formula 12b) are shown to the reviewer and never merged automatically."],
-  "pages":["Ch. 3: pp. 51–52"],
-  "status":"Complied"},
- {"no":10,"topic":"Lexicon Expansion",
-  "issue":"The administrator should have the authority to approve newly detected words.",
-  "resolution":"Develop an admin review queue where newly detected words can be approved, edited, or rejected.",
-  "action":["Admin › Vocabulary Review: approve (only with a meaning), edit, or reject each word; every decision is recorded in the audit log."],
-  "pages":["Ch. 4: p. 102 (Figure 18a)"],
-  "status":"Complied"},
- {"no":11,"topic":"Lexicon Expansion",
-  "issue":"The system should show which Manobo words have already been added.",
-  "resolution":"Create a lexicon page or dashboard displaying the total number of words, newly added words, and their sources.",
-  "action":["The lexicon dashboard shows the distinct forms and original rows, the words added through review, the words waiting for review, the entries per source, and the latest additions."],
-  "pages":["Ch. 4: pp. 102, 121"],
-  "status":"Complied"},
- {"no":12,"topic":"Audio Processing",
-  "issue":"The recorded song uploaded to the website is not included in the analysis.",
-  "resolution":"Connect audio uploads to the analysis process through transcription or manual lyrics entry linked to the audio before classification.",
-  "action":["A new recording is linked to the analysis through manual lyrics entry, with a transcription player in the entry editor; the system records how each transcription was produced. The lyrics are then classified and translated.","Automatic speech recognition is not used, because no model exists for Agusan Manobo."],
-  "pages":["Ch. 1: p. 16","Ch. 3: p. 55","Ch. 4: pp. 95, 122"],
-  "status":"Complied (manual lyrics entry)"},
- {"no":13,"topic":"Audio Processing",
-  "issue":"The panel wants to upload a new recording and see its classification results.",
-  "resolution":"Prepare a complete demonstration process involving audio upload, lyrics, classification, and results.",
-  "action":["Every step exists and was tested separately (upload, lyrics, classification with score card, translation, new-word detection). The result saved at upload equals the result of the Classification page.","The full demonstration needs a new recording with its lyrics; it can be carried out before the panel."],
-  "pages":["Ch. 4: p. 122"],
-  "status":"Not yet complied (demonstration to be scheduled)"},
- {"no":14,"topic":"Results and Metrics Visible in the System",
-  "issue":"The formula for the final score and the decision with abstention is not displayed in the system.",
-  "resolution":"Display how the final score is calculated and explain when the system abstains from making a classification.",
-  "action":["Every score card shows the formula (final = 0.5 × rule score + 0.5 × model score; model score alone when no genre rule matches), the threshold 0.35, the minimum of three words, and the reason whenever the system abstains (Unclassified)."],
-  "pages":["Ch. 3: pp. 44–46 (Formulas 7–8)","Ch. 4: p. 97"],
-  "status":"Complied"},
- {"no":15,"topic":"Results and Metrics Visible in the System",
-  "issue":"Precision, recall, and F1-score are not presented.",
-  "resolution":"Add an evaluation page or report containing a confusion matrix, precision, recall, and F1-score.",
-  "action":["Admin › Evaluation History lists every saved run with its date, protocol and data, accuracy and coverage, precision, recall and F1-score (macro and weighted), the confusion matrix, and the prediction for every entry."],
-  "pages":["Ch. 3: pp. 70, 77 (Formula 14)","Ch. 4: pp. 116–118 (Tables 9b–9d)"],
-  "status":"Complied"},
- {"no":16,"topic":"Results and Metrics Visible in the System",
-  "issue":"The basis of the 72.7%, 77%, and 90.9% accuracy figures and the 0.79 score is unclear.",
-  "resolution":"Save and present the actual test results, including the test set, testing date, and results, to support every reported figure.",
-  "action":["Each figure was traced: 72.7% = model alone, 77.3% = rules alone, 90.9% = rules and model without abstention, all leave-one-out on the 22 entries. They were recomputed and saved with date and data fingerprint (December 4 and 6, 2026), and the runs of the revised model on December 7, 2026.","No stored figure equals 0.79; the closest (0.792, 0.794, 0.795, rules alone) are reported. The Dashboard labels the figures as in-sample."],
-  "pages":["Ch. 4: pp. 105, 114–118 (Figure 20; Tables 9–9d)"],
-  "status":"Partly complied. All figures are saved; the source of “0.79” was not found."}
+ {
+  "no": 1,
+  "topic": "Classification (Machine Learning and Rule-Based Approach)",
+  "issue": "The system was tested using the same 22 entries used for training, with no testing on data outside the dataset.",
+  "resolution": "Prepare a separate test set that is not included in training and demonstrate that classification works on a new uploaded entry.",
+  "action": [
+   "(a) Separate test: five pieces printed by Diansig et al. (2024) in Leksika (1 folk song, 1 riddle, 3 proverbs; genres given by those authors), never used for the rules, the training, or the weight and threshold. The system as defended answered 0 of 5. After the model was revised (form features; model score alone when no genre rule matches), the model alone was correct on 4 of 5, and the deployed engine answered 4, of which 3 were correct. Saved in the system on December 7, 2026.",
+   "(b) Stricter evaluation on the 22 entries (nested leave-one-out; rule keywords taken only from the tested entry removed): deployed engine 86.4%, model alone 90.9%, rules alone 50.0%, all saved with date and data.",
+   "Limits stated in the manuscript: only 5 test pieces; the second run is not blind; final scores are close to the threshold, and a Bible verse also receives a genre."
+  ],
+  "pages": [
+   "Ch. 1: pp. 4, 8–9",
+   "Ch. 3: pp. 44–46, 69–72",
+   "Ch. 4: pp. 115–120 (Tables 9–9d)",
+   "Ch. 5: pp. 129, 132, 138"
+  ],
+  "status": "Partly complied. A blind test on new expert-labelled pieces is still needed; the new uploaded entry will be shown with item 13."
+ },
+ {
+  "no": 2,
+  "topic": "Classification (Machine Learning and Rule-Based Approach)",
+  "issue": "The classification results appear rule-based or hardcoded despite being described as machine learning.",
+  "resolution": "Show the contribution of the rules and machine learning model to every result, including rule score, model score, and final decision.",
+  "action": [
+   "Every result shows a score card: for each genre, the rule score, the model score (Logistic Regression trained on the verified entries), their weighted parts, the final score, the threshold, and the decision.",
+   "The same decision is used on the Classification page, when an entry is saved, on the entry page, and in the Review Queue."
+  ],
+  "pages": [
+   "Ch. 3: pp. 41–47 (Formulas 1–8)",
+   "Ch. 4: pp. 92–101 (Figures 14–17a)"
+  ],
+  "status": "Complied"
+ },
+ {
+  "no": 3,
+  "topic": "Classification (Machine Learning and Rule-Based Approach)",
+  "issue": "The genre keywords do not appear in the actual song lyrics.",
+  "resolution": "Develop a keyword list for each genre based on related literature and highlight the detected keywords in the lyrics.",
+  "action": [
+   "Detected keywords are highlighted in the Manobo text and the translation of every result.",
+   "Table A (Chapter 2) gives, for each genre, its defining features from the source studies with page numbers (Catipay and Curato, 2024; Maravilla, 2024) and the markers the system uses: the form of the text, read by the model, and genre terms.",
+   "All keywords are kept in a keyword repository (Admin › Classification Rules) with genre, language, provenance, and a field for the literature citation.",
+   "Check of the list: 342 of the 444 genre terms occur in none of the 22 texts; 42 occur only in entries of their own genre."
+  ],
+  "pages": [
+   "Ch. 2: pp. 17–19 (Table A)",
+   "Ch. 3: p. 41",
+   "Ch. 4: p. 98",
+   "Ch. 5: p. 139"
+  ],
+  "status": "Partly complied. Highlighting and Table A done; the source and page of each term are still to be entered in the keyword repository."
+ },
+ {
+  "no": 4,
+  "topic": "Classification (Machine Learning and Rule-Based Approach)",
+  "issue": "The criteria for classifying the theme, genre, and location are not clearly presented.",
+  "resolution": "Display the criteria and supporting evidence for each classification on the result page.",
+  "action": [
+   "The result page has separate sections: genre (score card and highlighted rule terms), themes (rule terms and the similar verified entries that support each theme), and location (the place and its basis: named in the text, recorded with the entry, or the source; otherwise “Location Not Identified”)."
+  ],
+  "pages": [
+   "Ch. 3: p. 41",
+   "Ch. 4: pp. 94, 98–101"
+  ],
+  "status": "Complied"
+ },
+ {
+  "no": 5,
+  "topic": "Translation",
+  "issue": "The automatic translation confidence is only 22%, and the English translation contains many errors.",
+  "resolution": "Increase lexicon coverage, recompute the confidence score, and identify words that have no equivalent in the lexicon.",
+  "action": [
+   "The confidence was replaced by coverage, the share of words translated from verified sources (Formula 12a), shown with a quality label.",
+   "Every word with no equivalent is listed under the translation; learned suggestions are marked and not counted as translated.",
+   "Phrases are matched before single words."
+  ],
+  "pages": [
+   "Ch. 3: pp. 50–52",
+   "Ch. 4: pp. 102, 121 (Table 9e)",
+   "Ch. 5: pp. 131, 139"
+  ],
+  "status": "Partly complied. Coverage will rise only as new words are approved with meanings (item 7)."
+ },
+ {
+  "no": 6,
+  "topic": "Translation",
+  "issue": "The user still needs to press a button before the translation is generated.",
+  "resolution": "Make the translation automatic while typing or immediately after input.",
+  "action": [
+   "The Translator translates while the user types (0.4 s after the last keystroke), with no button. The New Entry form and the Classification page also suggest translations automatically."
+  ],
+  "pages": [
+   "Ch. 3: p. 51",
+   "Ch. 4: pp. 96, 102"
+  ],
+  "status": "Complied"
+ },
+ {
+  "no": 7,
+  "topic": "Lexicon Expansion",
+  "issue": "The lexicon contains only 266 words and needs to be expanded, ideally to approximately 1,000 words.",
+  "resolution": "Upload all folk songs and oral literature and extract additional Manobo words that are not yet included in the existing lexicon.",
+  "action": [
+   "All 22 entries were scanned: of 1,297 word tokens, 524 are already in the lexicon; 406 new candidate forms were placed in the review queue.",
+   "The 266 words are 266 rows, representing 198 distinct forms.",
+   "An importer for existing dictionaries (with source and licence) is ready."
+  ],
+  "pages": [
+   "Ch. 2: p. 27",
+   "Ch. 3: p. 52",
+   "Ch. 4: pp. 103, 122 (Table 9f)",
+   "Ch. 5: p. 139"
+  ],
+  "status": "Partly complied. Extraction done; the words still need meanings from speakers or a cited dictionary before approval."
+ },
+ {
+  "no": 8,
+  "topic": "Lexicon Expansion",
+  "issue": "Newly uploaded materials should automatically detect new Manobo words.",
+  "resolution": "Compare uploaded words against the existing lexicon and save only words that are not yet recorded.",
+  "action": [
+   "When an entry is created or edited, its words are compared with the lexicon; known words (including affixed forms) are skipped, and only unrecorded forms go to the review queue."
+  ],
+  "pages": [
+   "Ch. 3: pp. 52–54"
+  ],
+  "status": "Complied"
+ },
+ {
+  "no": 9,
+  "topic": "Lexicon Expansion",
+  "issue": "Words that already exist in the database should not be saved again.",
+  "resolution": "Implement a duplicate-checking mechanism before saving new words.",
+  "action": [
+   "A word already in the lexicon or the queue is refused before saving, and the database enforces uniqueness. Possible duplicates (spelling variants, affixed forms, similar spellings, Formula 12b) are shown to the reviewer and never merged automatically."
+  ],
+  "pages": [
+   "Ch. 3: pp. 52–53"
+  ],
+  "status": "Complied"
+ },
+ {
+  "no": 10,
+  "topic": "Lexicon Expansion",
+  "issue": "The administrator should have the authority to approve newly detected words.",
+  "resolution": "Develop an admin review queue where newly detected words can be approved, edited, or rejected.",
+  "action": [
+   "Admin › Vocabulary Review: approve (only with a meaning), edit, or reject each word; every decision is recorded in the audit log."
+  ],
+  "pages": [
+   "Ch. 4: p. 103 (Figure 18a)"
+  ],
+  "status": "Complied"
+ },
+ {
+  "no": 11,
+  "topic": "Lexicon Expansion",
+  "issue": "The system should show which Manobo words have already been added.",
+  "resolution": "Create a lexicon page or dashboard displaying the total number of words, newly added words, and their sources.",
+  "action": [
+   "The lexicon dashboard shows the distinct forms and original rows, the words added through review, the words waiting for review, the entries per source, and the latest additions."
+  ],
+  "pages": [
+   "Ch. 4: pp. 103, 122"
+  ],
+  "status": "Complied"
+ },
+ {
+  "no": 12,
+  "topic": "Audio Processing",
+  "issue": "The recorded song uploaded to the website is not included in the analysis.",
+  "resolution": "Connect audio uploads to the analysis process through transcription or manual lyrics entry linked to the audio before classification.",
+  "action": [
+   "A new recording is linked to the analysis through manual lyrics entry, with a transcription player in the entry editor; the system records how each transcription was produced. The lyrics are then classified and translated.",
+   "Automatic speech recognition is not used, because no model exists for Agusan Manobo."
+  ],
+  "pages": [
+   "Ch. 1: p. 16",
+   "Ch. 3: p. 56",
+   "Ch. 4: pp. 96, 123"
+  ],
+  "status": "Complied (manual lyrics entry)"
+ },
+ {
+  "no": 13,
+  "topic": "Audio Processing",
+  "issue": "The panel wants to upload a new recording and see its classification results.",
+  "resolution": "Prepare a complete demonstration process involving audio upload, lyrics, classification, and results.",
+  "action": [
+   "Every step exists and was tested separately (upload, lyrics, classification with score card, translation, new-word detection). The result saved at upload equals the result of the Classification page.",
+   "The full demonstration needs a new recording with its lyrics; it can be carried out before the panel."
+  ],
+  "pages": [
+   "Ch. 4: p. 123"
+  ],
+  "status": "Not yet complied (demonstration to be scheduled)"
+ },
+ {
+  "no": 14,
+  "topic": "Results and Metrics Visible in the System",
+  "issue": "The formula for the final score and the decision with abstention is not displayed in the system.",
+  "resolution": "Display how the final score is calculated and explain when the system abstains from making a classification.",
+  "action": [
+   "Every score card shows the formula (final = 0.5 × rule score + 0.5 × model score; model score alone when no genre rule matches), the threshold 0.35, the minimum of three words, and the reason whenever the system abstains (Unclassified)."
+  ],
+  "pages": [
+   "Ch. 3: pp. 45–47 (Formulas 7–8)",
+   "Ch. 4: p. 98"
+  ],
+  "status": "Complied"
+ },
+ {
+  "no": 15,
+  "topic": "Results and Metrics Visible in the System",
+  "issue": "Precision, recall, and F1-score are not presented.",
+  "resolution": "Add an evaluation page or report containing a confusion matrix, precision, recall, and F1-score.",
+  "action": [
+   "Admin › Evaluation History lists every saved run with its date, protocol and data, accuracy and coverage, precision, recall and F1-score (macro and weighted), the confusion matrix, and the prediction for every entry."
+  ],
+  "pages": [
+   "Ch. 3: pp. 71, 78 (Formula 14)",
+   "Ch. 4: pp. 117–119 (Tables 9b–9d)"
+  ],
+  "status": "Complied"
+ },
+ {
+  "no": 16,
+  "topic": "Results and Metrics Visible in the System",
+  "issue": "The basis of the 72.7%, 77%, and 90.9% accuracy figures and the 0.79 score is unclear.",
+  "resolution": "Save and present the actual test results, including the test set, testing date, and results, to support every reported figure.",
+  "action": [
+   "Each figure was traced: 72.7% = model alone, 77.3% = rules alone, 90.9% = rules and model without abstention, all leave-one-out on the 22 entries. They were recomputed and saved with date and data fingerprint (December 4 and 6, 2026), and the runs of the revised model on December 7, 2026.",
+   "No stored figure equals 0.79; the closest (0.792, 0.794, 0.795, rules alone) are reported. The Dashboard labels the figures as in-sample."
+  ],
+  "pages": [
+   "Ch. 4: pp. 106, 115–119 (Figure 20; Tables 9–9d)"
+  ],
+  "status": "Partly complied. All figures are saved; the source of “0.79” was not found."
+ }
 ]
