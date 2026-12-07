@@ -113,7 +113,7 @@ At the time of revision, the repository holds 904 terms (444 genre terms and 460
 **Why:** step 5 omits the minimum-text rule and the reasons for abstaining; step 8 omits the score card, the highlighting and the location. The list becomes nine steps; change "eight steps" to "nine steps" in the sentence before it.
 
 ::: revised
-5. Combination and Decision. The rule score and the model score of each genre are combined with fixed weights into a final score (Formula 7). The genre with the highest final score is accepted only if that score reaches the threshold and the text has at least three words; otherwise, the entry is marked Unclassified, with the reason, for review (Formula 8).
+5. Combination and Decision. The rule score and the model score of each genre are combined with fixed weights into a final score (Formula 7); when no genre rule matches the text, the model score alone is used. The genre with the highest final score is accepted only if that score reaches the threshold and the text has at least three words; otherwise, the entry is marked Unclassified, with the reason, for review (Formula 8).
 
 8. Location Identification. The location of the entry is taken, in order of priority, from a place named in the text, the location recorded with the entry, or the source citation. A place name counts only as a capitalized whole word found in the barangay list; a name shared by two places is treated as ambiguous and not used. When none applies, the location is reported as "Location Not Identified". The system never guesses a location.
 
@@ -133,7 +133,13 @@ At the time of revision, the repository holds 904 terms (444 genre terms and 460
 **Why:** this sentence is not accurate. The weight 0.5 and the threshold 0.35 were set by the proponents and then checked on the same 22 entries that are used to evaluate the engine; no separate test data existed. The revised text says so and reports what a proper selection procedure chose.
 
 ::: revised
-The weight w = 0.5 and the threshold τ = 0.35 (Formula 8) were set by the proponents before the revision and were checked on the same 22 verified entries that are used to evaluate the engine, because no separate labelled data existed. They were therefore not chosen on independent data. During the revision, the weight and the threshold were also selected by nested cross-validation (see Data Analysis), which chose w = 0.2 and τ = 0 for the rule profile used in production. [TO VERIFY: decision D1. Either keep w = 0.5 and τ = 0.35 as fixed values and say so, or adopt w = 0.2 and τ = 0 and update Formulas 7 and 8, Table 1 and Figure 4. Note that τ = 0 means the engine abstains only when the text is too short.]
+The weight w = 0.5 and the threshold τ = 0.35 (Formula 8) were set by the proponents before the revision and were checked on the same 22 verified entries that are used to evaluate the engine, because no separate labelled data existed. They were therefore not chosen on independent data. During the revision, the weight and the threshold were also selected by the procedure described in Data Analysis. Run once on the 22 entries with the revised model (Formulas 5 and 6 with the form features), it chose w = 0.5 and τ = 0.35 for the rule profile used in production, the same as the fixed values, which are therefore kept. With the stricter rule profile, which leaves out the terms found by reading the archive, it chose w = 0.3 and τ = 0.
+
+When no genre rule matches a text, every genre receives the same rule probability (Formula 4 gives 1/4 to each of the four genres), so the rule part says nothing about the genre. With w = 0.5, however, it halves the model part, and no genre can reach τ = 0.35 unless its model probability is at least 0.45. Since December 7, 2026, the weight is therefore set to 0 in that case, and the model probability alone is compared with the threshold:
+
+λ(d) = 0.5 if at least one genre rule matches d; otherwise λ(d) = 0.
+
+The result then carries the warning "no rule evidence" (Formula 8). This change was made after the first hold-out test (see Data Analysis), in which the engine gave no genre to any of the five new pieces because none of them matched a genre rule; it is therefore not independent of that test.
 
 The final score is a weighted blend of two scores between 0 and 1. It is not a calibrated probability that the genre is correct; how often the engine is correct is reported separately in Chapter 4.
 :::
@@ -278,7 +284,7 @@ Automatic speech recognition is not used. The Massively Multilingual Speech (MMS
 **Answers:** items 2 and 14.
 
 ::: revised
-Figure 4 describes the process followed to classify a literature entry written in Manobo and English. The entry is cleaned and scored by the genre rules and by the trained model at the same time. The two scores are combined with fixed weights into a final score; if the final score reaches 0.35 and the text has at least three words, the genre is assigned, and the themes, the location, and the lexical validation follow. Otherwise, the entry is flagged as Unclassified, with the reason, for manual administrator review. In both cases, the result is saved to the database with its score card and explanation.
+Figure 4 describes the process followed to classify a literature entry written in Manobo and English. The entry is cleaned and scored by the genre rules and by the trained model at the same time; the model reads the character sequences and the form of the text. The two scores are combined with fixed weights into a final score, and when no genre rule matches, the model score alone is used; if the final score reaches 0.35 and the text has at least three words, the genre is assigned, and the themes, the location, and the lexical validation follow. Otherwise, the entry is flagged as Unclassified, with the reason, for manual administrator review. In both cases, the result is saved to the database with its score card and explanation.
 :::
 
 **Figure to update:** add the minimum-text check, the location step, and "save with score card" to the diagram.
@@ -344,12 +350,14 @@ Precision(g) = TP(g) / (TP(g) + FP(g)); Recall(g) = TP(g) / (TP(g) + FN(g)); F1(
 
 The macro average is the mean over the genres, and the weighted average weights each genre by its number of entries. Coverage is the share of entries for which the engine gave a genre, and accuracy on answered entries is the share of those answers that are correct.
 
-None of these figures is an independent test, because the 22 entries are also the data from which the rules were written. An independent test requires new oral literature pieces whose genres are assigned by an expert and which were never used to write the rules or to train the model. The system includes a hold-out test procedure for such pieces: it trains on all verified entries, tests only on the new pieces, rejects a piece whose genre has no training examples, which has no text, or whose text is nearly the same as an archived entry (Jaccard similarity of their character 5-grams of 0.8 or more), and records a fingerprint of the test file. [TO VERIFY: decision Q3. If new expert-labelled pieces are collected, report the hold-out test here and in Chapter 4. If not, keep this paragraph and state the limitation in Chapter 5.]
+None of these figures is an independent test, because the 22 entries are also the data from which the rules were written. An independent test requires new oral literature pieces whose genres are assigned by an expert and which were never used to write the rules or to train the model. The system includes a hold-out test procedure for such pieces: it trains on all verified entries, tests only on the new pieces, rejects a piece whose genre has no training examples, which has no text, or whose text is nearly the same as an archived entry (Jaccard similarity of their character 5-grams of 0.8 or more), and records a fingerprint of the test file.
+
+The first hold-out test used five pieces printed in a journal article by Diansig, Quijano, Valdez, and Monteza (2024), with the genre given by those authors: one folk song (printed in excerpts), one riddle, and three proverbs. None of them was used to write the rules, to train the model, or to choose the weight and the threshold, and none is nearly the same as an archived entry. The epic and the poem printed in the same article were left out, because the archive has no entries of those genres. The test has three limits. First, it has only five pieces, so one piece changes the accuracy by 20 percentage points. Second, the article does not state the Manobo variety of the song and the riddle, which may differ from the Agusan Manobo of the archive. Third, the test was first run on December 7, 2026, before the form features (Formulas 5 and 6) and the zero rule weight when no rule matches (Formula 7) were added, and was run again after them; both results are reported in Chapter 4, but the second is no longer a blind test. A test on new pieces whose genres are assigned by an expert is still needed.
 
 Two threats to validity are reported with the results. First, the sample is small, so one entry changes the accuracy by 4.5 percentage points. Second, genre and source are confounded: all five folk songs come from Maravilla (2024) and all other entries from Catipay and Curato (2024), so the model may recognize the style of a source rather than the genre, and a test that holds out one source at a time is not possible.
 :::
 
-**Note:** typeset the formulas with the equation editor. The figures for each system are given in the Chapter 4 changes. Evidence: evidence/phase3/nested-cv-results.txt and the Evaluation History page of the admin panel.
+**Note:** typeset the formulas with the equation editor. The figures for each system are given in the Chapter 4 changes. Evidence: evidence/form-features-20261207/nested-cv-results.txt (revised model; evidence/phase3/ holds the earlier runs), evidence/holdout/ (hold-out file and results before and after the change), and the Evaluation History page of the admin panel.
 
 ### Change 3.21 — Testing (pp. 58–62)
 
@@ -385,7 +393,7 @@ Saving, retrieving, linking, and deleting records, duplicate prevention, vocabul
 ::: revised
 Classification Accuracy Testing
 
-The classification engine is evaluated with nested leave-one-out cross-validation and term-held-out rules on the verified archive (Formula 14), comparing the majority class, the rules alone, the trained model alone, and the combined engine. Every run is saved and must reproduce the same figures when it is run again. An independent hold-out test is run when new expert-labelled pieces are available.
+The classification engine is evaluated with nested leave-one-out cross-validation and term-held-out rules on the verified archive (Formula 14), comparing the majority class, the rules alone, the trained model alone, and the combined engine. Every run is saved and must reproduce the same figures when it is run again. A hold-out test on labelled pieces from outside the archive is run whenever such pieces are available; the first used five published pieces (Diansig et al., 2024).
 :::
 
 **(e)** Replace the first and last rows of Table 2:
@@ -395,7 +403,7 @@ The classification engine is evaluated with nested leave-one-out cross-validatio
 | Functional Suitability | All functional requirements work with no critical defect; every evaluation is saved and reproducible; the evaluation reports the combined engine against the rules alone and the model alone |
 | Reliability | The same entry receives the same classification in repeated tests, and the classification saved with an entry equals the result of the Classification page |
 
-**Why (e):** the current criterion "the combined engine is more accurate than the rules alone" was met only on in-sample figures. Under the term-held-out evaluation, the combined engine (59.1%) is more accurate than the rules alone (50.0%) but less accurate than the model alone (72.7%); Chapter 4 must report all three.
+**Why (e):** the current criterion "the combined engine is more accurate than the rules alone" was met only on in-sample figures. Under the term-held-out evaluation of the revised model, the combined engine (86.4%) is more accurate than the rules alone (50.0%) but less accurate than the model alone (90.9%); Chapter 4 must report all three.
 
 ### Change 3.22 — Deployment (p. 63), one sentence
 
@@ -405,15 +413,45 @@ The classification engine is evaluated with nested leave-one-out cross-validatio
 To ensure data security and continuous operation, database changes are applied through versioned migrations that only add tables and columns, every administrator change is recorded in the audit log, and the full archive can be exported to CSV and JSON as a backup copy.
 :::
 
+### Change 3.23 — Formulas 5 and 6, form features of the text (pp. 35–37)
+
+**Answers:** items 1 and 14.
+
+**Why:** in the first hold-out test (Change 3.20), the model that reads only character sequences called all five new pieces riddles. Since December 7, 2026, the model also reads three features of the form of a text. The active model was retrained with them in the system; the Colab notebook still trains the model without them.
+
+**(a)** Step 4 of the processing steps. **Location:** "4. Machine-Learning Support. The model trained in Google Colab gives its own probability for each genre (Formulas 5 and 6)."
+
+::: revised
+4. Machine-Learning Support. The trained model gives its own probability for each genre from the character sequences and the form of the text (Formulas 5 and 6).
+:::
+
+**(b)** Formula 6, first sentence. **Location:** "Each genre has a weight vector θ and a bias b, learned in Google Colab from the verified entries (C = 1.0, balanced class weights)."
+
+::: revised
+Each genre has a weight vector θ and a bias b, learned from the verified entries (C = 1.0, balanced class weights), in Google Colab or in the system with the same procedure.
+:::
+
+**(c)** New paragraphs after Formula 6, before Formula 7.
+
+::: revised
+Form features. Besides the character sequences of Formula 5, the model reads three features of the form of the entry. The first is its length, l(d) = min(1, ln(1 + words(d)) / ln(501)), where words(d) is the number of words in the Manobo text, or in the translation when there is no Manobo text. The second, a(d), equals 1 when the transcription or the translation has an answer line ("Answer:" or "Tubag:"), and 0 otherwise. The third, q(d), equals 1 when the text has a question mark, and 0 otherwise. The three values are added to the end of the scaled vector of Formula 5, and Formula 6 is applied to the longer vector:
+
+x_d = (w_d / ‖w_d‖₂, l(d), a(d), q(d))
+
+The features are taken from the original text, before the cleaning of step 1 removes the answer lines. Among the 22 verified entries, all 8 riddles are recorded with an answer line and no other entry has one; the riddles have 4 to 12 words, the proverbs 8 to 25, the folktales 67 to 165, and the folk songs 97 to 162. The answer feature therefore reflects a practice of the archive, which records the answer of each riddle: a riddle recorded without its answer gets no help from it. The features were added after the first hold-out test had been run, so that test is no longer blind (see Data Analysis).
+:::
+
+**Note:** typeset l(d) and the vector x_d with the equation editor. Code: lib/classification/formFeatures.ts; the trained model stores the three features as a vectorizer named "form", and the system checks on upload that the model reproduces its own probabilities.
+
 ## Items to verify before submission
 
 | Mark | Change | What is needed | Decision |
 |---|---|---|---|
 | Keyword citations | 3.5 | Source and page for each genre and theme term, or reclassify the term | Item 3, D4 |
-| Weight and threshold | 3.7 | Keep w = 0.5 and τ = 0.35, or adopt w = 0.2 and τ = 0 | D1 |
+| Weight and threshold | 3.7 | Resolved on December 7, 2026: the selection on the revised model chose w = 0.5 and τ = 0.35, the fixed values | D1 |
 | Author-written training texts | 3.10 | Their number at submission, and whether to keep them | — |
 | Dictionary sources | 3.13 | Sources imported, with licenses; final counts | Q4 |
 | MMS reference | 3.15 | Add the reference or cite the page with its access date | — |
 | Speech recognition | 3.15 | Whether a related-variety model is tested | Q6 |
 | Transcription source; song locations | 3.19 | How the 22 transcriptions were produced; locations of the five songs | Q7 |
-| Hold-out test | 3.20 | New expert-labelled pieces | Q3 |
+| Hold-out test | 3.20 | Partly done: five published pieces tested (Diansig et al., 2024). New expert-labelled pieces are still needed for a blind test | Q3 |

@@ -1,0 +1,12 @@
+Trained 22 entries, 7355 features in 5475 ms
+IDF max diff vs sklearn:         0.00e+0
+Probability max diff vs sklearn: 1.48e-4
+Self-parity (11 probes):       passed (max 1.21e-10)
+LOOCV ML-only      in-app 0.7273  colab 0.7273
+LOOCV rules only   in-app 0.7727  colab 0.7727
+LOOCV rules + ML   in-app 0.9091  colab 0.9091
+Learning curve     4:0.35  6:0.475  8:0.35  10:0.5  12:0.45  14:0.525  16:0.65  18:0.625  20:0.85
+OK: in-app trainer matches the Colab notebook
+Form features: LOOCV ML-only 0.9091 (n-grams only 0.7273); self-parity passed (max 4.68e-10)
+OK: form-feature model
+# exit code: 0

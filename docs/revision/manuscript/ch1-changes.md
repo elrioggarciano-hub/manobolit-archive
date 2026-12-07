@@ -45,10 +45,10 @@ At the final defense, the panel required that every classification show how it w
 **Why:** the study had no new labelled entries to test on, so it cannot answer how accurately the engine classifies new entries. The revised question asks what the data can answer, and the answer in Chapter 5 states the limitation.
 
 ::: revised
-3. How accurately does the rule-based classification engine, supported by a trained model, assign genres to the verified archive entries when rule keywords taken only from the entry being tested are removed, how is each classification explained, and how much of the Manobo vocabulary can be validated and translated with the SIL Webonary dictionary, the archive lexicon, and the Agusan Manobo Bible?
+3. How accurately does the rule-based classification engine, supported by a trained model, assign genres to the verified archive entries when rule keywords taken only from the entry being tested are removed, and to published pieces that were not used to build the engine, how is each classification explained, and how much of the Manobo vocabulary can be validated and translated with the SIL Webonary dictionary, the archive lexicon, and the Agusan Manobo Bible?
 :::
 
-**Note:** if new expert-labelled pieces are collected and tested (decision Q3), add "and to new entries that were not used to build the engine" at the end of the first clause.
+**Note:** the clause on published pieces was added on December 7, 2026, after the first hold-out test (five pieces from Diansig et al., 2024; Chapter 4, Table 9f).
 
 ### Change 1.3 — Objectives 1 and 3 (p. 6)
 
@@ -86,7 +86,7 @@ At the final defense, the panel required that every classification show how it w
 **Answers:** items 1, 12, 13 and 16; summary point on subgenres.
 
 ::: revised
-The classification engine is evaluated only on the 22 verified entries, which are also the data from which its rules were partly written; no separate set of expert-labelled entries was available, so the reported accuracy is an estimate on the archive and not an independent test. Genres are classified at the level of Eugenio's (1993) categories (riddle, proverb, folktale, and folk song); subgenres of folk songs are not classified, because the source studies do not label them. Automatic speech recognition is not included, because no speech-recognition model exists for Agusan Manobo; new recordings are transcribed manually. The lexicon is expanded only with words approved by an administrator, and the system does not supply meanings for new words. [TO VERIFY: decisions Q3 (independent test) and Q5 (subgenres). Remove the corresponding sentence if either is done.]
+The classification engine is evaluated mainly on the 22 verified entries, which are also the data from which its rules were partly written, so the accuracy reported on them is an estimate on the archive and not an independent test. Pieces from outside the archive were tested only once, with five published pieces (Diansig et al., 2024), and the engine was changed after that test was first run; no set of new pieces labelled by an expert was available. Genres are classified at the level of Eugenio's (1993) categories (riddle, proverb, folktale, and folk song); subgenres of folk songs are not classified, because the source studies do not label them. Automatic speech recognition is not included, because no speech-recognition model exists for Agusan Manobo; new recordings are transcribed manually. The lexicon is expanded only with words approved by an administrator, and the system does not supply meanings for new words. [TO VERIFY: decisions Q3 (a blind test on new expert-labelled pieces) and Q5 (subgenres). Remove or revise the corresponding sentence if either is done.]
 :::
 
 ### Change 1.6 — IPO description and Figure 1 (pp. 9–12)
@@ -139,4 +139,4 @@ Transcription Provenance. This refers to the record of how a transcription was p
 |---|---|---|---|
 | Title | Start | Keep the title or request a change | Panel approval |
 | Objectives | 1.3 | Whether the objectives may be reworded | Adviser |
-| Independent test; subgenres | 1.2, 1.5 | New labelled pieces; subgenre labels | Q3, Q5 |
+| Independent test; subgenres | 1.5 | New expert-labelled pieces for a blind test (five published pieces were tested on December 7, 2026); subgenre labels | Q3, Q5 |

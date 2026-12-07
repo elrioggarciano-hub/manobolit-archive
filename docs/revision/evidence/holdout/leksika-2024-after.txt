@@ -1,0 +1,28 @@
+# Hold-out test AFTER the change — code at commit 52e3144 (form features + rule weight 0 when no genre rule matches)
+# Dry-run re-run on 2026-12-07; the same test was saved earlier as EvaluationRun cmxd82idw0001x0urx4i01oo4 (HOLDOUT_TEST).
+# Note L005: its final score rounds to 0.350. The deployed decision compares the 3-decimal score shown to the user, so it answers;
+#   the selection procedure (HYBRID_SELECTED) compares the unrounded score, which is just below 0.35, so it abstains.
+
+Hold-out file leksika-2024.json (sha256 72931c4d56739461…), 5 items — dry run
+Training entries: 22; classes FOLKTALE, PROVERB, RIDDLE, SONG
+Usable hold-out items: 5; excluded: 0
+Selected on training entries only: w = 0.5, τ = 0.35. Deployed config: w = 0.5, τ = 0.35 (FIXED_A_PRIORI).
+
+# Hold-out test — 5 items, trained on 22 verified entries
+# Test label counts: {"FOLKTALE":0,"PROVERB":3,"RIDDLE":1,"SONG":1}
+# Small test set: one item changes accuracy by 20.0%. Report counts, not only percentages.
+  MAJORITY                 acc  20.0%  macroF1 0.083  coverage 100.0%  acc-on-answered 20.0%
+  RULES_FRAMEWORK_ONLY     acc   0.0%  macroF1 0.000  coverage   0.0%  acc-on-answered —
+  RULES_FRAMEWORK_STRICT   acc   0.0%  macroF1 0.000  coverage   0.0%  acc-on-answered —
+  ML_ONLY                  acc  80.0%  macroF1 0.464  coverage 100.0%  acc-on-answered 80.0%
+  HYBRID_DEPLOYED          acc  60.0%  macroF1 0.214  coverage  80.0%  acc-on-answered 75.0%
+  HYBRID_SELECTED          acc  40.0%  macroF1 0.167  coverage  60.0%  acc-on-answered 66.7%
+
+  per item:
+  L001       SONG      rules UNCLASSIFIED ML SONG      deployed UNCLASSIFIED selected UNCLASSIFIED
+  L002       RIDDLE    rules UNCLASSIFIED ML PROVERB   deployed PROVERB      selected PROVERB
+  L003       PROVERB   rules UNCLASSIFIED ML PROVERB   deployed PROVERB      selected PROVERB
+  L004       PROVERB   rules UNCLASSIFIED ML PROVERB   deployed PROVERB      selected PROVERB
+  L005       PROVERB   rules UNCLASSIFIED ML PROVERB   deployed PROVERB      selected UNCLASSIFIED
+
+Not saved (dry run).

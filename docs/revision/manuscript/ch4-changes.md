@@ -120,10 +120,10 @@ Figure 18a shows the Vocabulary Review page of the Admin Panel. The lexicon dash
 **Answers:** item 16; summary point on the 7,355 figure.
 
 ::: revised
-Below the cards, the dashboard presents the charts of genres, themes, and municipalities and the accuracy figures of the classification engine. These figures are labelled as in-sample leave-one-out results on the 22 archive entries, because the rule keywords, the weight, and the threshold were set using the same entries. The stricter estimate from the saved evaluation records is shown beside them, and the number of model features (7,355) is labelled as features, not words.
+Below the cards, the dashboard presents the charts of genres, themes, and municipalities and the accuracy figures of the classification engine. These figures are labelled as in-sample leave-one-out results on the 22 archive entries, because the rule keywords, the weight, and the threshold were set using the same entries. The stricter estimate from the saved evaluation records is shown beside them, and the number of model features (7,358: 7,355 character sequences and 3 form features) is labelled as features, not words.
 :::
 
-**Figure to update:** new screenshot (guide: evidence/minutes-fixes/dashboard-labels.png).
+**Figure to update:** new screenshot; taken again on December 7, 2026, after the model with form features was activated (figures/fig20-dashboard.png).
 
 ### Change 4.9 — Table 5 note (p. 82), add one sentence
 
@@ -156,20 +156,20 @@ For every entry, the text first passes through the cleaning step recommended by 
 ::: revised
 Evaluation of the Classification Engine
 
-The classification engine was evaluated on the 22 verified entries (8 riddles, 5 proverbs, 4 folktales, and 5 folk songs) with the procedure described in Chapter 3. Table 9 describes the trained model, and Table 9a gives the source of each figure that was reported before the revision.
+The classification engine was evaluated on the 22 verified entries (8 riddles, 5 proverbs, 4 folktales, and 5 folk songs) with the procedure described in Chapter 3, and was then tested on five published pieces from outside the archive. Table 9 describes the trained model, and Table 9a gives the source of each figure that was reported before the revision.
 
 Table 9. The Trained Classification Model
 
 | Item | Value |
 |---|---|
-| Model version | auto-20261126-141054 (active) |
-| Algorithm | TF-IDF of character 3-to-5-letter sequences within word boundaries, with Logistic Regression (C = 1.0, balanced class weights) |
+| Model version | auto-20261207-121006 (active since December 7, 2026), trained in the system |
+| Algorithm | TF-IDF of character 3-to-5-letter sequences within word boundaries, plus three form features (length, answer line, question mark), with Logistic Regression (C = 1.0, balanced class weights) |
 | Training data | 22 verified entries (Manobo transcription and English translation) |
-| Number of model features | 7,355 character sequences (not a count of Manobo words) |
-| Model alone, leave-one-out | Accuracy 72.7%; macro precision 0.729; macro recall 0.706; macro F1-score 0.689 |
+| Number of model features | 7,355 character sequences (not a count of Manobo words) and 3 form features |
+| Model alone, leave-one-out | Accuracy 90.9%; macro precision 0.929; macro recall 0.875; macro F1-score 0.875 |
 | Majority-class baseline | 36.4% (always answering Riddle) |
 
-Note. The 7,355 features are the distinct character sequences that the model learned from the transcriptions and translations of the 22 entries, including English sequences. They are not Manobo vocabulary; the lexicon is reported in Table 9e.
+Note. The 7,355 features are the distinct character sequences that the model learned from the transcriptions and translations of the 22 entries, including English sequences. They are not Manobo vocabulary; the lexicon is reported in Table 9f. The model used before December 7, 2026 (auto-20261126-141054) had the character sequences only, and its accuracy alone was 72.7% (Table 9a).
 
 Table 9a. Source of the Figures Reported Before the Revision
 
@@ -182,7 +182,7 @@ Table 9a. Source of the Figures Reported Before the Revision
 
 None of these four figures comes from a separate test set. The rule keywords were partly taken from the same 22 entries, and the weight and the threshold were checked on them, so the figures describe how well the engine fits the archive, not how well it classifies new texts.
 
-To obtain a stricter estimate, the evaluation was repeated with nested leave-one-out cross-validation in which every rule keyword that occurs only in the held-out entry was removed before that entry was scored (term-held-out). Both evaluations were saved in the system on December 4, 2026, with a fingerprint of the 22 entries, and were reproduced with identical results on December 6, 2026. Table 9b presents them.
+To obtain a stricter estimate, the evaluation was repeated with nested leave-one-out cross-validation in which every rule keyword that occurs only in the held-out entry was removed before that entry was scored (term-held-out). Both evaluations were first saved on December 4, 2026, and were run again and saved on December 7, 2026, for the revised model (form features, and the model score alone when no genre rule matches), with a fingerprint of the 22 entries. Table 9b presents the December 7 runs.
 
 Table 9b. Evaluation of the Classification Engine on the 22 Verified Entries
 
@@ -190,32 +190,51 @@ Table 9b. Evaluation of the Classification Engine on the 22 Verified Entries
 |---|---|---|---|---|---|
 | Majority class | 36.4% | 0.133 | 36.4% | 0.133 | 100% |
 | Rules alone | 72.7% | 0.795 | 50.0% | 0.563 | 72.7% |
-| Model alone | 72.7% | 0.689 | 72.7% | 0.689 | 100% |
-| Rules + model, w = 0.5, τ = 0.35 (system as deployed) | 77.3% | 0.859 | 59.1% | 0.656 | 68.2% |
-| Rules + model, w and τ selected inside each fold | 90.9% | 0.902 | 50.0% | 0.509 | 77.3% |
-| Rules + model, w = 0.5, no abstention | 90.9% | 0.902 | 72.7% | 0.689 | 100% |
+| Model alone | 90.9% | 0.875 | 90.9% | 0.875 | 100% |
+| Rules + model, w = 0.5, τ = 0.35 (system as deployed) | 95.5% | 0.964 | 86.4% | 0.864 | 95.5% |
+| Rules + model, w and τ selected inside each fold | 90.9% | 0.892 | 81.8% | 0.782 | 100% |
+| Rules + model, w = 0.5, no abstention | 95.5% | 0.942 | 86.4% | 0.845 | 100% |
 
-Note. Production rule profile. An entry marked Unclassified counts as an error. Coverage is the share of entries for which a genre was given. Saved evaluation runs: in-sample, cmx8o09f5000ikcurxfu1bueb; term-held-out, cmx8o084d0006kcuryk8g8u4l (December 4, 2026). The rules alone in this table normalize their scores over the four genres that have verified entries, which gives 72.7% instead of the 77.3% in Table 9a.
+Note. Production rule profile. An entry marked Unclassified counts as an error. Coverage is the share of entries for which a genre was given. When no genre rule matches, the model score alone is used (Chapter 3, Formula 7). Saved evaluation runs of December 7, 2026: in-sample, cmxd8iw4h000iokurqsgkpkyd; term-held-out, cmxd8iugu0006okuriwlvgy6n. The rules alone in this table normalize their scores over the four genres that have verified entries, which gives 72.7% instead of the 77.3% in Table 9a. For the model without form features (runs of December 4, 2026), the term-held-out accuracy was 72.7% for the model alone and 59.1% for the deployed engine.
 
 Table 9c. Confusion Matrix of the Deployed Engine, Term-Held-Out (w = 0.5, τ = 0.35)
 
 | Verified genre | Folktale | Proverb | Riddle | Folk Song | Unclassified |
 |---|---|---|---|---|---|
-| Folktale (4) | 2 | 0 | 0 | 0 | 2 |
-| Proverb (5) | 0 | 1 | 1 | 1 | 2 |
-| Riddle (8) | 0 | 0 | 5 | 0 | 3 |
+| Folktale (4) | 3 | 0 | 0 | 0 | 1 |
+| Proverb (5) | 0 | 3 | 1 | 1 | 0 |
+| Riddle (8) | 0 | 0 | 8 | 0 | 0 |
 | Folk Song (5) | 0 | 0 | 0 | 5 | 0 |
 
-Note. Rows are the verified genres and columns the system's answers. 13 of 22 entries were classified correctly (59.1%); 15 were answered, of which 13 (86.7%) were correct.
+Note. Rows are the verified genres and columns the system's answers. 19 of 22 entries were classified correctly (86.4%); 21 were answered, of which 19 (90.5%) were correct.
 
-Discussion: When the rule keywords are scored on the same entries from which they were partly written, the combined engine reaches 90.9% without abstention, the figure reported before the revision. When the keywords that occur only in the held-out entry are removed, the rules alone fall from 72.7% to 50.0%, and the deployed engine falls from 77.3% to 59.1%. The combined engine is still more accurate than the rules alone, but it is less accurate than the trained model alone (72.7%), and selecting the weight and the threshold inside each fold did not improve on the fixed values. Under the stricter estimate, the rules therefore add explanation but no measurable accuracy over the model. The deployed engine abstains on 7 of 22 entries, and 13 of the 15 entries it answers are correct, so its answers are more reliable than its overall accuracy suggests, while the abstentions are sent to an administrator.
+Discussion: When the rule keywords are scored on the same entries from which they were partly written, the deployed engine reaches 95.5%, and the one entry it does not answer is a folktale. When the keywords that occur only in the held-out entry are removed, the rules alone fall from 72.7% to 50.0%, and the deployed engine falls to 86.4%. The deployed engine is more accurate than the rules alone but less accurate than the trained model alone (90.9%): with the held-out keywords removed, the rules pull two proverbs to the wrong genre, one to Riddle and one to Folk Song. Selecting the weight and the threshold inside each fold did not improve on the fixed values. Under the stricter estimate, the rules therefore add explanation but no measurable accuracy over the model. The model's own errors are two folktales that it calls folk songs.
 
-The model alone and the deployed engine classified all five folk songs correctly. This may reflect the style of the source rather than the genre: all five folk songs come from Maravilla (2024) and all other entries from Catipay and Curato (2024), so the two cannot be separated with the present data. The themes shown for archive entries are also in-sample: for all 63 themes shown on the 22 entries, the entry's own verified record was among the similar entries that support the theme, and the system discloses this.
+The form features raised the accuracy of the model alone from 72.7% to 90.9% on the same 22 entries. Part of this gain comes from the answer feature: all 8 riddles in the archive are recorded with an answer line and no other entry has one, so the feature identifies the archive's riddles by the way they were recorded, not by their content. The model alone and the deployed engine also classified all five folk songs correctly. This may reflect the style of the source rather than the genre: all five folk songs come from Maravilla (2024) and all other entries from Catipay and Curato (2024), so the two cannot be separated with the present data. The themes shown for archive entries are also in-sample: for all 63 themes shown on the 22 entries, the entry's own verified record was among the similar entries that support the theme, and the system discloses this.
 
-With 22 entries, one entry changes the accuracy by 4.5 percentage points, and the figures above remain estimates on the data from which the engine was built. An independent test requires new pieces whose genres are assigned by an expert and that were never used to write the rules or to train the model. [TO VERIFY: decision Q3. If such pieces are collected and tested with the hold-out procedure of Chapter 3, add Table 9f with their results and the classification of the new uploaded entry. If not, keep this paragraph; the limitation is stated in Chapter 5.]
+Hold-Out Test on Published Pieces
+
+To test the engine on texts it had never seen, five pieces printed by Diansig et al. (2024) were used: one folk song (printed in excerpts), one riddle, and three proverbs, with the genre given by those authors. The engine was trained on all 22 verified entries and tested only on the five pieces. The test was first run on December 7, 2026, with the system as it then was. After the form features and the zero rule weight when no rule matches were added (Chapter 3, Formulas 5 to 7), it was run again and saved (evaluation run cmxd82idw0001x0urx4i01oo4). Table 9d presents both results.
+
+Table 9d. Hold-Out Test on Five Published Pieces (Diansig et al., 2024)
+
+| Piece | Genre given by the authors | Before: model alone | Before: deployed engine | After: model alone | After: deployed engine (final score) |
+|---|---|---|---|---|---|
+| "Si Aken" (excerpts) | Folk Song | Riddle | Unclassified | Folk Song | Unclassified (0.329) |
+| Riddle (answer "Wayig") | Riddle | Riddle | Unclassified | Proverb | Proverb (0.365) |
+| Proverb on the carabao with four feet | Proverb | Riddle | Unclassified | Proverb | Proverb (0.362) |
+| Proverb on a woman and an egg | Proverb | Riddle | Unclassified | Proverb | Proverb (0.368) |
+| Proverb on the hardest stone | Proverb | Riddle | Unclassified | Proverb | Proverb (0.350) |
+| Correct | | 1 of 5 | 0 of 5 (none answered) | 4 of 5 | 3 of 5 (4 answered) |
+
+Note. Before: the system as defended (character sequences only; rule weight 0.5 in every case). After: the revised system. No genre rule matched any of the five pieces, so the rules alone answered none of them, before and after. The majority class (Riddle) would be correct on 1 of 5. Evidence: evidence/holdout/leksika-2024.json, leksika-2024-before.txt, leksika-2024-after.txt.
+
+Discussion: Before the change, the model called every piece a riddle, and the deployed engine answered none: no genre rule matched, so the rule part gave every genre 0.25, and with a weight of 0.5 a final score of 0.35 would have needed a model probability of at least 0.45, which no piece had. After the change, the model alone was correct on 4 of the 5 pieces. The deployed engine answered 4 and was correct on 3; it did not answer the folk song, whose final score (0.329) was below the threshold. The riddle was called a proverb. The article prints its answer ("Wayig") separately, and the test file left the answer out, so the answer feature was 0 and the short text looked like a proverb; this shows how much the model relies on the answer line. The final score of the third proverb, 0.350, is exactly at the threshold after rounding; the engine compares the score shown to the user, rounded to three decimals, so it was answered. All four answers have final scores between 0.350 and 0.368, barely above the threshold, and a verse of the Agusan Manobo Bible, which is not oral literature, receives 0.364 (Results of System Testing), so the scores of these answers do not show that the engine is sure of them.
+
+These results must be read with three limits. The test has only five pieces, so one piece changes the accuracy by 20 percentage points. The article does not state the Manobo variety of the song and the riddle; the article explains the riddle's answer "wayig" as water, while the archive writes "wuhig" (as in "Diwata duun tu wuhig", The Fairy of the Stream), so the pieces may come from another variety. And the form features and the zero rule weight were added after the first run had shown the problem, so the second run is not a blind test. With 22 entries, one entry changes the accuracy on the archive by 4.5 percentage points, and the figures above remain estimates on the data from which the engine was built. A blind test on new pieces whose genres are assigned by an expert, never used to write the rules or to train the model, is still needed. [TO VERIFY: minutes item 1 also asks to show the classification of a new uploaded entry. Classify one of the five pieces on the Classification page, which does not save it, and add the screenshot as Figure 17b.]
 :::
 
-**Note on the table layout:** Table 9b has six columns. If it is too wide for your page, split it into two tables (in-sample and term-held-out). Evidence: evidence/phase3/nested-cv-results.txt; evidence/phase7/nested-cv-results-rerun.txt; evidence/phase1/active-model-metrics.txt.
+**Note on the table layout:** Table 9b has six columns. If it is too wide for your page, split it into two tables (in-sample and term-held-out). Evidence: evidence/form-features-20261207/nested-cv-results.txt (December 7 runs); evidence/phase3/nested-cv-results.txt and evidence/phase7/nested-cv-results-rerun.txt (earlier model); evidence/holdout/ (Table 9d). Table 9d has six columns; set it in a smaller font or landscape if needed.
 
 ### Change 4.12 — New subsection after "Evaluation of the Classification Engine": "Translation and Lexicon Results"
 
@@ -224,9 +243,9 @@ With 22 entries, one entry changes the accuracy by 4.5 percentage points, and th
 ::: revised
 Translation and Lexicon Results
 
-The translator was tested with inputs read from the system's own lexicon, phrase table, and review queue, so that no Manobo word was typed in by the testers. Table 9d presents the results.
+The translator was tested with inputs read from the system's own lexicon, phrase table, and review queue, so that no Manobo word was typed in by the testers. Table 9e presents the results.
 
-Table 9d. Translation Tests
+Table 9e. Translation Tests
 
 | Test | Input | Result | Status |
 |---|---|---|---|
@@ -243,9 +262,9 @@ Table 9d. Translation Tests
 
 Note. Each archive text is stored with its own translation, so an archive text translates completely as a verified phrase. This shows that the stored translations are retrieved, not that new texts are translated well. The tests check that stored translations are returned and labelled correctly; whether a stored translation is correct Manobo can only be judged by a speaker.
 
-All 22 entries were scanned for vocabulary. Table 9e presents the result.
+All 22 entries were scanned for vocabulary. Table 9f presents the result.
 
-Table 9e. Lexicon and Vocabulary Extraction
+Table 9f. Lexicon and Vocabulary Extraction
 
 | Measure | Count |
 |---|---|
@@ -258,7 +277,7 @@ Table 9e. Lexicon and Vocabulary Extraction
 | Queued forms with a possible duplicate or spelling variant | 116 |
 | Queued forms approved so far | 0 |
 
-Discussion: The panel asked that the lexicon grow from 266 toward about 1,000 words. The 266 figure counts lexicon rows; the rows represent 198 distinct forms because some words have more than one meaning or source. The 406 queued forms are candidates, not new words: they include particles, personal names, Bisaya and Spanish loanwords, and spelling variants of one another, and each needs a meaning from a speaker or a cited source before approval. Even if all of them were approved, the lexicon would have about 600 forms, so reaching 1,000 requires an existing dictionary or word list with a known license, imported through the review queue. [TO VERIFY: decision Q4, and the counts at submission time. If words were approved or a dictionary was imported, update Table 9e.]
+Discussion: The panel asked that the lexicon grow from 266 toward about 1,000 words. The 266 figure counts lexicon rows; the rows represent 198 distinct forms because some words have more than one meaning or source. The 406 queued forms are candidates, not new words: they include particles, personal names, Bisaya and Spanish loanwords, and spelling variants of one another, and each needs a meaning from a speaker or a cited source before approval. Even if all of them were approved, the lexicon would have about 600 forms, so reaching 1,000 requires an existing dictionary or word list with a known license, imported through the review queue. [TO VERIFY: decision Q4, and the counts at submission time. If words were approved or a dictionary was imported, update Table 9f.]
 :::
 
 **Evidence:** evidence/phase7/test-api.txt (T1–T10); evidence/phase2/vocabulary-scan.txt.
@@ -296,28 +315,29 @@ Table 11. Summary of System Testing
 |---|---|---|---|---|
 | Requests to the running system (login, access control, translation, classification, retrieval, review) | 45 | 43 | 2 | 0 |
 | Database (saving, linking, duplicates, approval, evaluation records, audit log) | 14 | 14 | 0 | 0 |
-| Decision layer (score card, selection, metrics, location, highlighting) | 14 | 14 | 0 | 0 |
+| Decision layer (score card, selection, metrics, location, highlighting) | 15 | 15 | 0 | 0 |
 | Translation pipeline | 8 | 8 | 0 | 0 |
 | Vocabulary extraction and duplicate detection | 14 | 14 | 0 | 0 |
 | Lexicon import | 11 | 11 | 0 | 0 |
 | Transcription provenance and error rates | 12 | 12 | 0 | 0 |
 
-The two items that need improvement are these. First, logging out removes the session from the browser, but a copy of the session token made before logout remains valid until it expires. Second, a word with several stored meanings is always translated with its first meaning (Table 9d).
+The two items that need improvement are these. First, logging out removes the session from the browser, but a copy of the session token made before logout remains valid until it expires. Second, a word with several stored meanings is always translated with its first meaning (Table 9e).
 
-For all 22 entries, the classification saved with an entry was identical to the result of the Classification page, and the machine-learning scores and rule scores of the system equaled, within rounding, those of the active model and the rules run separately on the same text. The trainer in the system reproduced the Colab notebook (largest difference in probability, 0.00015; same leave-one-out results). The saved evaluation was run again and gave identical results. A text outside the archive and the training data (a verse of the Agusan Manobo Bible) passed through the whole pipeline and was marked Unclassified, with the reason that its final score was below the threshold.
+For all 22 entries, the classification saved with an entry was identical to the result of the Classification page, and the machine-learning scores and rule scores of the system equaled, within rounding, those of the active model and the rules run separately on the same text. The trainer in the system reproduced the Colab notebook (largest difference in probability, 0.00015; same leave-one-out results), and the model with form features reproduced its own probabilities when it was stored. The saved evaluation was run again and gave identical results. A text outside the archive and the training data (a verse of the Agusan Manobo Bible, Mark 1:1) passed through the whole pipeline. Before the revision of December 7, 2026, it was marked Unclassified (final score 0.26). With the revised engine, no genre rule matches it, the model score alone is used, and it was given Proverb with a final score of 0.364, as high as the correct answers of the hold-out test (Table 9d). The threshold therefore no longer keeps a text that is not oral literature from receiving a genre, and every result still needs the review of an administrator.
 
 Against the criteria in Table 2, the functional requirements work with no critical defect, every evaluation is saved and reproducible, and the classification is the same in repeated tests. The evaluation reports the combined engine against both the rules alone and the model alone (Table 9b). Usability and performance efficiency were rated by the IP leaders, as reported in Table 5.
 
 Not tested: the upload of a new recording to storage and the creation of an entry through the system, because both write to the live archive, and the classification of new recordings, because none has been supplied. [TO VERIFY: P7-3 and Q3.]
 :::
 
-**Evidence:** evidence/minutes-fixes/test-api.txt, test-database.txt; evidence/phase7/ (suite-test-*.txt, eval-nested-rerun.txt). The counts are those of the final runs on December 6, 2026; rerun them before submission if the system changes.
+**Evidence:** evidence/minutes-fixes/test-api.txt, test-database.txt; evidence/phase7/ (suite-test-*.txt, eval-nested-rerun.txt); evidence/form-features-20261207/ (suite-test-decision.txt and suite-test-auto-trainer.txt of December 7, 2026, and c9-bible-verse-recheck.txt). The other counts are those of the final runs on December 6, 2026; the request tests were not run again after the change of December 7. Rerun them before submission.
 
 ## Items to verify before submission
 
 | Mark | Change | What is needed | Decision |
 |---|---|---|---|
-| Independent test | 4.11 | New expert-labelled pieces and the hold-out test | Q3 |
+| Independent test | 4.11 | Partly done: five published pieces (Table 9d). New expert-labelled pieces for a blind test | Q3 |
+| New uploaded entry | 4.11 | Screenshot of one hold-out piece on the Classification page (Figure 17b) | Item 1 |
 | Lexicon counts and sources | 4.12 | Counts at submission; imported dictionaries | Q4 |
 | Full demonstration | 4.13 | Upload a new recording and show the result | P7-3, item 13 |
 | Untested writes | 4.14 | Approval to test upload and entry creation | P7-3 |

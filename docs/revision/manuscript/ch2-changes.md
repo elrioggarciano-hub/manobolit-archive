@@ -6,11 +6,12 @@ Base document: Manuscript_Chapter_1-5_Final nagud.pdf (30 November 2026), the ve
 
 Each change gives its location, the revised text to paste into your Word file, and the minutes item it answers. Text marked **[TO VERIFY: …]** needs a decision or data from the proponents; all marks are listed at the end.
 
-**New references.** The change documents cite eight works that are not yet in the reference list. Their publication details were checked on December 7, 2026 against Crossref (the DOI registry) and the official JMLR citation records, and are given below in APA 7 style, ready to add to the reference list. Read at least the abstract of each before citing it, so that you can answer questions about it.
+**New references.** The change documents cite nine works that are not yet in the reference list. Their publication details were checked on December 7, 2026 against Crossref (the DOI registry) and the official JMLR citation records, and are given below in APA 7 style, ready to add to the reference list. Read at least the abstract of each before citing it, so that you can answer questions about it.
 
 | Reference | Used for |
 |---|---|
 | Cawley, G. C., & Talbot, N. L. C. (2010). On over-fitting in model selection and subsequent selection bias in performance evaluation. *Journal of Machine Learning Research, 11*(70), 2079–2107. http://jmlr.org/papers/v11/cawley10a.html | Selecting settings on the evaluation data inflates the results |
+| Diansig, J. P., Quijano, G. M., Valdez, R. G. B., & Monteza, A. M. M. (2024). Delving into the Manobo tribe's literary pieces and culture. *Leksika: Jurnal Bahasa, Sastra dan Pengajarannya, 18*(2), 81–94. https://doi.org/10.30595/lks.v18i2.22868 | Source of the five pieces of the first hold-out test (Chapters 3 and 4) |
 | Hammarström, H., Forkel, R., Haspelmath, M., & Bank, S. (Eds.). (n.d.). Cebuano (cebu1242). In *Glottolog 5.4*. Retrieved December 7, 2026, from https://glottolog.org/resource/languoid/id/cebu1242 | Bisaya is another name of Cebuano (Chapters 1 and 3) |
 | Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. *ACM Transactions on Knowledge Discovery from Data, 6*(4), Article 15. https://doi.org/10.1145/2382577.2382579 | Information leakage |
 | Levenshtein, V. I. (1966). Binary codes capable of correcting deletions, insertions, and reversals. *Soviet Physics Doklady, 10*(8), 707–710. | Spelling similarity for duplicate detection |
@@ -19,7 +20,7 @@ Each change gives its location, the revised text to paste into your Word file, a
 | Sokolova, M., & Lapalme, G. (2009). A systematic analysis of performance measures for classification tasks. *Information Processing & Management, 45*(4), 427–437. https://doi.org/10.1016/j.ipm.2009.03.002 | Precision, recall, F1, macro averaging |
 | Varma, S., & Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. *BMC Bioinformatics, 7*, Article 91. https://doi.org/10.1186/1471-2105-7-91 | Nested cross-validation |
 
-Note. Levenshtein (1966) is the English translation of a 1965 Russian article; it has no DOI. Kaufman et al. also published a shorter conference version in 2011; the 2012 journal article above is the one cited.
+Note. Diansig et al. (2024) was checked against Crossref and the article itself (running head: Leksika Vol. 18, No. 2 (2024) 81–94). Levenshtein (1966) is the English translation of a 1965 Russian article; it has no DOI. Kaufman et al. also published a shorter conference version in 2011; the 2012 journal article above is the one cited.
 
 ## Minutes items answered in this chapter
 

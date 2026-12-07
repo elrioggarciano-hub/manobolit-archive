@@ -1,0 +1,26 @@
+# Hold-out test BEFORE the change — code at commit 801f164 (before form features c619e6a and the no-rule weight 87aa4fe)
+# Re-run on 2026-12-07 as a dry run (nothing saved): npx tsx <worktree at 801f164>/scripts/evaluation/eval-holdout.ts --file docs/revision/evidence/holdout/leksika-2024.json --dry-run
+
+Hold-out file leksika-2024.json (sha256 72931c4d56739461…), 5 items — dry run
+Training entries: 22; classes FOLKTALE, PROVERB, RIDDLE, SONG
+Usable hold-out items: 5; excluded: 0
+Selected on training entries only: w = 0.2, τ = 0. Deployed config: w = 0.5, τ = 0.35 (FIXED_A_PRIORI).
+
+# Hold-out test — 5 items, trained on 22 verified entries
+# Test label counts: {"FOLKTALE":0,"PROVERB":3,"RIDDLE":1,"SONG":1}
+# Small test set: one item changes accuracy by 20.0%. Report counts, not only percentages.
+  MAJORITY                 acc  20.0%  macroF1 0.083  coverage 100.0%  acc-on-answered 20.0%
+  RULES_FRAMEWORK_ONLY     acc   0.0%  macroF1 0.000  coverage   0.0%  acc-on-answered —
+  RULES_FRAMEWORK_STRICT   acc   0.0%  macroF1 0.000  coverage   0.0%  acc-on-answered —
+  ML_ONLY                  acc  20.0%  macroF1 0.083  coverage 100.0%  acc-on-answered 20.0%
+  HYBRID_DEPLOYED          acc   0.0%  macroF1 0.000  coverage   0.0%  acc-on-answered —
+  HYBRID_SELECTED          acc  20.0%  macroF1 0.083  coverage 100.0%  acc-on-answered 20.0%
+
+  per item:
+  L001       SONG      rules UNCLASSIFIED ML RIDDLE    deployed UNCLASSIFIED selected RIDDLE
+  L002       RIDDLE    rules UNCLASSIFIED ML RIDDLE    deployed UNCLASSIFIED selected RIDDLE
+  L003       PROVERB   rules UNCLASSIFIED ML RIDDLE    deployed UNCLASSIFIED selected RIDDLE
+  L004       PROVERB   rules UNCLASSIFIED ML RIDDLE    deployed UNCLASSIFIED selected RIDDLE
+  L005       PROVERB   rules UNCLASSIFIED ML RIDDLE    deployed UNCLASSIFIED selected RIDDLE
+
+Not saved (dry run).

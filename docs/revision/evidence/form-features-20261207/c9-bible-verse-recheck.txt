@@ -1,0 +1,8 @@
+# Re-check of test C9 (text outside the archive: Agusan Manobo Bible, MRK.1.1) on 2026-12-07 with the revised engine.
+# Same call as /api/classify (decideGenre with the active model); read-only, nothing saved.
+# Before the change (evidence/phase7/test-api.txt, C9): decision UNCLASSIFIED [BELOW_THRESHOLD], top final 0.26.
+
+[Models] Rebuilt from 17 corpus docs (database) + 22 verified entries.
+[TrainedModel] Loaded auto-20261207-121006 (22 samples).
+model auto-20261207-121006 trained? true ruleFired weights {"rule":0,"ml":1}
+decision PROVERB  top {"genre":"PROVERB","ruleScore":0.25,"mlScore":0.364,"ruleContribution":0,"mlContribution":0.364,"final":0.364} words 14
