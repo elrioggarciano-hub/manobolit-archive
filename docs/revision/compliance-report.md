@@ -10,13 +10,15 @@
 
 **Date of defense:** December 1, 2026 (Minutes of Thesis Defense, F-TGN-004)
 
-**Date of this report:** December 7, 2026
+**Date of this report:** December 7, 2026 (updated after the hold-out test and the revision of the model on the same day)
+
+**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v2 (tracked and clean versions, 141 pages). Page numbers in this report refer to the clean version.
 
 ## Purpose
 
 This report states, for each of the 16 items in the Minutes of Thesis Defense and for the points of the panel's summary, what was done, where it can be seen in the system and in the revised manuscript, how it was verified, and what remains. An item is reported as **Complied** only if it was implemented and verified by an executed test or a check in the running system. **Partly complied** names the part that is missing, and **Not yet complied** names the reason.
 
-All accuracy figures in this report come from evaluation runs saved in the system on December 4, 2026, which were run again on December 6, 2026 with identical results. No figure was entered by hand.
+All accuracy figures in this report come from evaluation runs saved in the system. The first runs were saved on December 4, 2026 and reproduced on December 6, 2026; after the model was revised on December 7, 2026, the runs were repeated and saved again. No figure was entered by hand.
 
 The revised system was deployed to the public website (https://manobolit-archive.vercel.app) on December 7, 2026.
 
@@ -24,7 +26,7 @@ The revised system was deployed to the public website (https://manobolit-archive
 
 | No. | Topic | Resolution required by the panel | Status |
 |---|---|---|---|
-| 1 | Classification | Separate test set; classify a new uploaded entry | Not yet complied |
+| 1 | Classification | Separate test set; classify a new uploaded entry | Partly complied |
 | 2 | Classification | Rule score, model score, and final decision for every result | Complied |
 | 3 | Classification | Keyword list per genre based on literature; highlight keywords | Partly complied |
 | 4 | Classification | Criteria and evidence for theme, genre, and location | Complied |
@@ -41,7 +43,7 @@ The revised system was deployed to the public website (https://manobolit-archive
 | 15 | Results | Evaluation page with confusion matrix, precision, recall, F1 | Complied |
 | 16 | Results | Actual test results behind 72.7%, 77%, 90.9%, and 0.79 | Partly complied |
 
-Ten items are complied, four are partly complied, and two are not yet complied. The items not fully complied need data that the system cannot produce by itself: new expert-labelled pieces, literature sources with pages, word meanings from speakers, and a new recording. They are explained under each item.
+Ten items are complied, five are partly complied, and one is not yet complied. The items not fully complied need data that the system cannot produce by itself: new expert-labelled pieces, literature sources with pages, word meanings from speakers, and a new recording. They are explained under each item.
 
 ## Items 1 to 4: Classification
 
@@ -53,21 +55,24 @@ Ten items are complied, four are partly complied, and two are not yet complied. 
 
 **Action taken:**
 
-1. A separate test set could not be prepared, because no Agusan Manobo pieces with expert-assigned genres exist outside the 22 entries of the two source studies.
-2. The evaluation was redone so that it no longer uses the test entry's own information. It uses leave-one-out cross-validation with the weight and threshold chosen inside each fold (nested), and every rule keyword that occurs only in the held-out entry is removed before that entry is scored (term-held-out).
-3. Under this stricter evaluation, the deployed engine classified 13 of the 22 entries correctly (59.1%), the trained model alone 72.7%, and the rules alone 50.0%. The in-sample figure of 90.9% is reported next to these, together with its limitation.
-4. A hold-out procedure for new pieces is ready in the system. It refuses any test piece that is a near-copy of a training entry (character 5-gram similarity of 0.8 or more).
-5. A text from outside the archive and the training data (a verse of the Agusan Manobo Bible) was passed through the whole pipeline. The system marked it Unclassified and showed the reason.
+1. No Agusan Manobo pieces with expert-assigned genres exist outside the 22 entries of the two source studies, so a large separate test set could not be prepared.
+2. The evaluation on the 22 entries was redone so that it no longer uses the test entry's own information. It uses leave-one-out cross-validation with the weight and threshold chosen inside each fold (nested), and every rule keyword that occurs only in the held-out entry is removed before that entry is scored (term-held-out).
+3. A hold-out procedure for new pieces was built. It trains on all verified entries, tests only on the new pieces, and refuses any piece that is a near-copy of a training entry (character 5-gram similarity of 0.8 or more).
+4. First hold-out test: five pieces printed by Diansig et al. (2024) in the journal *Leksika* (one folk song, one riddle, three proverbs, with the genre given by those authors), never used to write the rules, train the model, or choose the weight and threshold. The system as defended answered none of them (0 of 5), and its model called all five riddles.
+5. The model was then revised: it also reads three form features of a text (length, whether an answer line is recorded, whether it has a question mark), and when no genre rule matches a text, the model score alone is used. Run again, the model alone was correct on 4 of 5, and the deployed engine answered 4 and was correct on 3 (the folk song was not answered; the riddle was called a proverb). The test was saved in the system (December 7, 2026).
+6. Under the stricter evaluation on the 22 entries, the revised engine classified 19 of 22 correctly (86.4%; 90.5% of the entries it answered), the trained model alone 90.9%, and the rules alone 50.0%. Before the revision, the figures were 59.1%, 72.7%, and 50.0%.
+7. A text from outside oral literature (a verse of the Agusan Manobo Bible) was passed through the whole pipeline. Before the revision it was marked Unclassified; the revised engine gives it Proverb with a final score of 0.364. This is reported as a limitation.
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History.
-- Manuscript: Chapter 1, Delimitation of the Study; Chapter 3, Data Analysis; Chapter 4, Evaluation of the Classification Engine (Tables 9b and 9c); Chapter 5, Recommendation 10.
+- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 8–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 43–45, 68–71); Chapter 4, Tables 9 to 9d (pp. 114–119); Chapter 5, Finding 7 and Recommendation 10 (pp. 128, 137).
 
-**Status:** Not yet complied.
+**Status:** Partly complied. A separate test was carried out, but on five published pieces only.
 
-**Remaining:** collect new pieces whose genres are assigned by an expert and that were never used to write the rules or train the model, then run the hold-out test on them. The accuracy reported in the manuscript is stated as an estimate on the archive, not a result on new texts.
-
-[TO VERIFY: if new pieces are collected and tested before submission, report the results here and change the status.]
+**Remaining:**
+- The hold-out test is small (one piece changes the accuracy by 20 percentage points), and the second run is not blind, because the model was revised after the first run. A blind test on new pieces whose genres are assigned by an expert is still needed.
+- The answers of the revised engine have final scores close to the threshold (0.350 to 0.368), and a Bible verse also receives a genre, so every result still needs the review of an administrator.
+- The classification of a new uploaded entry will be shown together with the demonstration of item 13.
 
 ### Item 2. Contribution of the rules and the model
 
@@ -77,7 +82,8 @@ Ten items are complied, four are partly complied, and two are not yet complied. 
 
 **Action taken:**
 - Every classification now shows a score card. For each genre, it gives the rule score, the model score, their weighted contributions, and the final score, with the formula, the threshold, and the decision.
-- The model is a Logistic Regression classifier trained on the verified entries. Its scores are computed by the model for each text, not stored in advance.
+- The model is a Logistic Regression classifier trained on the verified entries, from character sequences and three form features of the text. Its scores are computed by the model for each text, not stored in advance.
+- When no genre rule matches a text, the score card shows that the rule weight is set to 0 and the model score alone is used.
 - The same decision is used everywhere: on the Classification page, when an entry is saved, on the entry page, and in the Review Queue. The Review Queue now shows the rule, model, and final scores instead of a single "confidence".
 
 **Verification:**
@@ -86,7 +92,7 @@ Ten items are complied, four are partly complied, and two are not yet complied. 
 
 **Where to see it:**
 - System: the Classification page (score card); any entry page (final score with its two parts); Admin Panel › Review Queue.
-- Manuscript: Chapter 3, Formulas 7 and 8; Chapter 4, Figures 14, 15, 17, and 17a.
+- Manuscript: Chapter 3, Formulas 5 to 8 (pp. 43–46); Chapter 4, Figures 14, 15, 17, and 17a (pp. 91–100).
 
 **Status:** Complied.
 
@@ -152,7 +158,7 @@ Ten items are complied, four are partly complied, and two are not yet complied. 
 
 **Where to see it:**
 - System: the Manobo Translator; the translations suggested in the New Entry form and on the Classification page.
-- Manuscript: Chapter 3, Translation (Formula 12a); Chapter 4, Figure 18 and Table 9d.
+- Manuscript: Chapter 3, Translation (Formula 12a, pp. 49–51); Chapter 4, Figure 18 and Table 9e (pp. 101, 120).
 
 **Status:** Partly complied. The confidence is recomputed and the untranslated words are identified; coverage itself has not increased.
 
@@ -191,7 +197,7 @@ Ten items are complied, four are partly complied, and two are not yet complied. 
 
 **Where to see it:**
 - System: Admin Panel › Vocabulary Review.
-- Manuscript: Chapter 3, Vocabulary Extraction and Review; Chapter 4, Table 9e and Figure 18a.
+- Manuscript: Chapter 3, Vocabulary Extraction and Review (p. 51); Chapter 4, Figure 18a and Table 9f (pp. 102, 121).
 
 **Status:** Partly complied. The extraction is done; the lexicon has not yet grown.
 
@@ -321,13 +327,13 @@ Ten items are complied, four are partly complied, and two are not yet complied. 
 **Resolution required:** Display how the final score is calculated and explain when the system abstains from making a classification.
 
 **Action taken:**
-- Every score card displays the formula: Final score = 0.5 × rule score + 0.5 × model score.
+- Every score card displays the formula: Final score = 0.5 × rule score + 0.5 × model score; when no genre rule matches, the model score alone is used, and the score card says so.
 - The system abstains (Unclassified) when the best final score is below 0.35 or the text has fewer than three words.
 - The reason for abstaining is shown, and the entry is sent to the administrator.
 
 **Where to see it:**
 - System: the Classification page.
-- Manuscript: Chapter 3, Formulas 7 and 8; Chapter 4, Figure 17a.
+- Manuscript: Chapter 3, Formulas 7 and 8 (pp. 44–46); Chapter 4, Figure 17a (p. 97).
 
 **Status:** Complied.
 
@@ -345,7 +351,7 @@ Ten items are complied, four are partly complied, and two are not yet complied. 
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History.
-- Manuscript: Chapter 3, Formula 14; Chapter 4, Tables 9b and 9c.
+- Manuscript: Chapter 3, Formula 14 (p. 70); Chapter 4, Tables 9b, 9c, and 9d (pp. 116–118).
 
 **Status:** Complied.
 
@@ -360,18 +366,18 @@ Ten items are complied, four are partly complied, and two are not yet complied. 
 - 72.7% is the accuracy of the trained model alone.
 - 77.3% ("77%") is the accuracy of the rules alone, and also the share of entries answered by the combined engine.
 - 90.9% is the accuracy of the rules and the model combined, without abstention.
-- They were recomputed and saved as evaluation runs dated December 4, 2026, each with a fingerprint of the 22 entries, and the rerun of December 6, 2026 gave identical results.
+- They were recomputed and saved as evaluation runs dated December 4, 2026, each with a fingerprint of the 22 entries, and the rerun of December 6, 2026 gave identical results. The runs of the revised model were saved on December 7, 2026.
 - The stricter estimates of item 1 were saved in the same way.
 - The Dashboard now labels these figures as in-sample, not an independent test, and shows the stricter estimate beside them.
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History; the Analytics Dashboard.
-- Manuscript: Chapter 4, Tables 9 to 9c and Figure 20.
+- Manuscript: Chapter 4, Figure 20 and Tables 9 to 9d (pp. 105, 114–118).
 
 **Status:** Partly complied. All figures are now saved with their data, date, and results.
 
 **Remaining:**
-- none of them is a result on a separate test set; this depends on item 1;
+- none of them is a result on a separate test set; the first hold-out test is reported under item 1;
 - the 0.79 figure, cited in the minutes, does not appear in the defended manuscript or the defense slides, and no stored figure equals it. The closest stored values are three measures of the rules alone: 0.792 (macro precision), 0.794 (macro recall), and 0.795 (macro F1-score). All three are now reported in Chapter 4, Table 9a, with their data and date.
 
 ## Points in the panel's summary
@@ -394,18 +400,18 @@ Because the testing copy of the system shares the live database, every test eith
 |---|---|---|---|---|
 | Requests to the running system | 45 | 43 | 2 | 0 |
 | Database | 14 | 14 | 0 | 0 |
-| Decision layer | 14 | 14 | 0 | 0 |
+| Decision layer | 15 | 15 | 0 | 0 |
 | Translation pipeline | 8 | 8 | 0 | 0 |
 | Vocabulary extraction and duplicate detection | 14 | 14 | 0 | 0 |
 | Lexicon import | 11 | 11 | 0 | 0 |
 | Transcription provenance and error rates | 12 | 12 | 0 | 0 |
-| **Total** | **118** | **116** | **2** | **0** |
+| **Total** | **119** | **117** | **2** | **0** |
 
 The two items that need improvement are these:
 - after logout, a copy of the session token made before logout remains valid until it expires;
 - a word with several stored meanings is always translated with its first meaning.
 
-Both are listed as recommendations in Chapter 5.
+Both are listed as recommendations in Chapter 5. The decision-layer and trainer tests were run again after the revision of the model on December 7, 2026; the request tests are those of December 6, 2026 and will be run again before final submission.
 
 ## Certification
 
@@ -420,3 +426,7 @@ Engr. Nancy P. Jacosalem, MIT, Adviser — Date: ____________
 Approved by:
 
 Mr. Bernie S. Balighot, MIT, Chairman, Examining Committee — Date: ____________
+
+Mr. Jamel D. Pandiin, MIT, Member — Date: ____________
+
+Mr. Jade G. Cuartero, MIT, Member — Date: ____________

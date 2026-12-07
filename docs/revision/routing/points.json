@@ -1,0 +1,6 @@
+[
+ ["More specific Manobo folk song classifications","Not done: the source study describes the five folk songs by theme only, so there are no subgenre labels to train or test on. Stated as a delimitation and a recommendation.","Ch. 1: pp. 8–9; Ch. 5: p. 138 — Not yet complied"],
+ ["Integrating existing Manobo dictionaries","SIL Webonary Agusan Manobo dictionary (158 entries) integrated; importer for further dictionaries with source and licence ready; no further dictionary imported yet.","Ch. 3: p. 51 — Partly complied"],
+ ["Translation from Manobo to English, Bisaya, and Cebuano","The system translates Agusan Manobo to and from English and Bisaya; Bisaya is a recorded name of Cebuano (Glottolog), so Bisaya and Cebuano are one target language, with citation.","Ch. 3: p. 50; References: p. 139 — Complied"],
+ ["Source of the 7,355-word vocabulary","7,355 is the number of character-sequence features of the trained model, not a count of Manobo words. The Dashboard and Table 9 say so.","Ch. 4: pp. 105, 114 — Complied"]
+]
