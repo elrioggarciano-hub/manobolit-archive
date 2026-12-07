@@ -11,7 +11,7 @@
 //      sensitivity check on the abstention cost.
 //   5. Save each protocol as an EvaluationRun (unless --no-save).
 //
-// Run: npm run eval:nested            (writes EvaluationRun rows; nothing else in the database changes)
+// Run: npm run eval:nested [-- --out <dir>]  (writes EvaluationRun rows; nothing else in the database changes)
 //      npm run eval:nested -- --no-save
 import 'dotenv/config'
 import fs from 'fs'
@@ -31,7 +31,9 @@ import { computeMetrics, MetricSet } from '../../lib/evaluation/metrics'
 import { saveEvaluationRun, datasetFingerprint } from '../../lib/evaluation/store'
 
 const SAVE = !process.argv.includes('--no-save')
-const OUT_DIR = path.join(__dirname, '..', '..', 'docs', 'revision', 'evidence', 'phase3')
+// --out <dir>: write the evidence files elsewhere, so a later run does not overwrite the Phase 3 evidence
+const outArg = process.argv.indexOf('--out')
+const OUT_DIR = outArg > 0 ? path.resolve(process.argv[outArg + 1]) : path.join(__dirname, '..', '..', 'docs', 'revision', 'evidence', 'phase3')
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`
 const f3 = (x: number) => x.toFixed(3)
 
@@ -204,7 +206,7 @@ async function main() {
         protocol: 'NESTED_CV',
         datasetDescription: `${base.length} human-verified archive entries (text unchanged since verification)`,
         records: dsRecords,
-        modelVersion: 'char_wb 3-5 TF-IDF + LogisticRegression (refit per fold)',
+        modelVersion: `char_wb 3-5 TF-IDF${DEFAULT_TRAINER_CONFIG.formFeatures ? ' + form features' : ''} + LogisticRegression (refit per fold)`,
         trainSize: base.length - 1,
         testSize: 1,
         config: { rulesProfile: v.key, note: v.note, selection: DEFAULT_SELECTION, fixed: r.fixed, trainer: { C: DEFAULT_TRAINER_CONFIG.C, ngramRange: DEFAULT_TRAINER_CONFIG.ngramRange } },
