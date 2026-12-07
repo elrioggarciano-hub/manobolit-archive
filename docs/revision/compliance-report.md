@@ -18,7 +18,7 @@ This report states, for each of the 16 items in the Minutes of Thesis Defense an
 
 All accuracy figures in this report come from evaluation runs saved in the system on December 4, 2026, which were run again on December 6, 2026 with identical results. No figure was entered by hand.
 
-[TO VERIFY: the revised system has not yet been deployed to the public website, which still runs the version shown at the defense. Deploy it before submitting this report, so that the panel sees what the report describes.]
+The revised system was deployed to the public website (https://manobolit-archive.vercel.app) on December 7, 2026.
 
 ## Summary of compliance
 
