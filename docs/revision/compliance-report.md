@@ -12,7 +12,7 @@
 
 **Date of this report:** December 7, 2026 (updated after the hold-out test and the revision of the model on the same day)
 
-**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v4 (tracked and clean versions, 142 pages). Page numbers in this report refer to the clean version.
+**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v5 (tracked and clean versions, 142 pages). Page numbers in this report refer to the clean version.
 
 ## Purpose
 
@@ -118,7 +118,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 **Status:** Partly complied. The highlighting and Table A are complied. In the keyword repository, 109 of the 444 genre terms now have a recorded origin (15 with source and page, 94 discovered from the entries); 335 genre terms and the 460 theme terms have none yet.
 
 **Remaining:**
-- record the source and page of the remaining genre terms and of the theme terms, from Eugenio (1993) and Andres (1985) if the volumes are available;
+- record the source and page of the remaining genre terms and of the theme terms, from Eugenio (1996) and Andres (1985) if the volumes are available;
 - with the adviser's approval, remove from the production rule profile the terms that have neither a literature source nor an occurrence in the texts.
 
 ### Item 4. Criteria and evidence on the result page

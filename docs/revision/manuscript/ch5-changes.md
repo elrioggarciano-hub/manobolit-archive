@@ -110,7 +110,7 @@ This chapter presents the summary of findings, the conclusions, and the recommen
 ::: revised
 10. Test the engine on new pieces. The first test used five published pieces (Diansig et al., 2024), which are too few and were used again after the engine was changed. Collect Agusan Manobo pieces that were never used to write the rules or train the model, have their genres assigned by an expert, and classify them with the saved settings, without changing the engine between runs, so that the accuracy of the engine on new texts can be reported.
 
-11. Ground the keywords in the literature. Record the source and page of every rule keyword from Eugenio (1993), Andres (1985), and the source studies, mark the keywords discovered from verified entries as such, and remove the keywords that occur in none of the archive texts and have no literature source.
+11. Ground the keywords in the literature. Record the source and page of every rule keyword from Eugenio (1996), Andres (1985), and the source studies, mark the keywords discovered from verified entries as such, and remove the keywords that occur in none of the archive texts and have no literature source.
 
 12. Review the vocabulary queue with speakers. Approve the 406 candidate forms only with a meaning confirmed by a speaker or a cited source, starting with the most frequent words and with the 110 forms that also occur in the Agusan Manobo New Testament.
 
