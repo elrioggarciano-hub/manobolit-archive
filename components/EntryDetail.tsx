@@ -72,8 +72,12 @@ const getAnalysisText = (entry: Entry, latest?: Classification) => {
   if (!latest) return 'This entry has not been classified yet.'
   const source = SOURCE_LABELS[latest.predictionSource || ''] || 'the classification model'
   const pct = Math.round((latest.confidenceScore || 0) * 100)
+  // Genres other than the one explained below (the assigned genre, or the highest one when the engine abstains)
+  const explained = latest.classifiedGenre === 'UNCLASSIFIED' && latest.scoreCard
+    ? [...latest.scoreCard.rows].sort((a, b) => b.final - a.final)[0]?.genre
+    : latest.classifiedGenre
   const alternatives = Object.entries(latest.probabilities || {})
-    .filter(([g]) => g !== latest.classifiedGenre)
+    .filter(([g]) => g !== latest.classifiedGenre && g !== explained)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 2)
     .map(([g, p]) => `${pretty(g)} ${Math.round(p * 100)}%`)
