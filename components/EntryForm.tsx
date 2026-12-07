@@ -759,7 +759,7 @@ export default function EntryForm({ initialData, mode }: Props) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
-              <label style={labelStyle}>GENRE (EUGENIO 1993) *</label>
+              <label style={labelStyle}>GENRE (EUGENIO 1996) *</label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {genreChoices.map(({ code: g, title }) => (
                   <label key={g} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '14px', color: form.genre === g ? 'var(--text-primary)' : 'var(--text-secondary)' }}>

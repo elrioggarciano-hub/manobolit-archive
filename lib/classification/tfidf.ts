@@ -1,5 +1,5 @@
 // Vector Space Model (VSM) using TF-IDF (Term Frequency - Inverse Document Frequency)
-// and Cosine Similarity for Eugenio (1993) Folklore Genres & Andres (1985) Thematic Taxonomies.
+// and Cosine Similarity for Eugenio (1996) Folklore Genres & Andres (1985) Thematic Taxonomies.
 //
 // Mathematical Formulation:
 //   1. Sublinear Term Frequency:

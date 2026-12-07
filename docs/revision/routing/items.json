@@ -7,15 +7,16 @@
   "action": [
    "(a) Separate test: five pieces printed by Diansig et al. (2024) in Leksika (1 folk song, 1 riddle, 3 proverbs; genres given by those authors), never used for the rules, the training, or the weight and threshold. The system as defended answered 0 of 5. After the model was revised (form features; model score alone when no genre rule matches), the model alone was correct on 4 of 5, and the deployed engine answered 4, of which 3 were correct. Saved in the system on December 7, 2026.",
    "(b) Stricter evaluation on the 22 entries (nested leave-one-out; rule keywords taken only from the tested entry removed): deployed engine 86.4%, model alone 90.9%, rules alone 50.0%, all saved with date and data.",
+   "(c) Figure 17b: the proverb on the carabao entered on the Classification page as new text and classified without saving: Proverb, final 36.2% (rule weight 0 because no genre rule matched).",
    "Limits stated in the manuscript: only 5 test pieces; the second run is not blind; final scores are close to the threshold, and a Bible verse also receives a genre."
   ],
   "pages": [
    "Ch. 1: pp. 4, 8–9",
    "Ch. 3: pp. 44–47, 69–72",
-   "Ch. 4: pp. 115–120 (Tables 9–9d)",
-   "Ch. 5: pp. 129, 132, 138"
+   "Ch. 4: pp. 115–122 (Tables 9–9d, Figure 17b)",
+   "Ch. 5: pp. 131, 134, 140"
   ],
-  "status": "Partly complied. A blind test on new expert-labelled pieces is still needed; the new uploaded entry will be shown with item 13."
+  "status": "Partly complied. A blind test on new expert-labelled pieces is still needed; Figure 17b shows a new piece classified on the page; an uploaded entry with a new recording will be shown with item 13."
  },
  {
   "no": 2,
@@ -48,7 +49,7 @@
    "Ch. 2: pp. 17–19 (Table A)",
    "Ch. 3: p. 41",
    "Ch. 4: p. 98",
-   "Ch. 5: p. 139"
+   "Ch. 5: p. 141"
   ],
   "status": "Partly complied. Highlighting and Table A done; 109 of 444 genre terms have a recorded origin (15 cited, 94 from entries); 335 genre terms and the 460 theme terms still to be traced."
  },
@@ -78,8 +79,8 @@
   ],
   "pages": [
    "Ch. 3: pp. 50–53",
-   "Ch. 4: pp. 102, 121 (Table 9e)",
-   "Ch. 5: pp. 131, 139"
+   "Ch. 4: pp. 102, 123 (Table 9e)",
+   "Ch. 5: pp. 133, 141"
   ],
   "status": "Partly complied. Coverage will rise only as new words are approved with meanings (item 7)."
  },
@@ -110,8 +111,8 @@
   "pages": [
    "Ch. 2: p. 27",
    "Ch. 3: p. 53",
-   "Ch. 4: pp. 103, 122 (Table 9f)",
-   "Ch. 5: p. 139"
+   "Ch. 4: pp. 103, 123 (Table 9f)",
+   "Ch. 5: p. 141"
   ],
   "status": "Partly complied. Extraction done; the words still need meanings from speakers or a cited dictionary before approval."
  },
@@ -163,7 +164,7 @@
    "The lexicon dashboard shows the distinct forms and original rows, the words added through review, the words waiting for review, the entries per source, and the latest additions."
   ],
   "pages": [
-   "Ch. 4: pp. 103, 122"
+   "Ch. 4: pp. 103, 123"
   ],
   "status": "Complied"
  },
@@ -179,7 +180,7 @@
   "pages": [
    "Ch. 1: p. 16",
    "Ch. 3: p. 56",
-   "Ch. 4: pp. 96, 123"
+   "Ch. 4: pp. 96, 124"
   ],
   "status": "Complied (manual lyrics entry)"
  },
@@ -193,7 +194,7 @@
    "The full demonstration needs a new recording with its lyrics; it can be carried out before the panel."
   ],
   "pages": [
-   "Ch. 4: p. 123"
+   "Ch. 4: p. 124"
   ],
   "status": "Not yet complied (demonstration to be scheduled)"
  },

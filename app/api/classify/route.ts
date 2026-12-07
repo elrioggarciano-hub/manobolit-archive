@@ -12,7 +12,7 @@ import { getGazetteer } from '@/lib/geoStore'
 import { explainClassification, toExplainLang, ExplanationEvidence } from '@/lib/classification/explain'
 
 // POST /api/classify
-// Rule-based genre/theme classification (Eugenio 1993 / Andres 1985 rule base stored in the database)
+// Rule-based genre/theme classification (Eugenio 1996 / Andres 1985 rule base stored in the database)
 // combined with machine learning: rule scores are blended with the Colab-trained model's probabilities
 // (or with the in-app learned models when no Colab model is uploaded). Gemini, if configured, only narrates
 // the explanation of the system's decision (see lib/classification/explain.ts).
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
     // Same function as the classification saved when an entry is created or edited (lib/classification/decide.ts).
     //   trained  = the Colab-trained model's prediction (ML score), null when no model is active
     //   result   = rules + in-app learned models (themes, location, explanations; ML score when no model is active)
-    //   ruleOnly = rule engine alone (Eugenio 1993 / Andres 1985 rule base): the rule score
+    //   ruleOnly = rule engine alone (Eugenio 1996 / Andres 1985 rule base): the rule score
     const { scoreCard, trained, result, ruleOnly, genreRuleIds, source: finalSource, modelVersion: finalVersion } = decideGenre(
       entryLike,
       { transcription, translation, text: rawText, additionalContext, algorithmMode: algorithmMode as AlgorithmMode },
@@ -122,8 +122,8 @@ export async function POST(request: NextRequest) {
         .map(r => ({ title: r.title, genre: r.genre })),
       themes: result.themes.map(t => t.value),
       method: blended
-        ? 'rule-based classification (Eugenio 1993 / Andres 1985) combined with a machine-learning model trained on verified entries'
-        : 'rule-based classification (Eugenio 1993 / Andres 1985) combined with learned models',
+        ? 'rule-based classification (Eugenio 1996 / Andres 1985) combined with a machine-learning model trained on verified entries'
+        : 'rule-based classification (Eugenio 1996 / Andres 1985) combined with learned models',
       usesTrainedModel: Boolean(blended),
     }
     const explanation = await explainClassification(evidence, toExplainLang(body.lang))
@@ -226,8 +226,8 @@ export async function POST(request: NextRequest) {
 
       // Truthful Architecture Provenance
       algorithm: trained
-        ? `Rule-based classification (Eugenio 1993 / Andres 1985) + ${trainedModel!.artifact.algorithm} trained in Google Colab on human-verified entries`
-        : 'Rule-based classification (Eugenio 1993 / Andres 1985) + in-app learned models (Naive Bayes, TF-IDF, Char N-gram, k-NN)',
+        ? `Rule-based classification (Eugenio 1996 / Andres 1985) + ${trainedModel!.artifact.algorithm} trained in Google Colab on human-verified entries`
+        : 'Rule-based classification (Eugenio 1996 / Andres 1985) + in-app learned models (Naive Bayes, TF-IDF, Char N-gram, k-NN)',
       ruleWeight: DECISION_CONFIG.ruleWeight,
       // Transparent decision: per-genre rule score, ML score, weights, final score, abstention reasons
       scoreCard,

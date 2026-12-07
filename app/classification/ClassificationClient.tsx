@@ -1545,7 +1545,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                       </div>
                     </div>
 
-                    {/* Card 2: Taxonomy description of the predicted genre (Eugenio 1993 / Andres 1985) */}
+                    {/* Card 2: Taxonomy description of the predicted genre (Eugenio 1996 / Andres 1985) */}
                     <div style={{ background: '#18181b', border: '1px solid #27272a', borderRadius: '6px', padding: '16px' }}>
                       <div style={{ fontSize: '11px', fontWeight: 800, color: '#38bdf8', letterSpacing: '0.04em', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <span>📜</span>
@@ -1556,7 +1556,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                           ? <>No genre was assigned: no score reached the minimum, so the entry goes to a human reviewer. Highest score: <strong>{serverResult.scoreCard.top ? genreTitle(serverResult.scoreCard.top.genre) : '—'}</strong>.</>
                           : <>{t('rat_card2_prefix')} <strong>{serverResult?.explanation?.evidence?.genreLabel || genreTitle(classificationResult.genre.value)}</strong> {t('rat_card2_suffix')}</>}
                       </p>
-                      {/* Genre definition from the database (Eugenio 1993), not text written in code */}
+                      {/* Genre definition from the database (Eugenio 1996), not text written in code */}
                       {serverResult?.explanation?.evidence?.definition && (
                         <div style={{ fontSize: '10.5px', color: '#94a3b8', lineHeight: 1.4 }}>
                           {serverResult.explanation.evidence.definition}
@@ -1702,7 +1702,7 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                                 {(classificationResult.algorithmicBreakdown.scoreBreakdown.ruleConfidence * 100).toFixed(1)}%
                               </div>
                               <div style={{ fontSize: '10.5px', color: '#a1a1aa', marginTop: '3px' }}>
-                                Eugenio (1993) rules + Levenshtein fuzzy match
+                                Eugenio (1996) rules + Levenshtein fuzzy match
                               </div>
                             </div>
                           </div>

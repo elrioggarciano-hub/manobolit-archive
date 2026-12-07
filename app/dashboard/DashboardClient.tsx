@@ -158,7 +158,7 @@ export default function DashboardClient({
   // classification → content → provenance → location → media → internal
   // reference last), rather than the raw camelCase field names.
   const EXPORT_HEADERS = [
-    'No.', 'Title', 'Manobo Title', 'English Title', 'Type', 'Genre (Eugenio 1993)',
+    'No.', 'Title', 'Manobo Title', 'English Title', 'Type', 'Genre (Eugenio 1996)',
     'Themes (Andres 1985)', 'Cultural Elements',
     'Transcription (Manobo)', 'Translation (English)', 'Translation (Bisaya/Cebuano)',
     'Source', 'Year Collected', 'Narrator',
@@ -213,7 +213,7 @@ export default function DashboardClient({
     const payload = {
       dataset: 'ManoboLit Archive — Agusan Manobo Oral Literature and Folk Songs',
       exportedAt: new Date().toISOString(),
-      taxonomies: { genre: 'Eugenio (1993)', themes: 'Andres (1985)' },
+      taxonomies: { genre: 'Eugenio (1996)', themes: 'Andres (1985)' },
       count: exportRecords.length,
       records: exportRecords.map((r, i) => ({
         no: i + 1,
@@ -484,7 +484,7 @@ export default function DashboardClient({
                     Genre Distribution
                   </h3>
                   <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 500 }}>
-                    According to Eugenio (1993) Classification
+                    According to Eugenio (1996) Classification
                   </span>
                 </div>
 

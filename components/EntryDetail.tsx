@@ -55,8 +55,8 @@ interface Entry {
 
 const SOURCE_LABELS: Record<string, string> = {
   // Used for models trained in Colab and for models retrained in the system with the same procedure.
-  RULES_PLUS_COLAB_MODEL: 'the rule-based engine (Eugenio 1993 / Andres 1985) combined with the machine-learning model trained on the verified entries',
-  RULES_PLUS_LEARNED_ENSEMBLE: 'the rule-based engine (Eugenio 1993 / Andres 1985) combined with the in-app learned models',
+  RULES_PLUS_COLAB_MODEL: 'the rule-based engine (Eugenio 1996 / Andres 1985) combined with the machine-learning model trained on the verified entries',
+  RULES_PLUS_LEARNED_ENSEMBLE: 'the rule-based engine (Eugenio 1996 / Andres 1985) combined with the in-app learned models',
   COLAB_TRAINED_MODEL: 'the machine-learning model trained in Google Colab on human-verified entries',
   TS_LEARNED_ENSEMBLE: 'the in-app learned ensemble (Naive Bayes, TF-IDF, character n-grams, k-NN)',
   TYPESCRIPT_HYBRID_ENGINE: 'the in-app learned ensemble (Naive Bayes, TF-IDF, character n-grams, k-NN)',

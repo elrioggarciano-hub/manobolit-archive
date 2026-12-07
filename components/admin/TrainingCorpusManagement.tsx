@@ -272,7 +272,7 @@ export default function TrainingCorpusManagement() {
             </div>
             <div>
               <label style={label}>Citation</label>
-              <input style={input} value={form.citation} placeholder="e.g. Eugenio (1993)" onChange={e => setForm({ ...form, citation: e.target.value })} />
+              <input style={input} value={form.citation} placeholder="e.g. Eugenio (1996)" onChange={e => setForm({ ...form, citation: e.target.value })} />
             </div>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>

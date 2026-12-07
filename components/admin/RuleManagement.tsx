@@ -39,7 +39,7 @@ interface Form {
 }
 
 const TYPES: { id: Rule['type']; label: string; framework: string }[] = [
-  { id: 'GENRE', label: 'Genre rules', framework: 'Eugenio (1993)' },
+  { id: 'GENRE', label: 'Genre rules', framework: 'Eugenio (1996)' },
   { id: 'THEME', label: 'Theme rules', framework: 'Andres (1985)' },
   { id: 'LOCATION', label: 'Location rules', framework: 'Recorded provenance' },
 ]
@@ -162,7 +162,7 @@ export default function RuleManagement() {
         <div style={{ maxWidth: '700px' }}>
           <h2 style={{ margin: 0, fontSize: '18px', color: 'var(--text-primary)' }}>Classification Rules</h2>
           <p style={{ margin: '6px 0 0', fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-            The rule base of the rule-based classifier (genre rules after Eugenio 1993, theme rules after Andres 1985), stored in
+            The rule base of the rule-based classifier (genre rules after Eugenio 1996, theme rules after Andres 1985), stored in
             the database. Rule scores are combined with machine-learned probabilities, and new rule terms are discovered from verified entries for your approval.
           </p>
         </div>

@@ -250,6 +250,7 @@ async function main() {
   console.log(`  local side: model ${model?.artifact.version ?? 'none'}, lexicon ${base.origin}, rules ${core.rules.origin}`)
   const activeModels = { ...core, dialectVariants: dialectVariantGroups(base) }
   const entries = await retry(() => prisma.literatureEntry.findMany({ where: { reviewStatus: 'VERIFIED' }, orderBy: [{ type: 'asc' }, { sourceOrder: 'asc' }, { title: 'asc' }] }))
+  let noRuleCount = 0
   let ok200 = 0, arith = 0, decisionOk = 0, mlParity = 0, ruleParity = 0, versionOk = 0, locOk = 0, themeOk = 0, ownTheme = 0, themesTotal = 0
   let maxMl = 0, maxRule = 0, savedSame = 0
   const savedDiffs: string[] = []
@@ -261,7 +262,11 @@ async function main() {
     if (res.status !== 200) continue
     ok200++
     const r = res.json.result, sc = r.scoreCard
-    if (sc.rows.every((x: any) => Math.abs(x.final - (w * x.ruleScore + (1 - w) * x.mlScore)) < 0.002)) arith++
+    // Formula 7 with λ(d): w = 0.5 when a genre rule matched, 0 when none did (flag NO_RULE_EVIDENCE; since 2026-12-07)
+    const noRule = (sc.flags || []).includes('NO_RULE_EVIDENCE')
+    const we = noRule ? 0 : w
+    if (noRule) noRuleCount++
+    if (sc.weights?.rule === we && sc.rows.every((x: any) => Math.abs(x.final - (we * x.ruleScore + (1 - we) * x.mlScore)) < 0.002)) arith++
     const top = sc.rows[0]
     const wc = words(text).length
     const expectAbstain = !top || top.final < tau || wc < DECISION_CONFIG.minWords
@@ -296,7 +301,7 @@ async function main() {
   }
   const n = entries.length
   check('C1', 'Classification API answers for every verified entry', ok200 === n, `${ok200}/${n} HTTP 200`)
-  check('C2', 'Final score = w × rule score + (1 − w) × ML score in every row', arith === n, `${arith}/${n} entries; w = ${w}`)
+  check('C2', 'Final score = w × rule score + (1 − w) × ML score in every row (w = 0 when no genre rule matched)', arith === n, `${arith}/${n} entries; w = ${w}, or 0 for the ${noRuleCount} entries with no rule evidence; weight shown on the page equals the weight used`)
   check('C3', 'Decision and abstention follow the rule (top final ≥ τ and ≥ minimum words, else Unclassified)', decisionOk === n, `${decisionOk}/${n}; τ = ${tau}, minimum ${DECISION_CONFIG.minWords} words`)
   check('C4', 'ML scores equal the active trained model run locally on the same input', !!model && mlParity === n, model ? `${mlParity}/${n}; largest difference ${maxMl.toFixed(4)} (scores are rounded to 3 decimals); model ${model.artifact.version}` : 'no active model')
   check('C5', 'Response names the model version that produced the ML scores', versionOk === n, `${versionOk}/${n}`)

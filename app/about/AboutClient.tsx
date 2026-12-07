@@ -178,7 +178,7 @@ export default function AboutClient() {
                       <rect x="14" y="14" width="6" height="6" stroke="#f1b80d" fill="none" />
                     </svg>
                   ),
-                  label: 'Eugenio (1993)',
+                  label: 'Eugenio (1996)',
                   desc: 'Philippine Folk Literature classification system.',
                 },
                 {

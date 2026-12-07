@@ -13,7 +13,7 @@ export interface ExplanationEvidence {
   genreLabel: string // e.g. "Riddle (Tigmo)"
   confidence: number // 0..1
   runnerUp?: { genre: string; label: string; confidence: number }
-  definition?: string // genre definition (Eugenio 1993) from the database
+  definition?: string // genre definition (Eugenio 1996) from the database
   ruleName?: string
   ruleTerms: string[] // rule keywords / phrases that matched in the text
   learnedWords: string[] // words the learned model weighted most for this genre
@@ -45,20 +45,20 @@ export function templateExplanation(ev: ExplanationEvidence, lang: ExplainLang =
   const parts: string[] = []
   if (fil) {
     const paraan = ev.usesTrainedModel
-      ? 'mga tuntunin nina Eugenio (1993) at Andres (1985) na pinagsama sa machine-learning model na sinanay sa mga beripikadong entry'
-      : 'mga tuntunin nina Eugenio (1993) at Andres (1985) na pinagsama sa mga natutunang model'
+      ? 'mga tuntunin nina Eugenio (1996) at Andres (1985) na pinagsama sa machine-learning model na sinanay sa mga beripikadong entry'
+      : 'mga tuntunin nina Eugenio (1996) at Andres (1985) na pinagsama sa mga natutunang model'
     parts.push(`Inuri ito bilang ${ev.genreLabel} na may ${pct(ev.confidence)} katiyakan, gamit ang ${paraan}.`)
     if (ev.ruleTerms.length) parts.push(`Tumugma sa ${ev.ruleName || 'tuntunin para sa anyong ito'} ang ${quote(ev.ruleTerms.slice(0, 4))}.`)
     if (ev.learnedWords.length) parts.push(`Natutunan ng machine-learning model mula sa mga beripikadong entry na karaniwang hudyat ng anyong ito ang ${quote(ev.learnedWords.slice(0, 4))}.`)
     if (ev.similarEntries.length) parts.push(`Kahawig ito ng mga beripikadong entry na ${quote(ev.similarEntries.slice(0, 2).map(e => e.title))}, na may parehong anyo.`)
-    if (ev.definition) parts.push(`Ayon kay Eugenio (1993): ${ev.definition}`)
+    if (ev.definition) parts.push(`Ayon kay Eugenio (1996): ${ev.definition}`)
     if (ev.runnerUp) parts.push(`Pangalawa ang ${ev.runnerUp.label} (${pct(ev.runnerUp.confidence)}).`)
   } else {
     parts.push(`Classified as ${ev.genreLabel} with ${pct(ev.confidence)} confidence, using ${ev.method}.`)
     if (ev.ruleTerms.length) parts.push(`The ${ev.ruleName || 'rule for this genre'} matched ${quote(ev.ruleTerms.slice(0, 4))}.`)
     if (ev.learnedWords.length) parts.push(`The machine-learning model learned from verified entries that ${quote(ev.learnedWords.slice(0, 4))} typically signal this genre.`)
     if (ev.similarEntries.length) parts.push(`It resembles the verified entries ${quote(ev.similarEntries.slice(0, 2).map(e => e.title))}, which have the same genre.`)
-    if (ev.definition) parts.push(`Eugenio (1993) describes this genre as: ${ev.definition}`)
+    if (ev.definition) parts.push(`Eugenio (1996) describes this genre as: ${ev.definition}`)
     if (ev.runnerUp) parts.push(`The next most likely genre was ${ev.runnerUp.label} (${pct(ev.runnerUp.confidence)}).`)
   }
   if (ev.themes.length) parts.push(fil ? `Mga tema: ${ev.themes.map(pretty).join(', ')}.` : `Themes: ${ev.themes.map(pretty).join(', ')}.`)

@@ -1,0 +1,258 @@
+ManoboLit Archive
+EXPLORER
+CLASSIFICATION
+TRANSLATOR
+DASHBOARD
+ABOUT
+USER MANUAL
+EN
+METHODOLOGY & FRAMEWORKS
+Classification Rules & Taxonomy
+
+Hierarchical taxonomy framework based on Damiana Eugenio (1996) Folk Literature and T. D. Andres (1985) Filipino Values.
+
+Eugenio (1996) Taxonomy
+
+Damiana L. Eugenio’s Philippine Folk Literature (1996) provides the foundational structural taxonomy for classifying oral traditions across the archipelago.
+
+Myths
+EUG-01
+
+Narratives concerning the origins of the world, gods, and religious beliefs.
+
+CREATION
+DEITY
+CELESTIAL
+Epics
+EUG-04
+
+Long narrative poems centered on a hero's exploits and supernatural journeys.
+
+HERO
+QUEST
+ANCESTORS
+Folktales
+EUG-03
+
+Fictional narratives involving common folk, animals, or magical elements.
+
+ANIMAL
+TRICKSTER
+FABLE
+Gnomics (Proverbs & Riddles)
+EUG-05
+
+Short, pithy statements or metaphorical questions expressing cultural wisdom.
+
+METAPHOR
+WIT
+ADVICE
+Andres (1985) Thematic Grid
+
+Derived from the Agusan Manobo Bible Corpus, Thomas Andres identified 12 specific thematic clusters that define the Manobo cognitive and cultural universe.
+
+01: Creation Myths
+
+The shaping of the earth, the first humans, and the separation of sky and soil.
+
+02: Heroic Deeds
+
+Historical and mythic battles, defense of territory, and tests of strength.
+
+03: Courtship & Marriage
+
+Complex rituals of marriage negotiation, dowry, and romantic pursuit.
+
+04: Sickness & Healing
+
+The relationship between human spiritual health and the unseen spirits.
+
+05: Farming Cycles
+
+Agricultural rites, planting seasons, and the importance of rice (Oma).
+
+06: Displacement & Land
+
+Narratives of migration, loss of land, and the seeking of ancestral homes.
+
+MACHINE-LEARNED GENRE CLASSIFICATION
+Intelligent Classifier (Hybrid AI)
+Automated Literature Classification
+
+The system combines a trained machine-learning model (TF-IDF features with Logistic Regression) with expert rules based on Eugenio (1996) to suggest the Genre, Key Themes, and Geographic Provenance of Manobo oral literature and folk songs. Every suggestion shows its scores and evidence, and only a human reviewer confirms it.
+
+Step 1: Select Literature
+CHOOSE STORY OR SONG
+FILTER BY GENRE
+All Genres
+Riddle (Tigmo)
+Folktale (Sugilanon)
+Folk Song (Lyrical Tradition)
+Proverb (Panultihon)
+SELECT FROM ARCHIVE
+-- Custom / Own Text --
+Anino (Shadow)
+Batong (Beans)
+Damgo (Dream)
+Diwata duun tu wuhig (The Fairy of the Stream)
+Gitanom na tabako (Planted Tobacco)
+Ka nilugdang iyan on usab paibabow
+Kadikiluman
+Kahayag (Light)
+Kan isda diya tu sapa (The Fish in the Stream)
+Kapoit to Kanak Kahimtang
+Kasaysayan tu Katribuhan
+Lubi (Coconut)
+Opaw on tu Kabubunganan
+Panultihon (Attitude matters most)
+Panultihon (Change your life)
+Panultihon (Life is hard)
+Panultihon (Peace and cure loneliness)
+Panultihon (Trust slowly)
+Tagbanwa tu Batasan (The Fairy of Misfortune)
+Tubo (Sugar Cane)
+Uling (Charcoal)
+Yumad diya tu bubungan (The Mountain Native)
+MANOBO TEXT (TYPE OR PASTE)
+English and Bisaya (Cebuano) are translated automatically below the diagram.
+⚡
+Analyze & Classify
+→
+Step 2: Rule-Based Analysis (Eugenio & Andres)
+RULE SCORES · COMBINED WITH MACHINE LEARNING (WEIGHTS IN THE SCORE CARD)
+Folktale Detection
+Song Detection
+Proverb Detection
+Riddle Detection
+→
+→
+LITERARY GENRE
+Proverb (Panultihon)
+36%
+RULES_PLUS_COLAB_MODEL (auto-20261207-121006)
+Machine prediction · not reviewed by a human
+🧠
+WHY THIS GENRE? · EXPLAINABLE AI
+This Agusan Manobo oral literature piece is classified as a Proverb (Panultihon) with a confidence of 36% using a rule-based classification combined with a machine-learning model trained on verified entries. Proverb (Panultihon) is defined as succinct traditional maxims and didactic expressions embodying communal philosophy, ethical conduct, moral integrity, patience, and ancestral wisdom. The decision is supported by the specific learned words "di", "paka", "di", and "paka" alongside the detected themes of courage and resilience, nature and environment, supernatural beings, and the spirit world.
+Written by AI
+MODERATE SCORE
+↓ Full report: scores, evidence, words, recording
+→
+KEY THEME
+Courage And Resilience
+71%
+HIGH SCORE (NOT A CONFIRMATION)
+→
+GEOGRAPHIC ORIGIN
+Location Not Identified
+NOT IDENTIFIED
+RECORDING (OPTIONAL) — TRANSCRIBE BY EAR INTO STEP 1
+Choose a recording…
+The file is played on this computer only; it is not uploaded or stored. No speech recogniser for Agusan Manobo is available, so type what you hear.
+AUTOMATIC TRANSLATION OF THE MANOBO TEXT
+ENGLISH · AUTOMATIC (LEXICON)
+Anoy man to karabaw nu four to kubong di paka hidjas.
+3/11 words translated (27%) · Low — phrases 0, lexicon 3, affix + root 0
+Not in the lexicon: Anoy, man, karabaw, nu, kubong, di, paka, hidjas
+Fewer than half of the words were found; treat the output as a rough gloss. Word-level glosses are not checked for grammar or meaning in context.
+ENGLISH USED FOR CLASSIFICATION (EDITED BY YOU)
+Use the automatic translation again
+The last classification used your edited English translation.
+BISAYA (CEBUANO) · AUTOMATIC (LEXICON)
+Anoy man sa karabaw nu upat sa kubong di paka hidjas.
+3/11 words translated (27%) · Low — phrases 0, lexicon 3, affix + root 0
+Not in the lexicon: Anoy, man, karabaw, nu, kubong, di, paka, hidjas
+Fewer than half of the words were found; treat the output as a rough gloss. Word-level glosses are not checked for grammar or meaning in context.
+Shown for reference. The classifier reads the Manobo text and the English translation only.
+Classification report
+Text entered on this page
+Summary
+Score card & evidence
+Words & translation
+Recording
+PREDICTED GENRE
+Proverb (Panultihon)
+ABSTENTION STATUS
+Answered
+The final score reached the minimum of 35.0%.
+SCORES FOR PROVERB (PANULTIHON)
+Rule-based score
+25.0%
+ML model score
+36.2%
+Final combined score
+36.2%
+final = 0 × rule score + 1 × ML score (no genre rule matched, so the rule weight 0.5 is set to 0); answer = highest final score, if it is at least 0.35. The final score is used as the confidence; it is not a calibrated probability.
+MODEL
+auto-20261207-121006
+Trained model (TF-IDF + Logistic Regression) · rule profile: framework-only
+Machine prediction, not reviewed by a human.
+PREDICTED THEMES
+Courage And Resilience score 71.4%
+Nature And Environment score 71.4%
+Supernatural Beings score 37.3%
+Spirit World score 37.3%
+Why: Score card & evidence tab.
+IDENTIFIED LOCATION
+Location Not Identified
+Not identified. No gazetteer place is named in the text, no location is recorded, and the source does not name one.
+FINAL SCORE PER GENRE
+Proverb (Panultihon)
+36.2%
+Folk Song (Lyrical Tradition)
+28.2%
+Folktale (Sugilanon)
+20.7%
+Riddle (Tigmo)
+14.9%
+0 × rule score
+1 × ML score
+minimum to answer (35.0%)
+Scale 0–100%. Exact values: Score card tab.
+💡
+Classification Rationale (Why Was This Classified?)
+Intelligent analysis based on indigenous vocabulary, textual markers, and folkloric rules
+Rule-Based + Machine Learning
+🌿
+1. TEXTUAL EVIDENCE
+
+Words in the text that support the classification (matched rule terms and words the model learned):
+
+“di”
+“paka”
+📜
+2. CLASSIFICATION RULE
+
+Classified as Proverb (Panultihon) according to the folkloric taxonomies of Eugenio (1996) and Andres (1985).
+
+Succinct traditional maxims and didactic expressions embodying communal philosophy, ethical conduct, moral integrity, patience, and ancestral wisdom.
+🗣️
+3. DIALECT AND SPELLING TOLERANCE
+
+Recognizes the different spellings used by narrators in Agusan del Sur:
+
+✓ Standard Agusan Manobo spelling is used in this text; no variants needed.
+ManoboLit Archive
+
+A digital sanctuary for the oral traditions of the Agusan Manobo people. Powered by scholarly research and cultural reverence.
+
+NAVIGATION
+Archive Explorer
+Taxonomy Rules
+About Archive
+User Manual & Guide
+Cultural Ethics
+SELECT LANGUAGE
+English (EN)
+✓
+Bisaya (CEB)
+Agusan Manobo (MSM)
+CONTACT
+preservation@manobolit.org
+Agusan del Sur, Philippines
+© 2026 ManoboLit Archive. All rights reserved.
+Privacy Policy
+Terms of Service
+Ethical Access Policy
+🎵
+Select a folk song or oral literature piece to listen to the singer.

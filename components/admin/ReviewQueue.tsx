@@ -497,7 +497,7 @@ export default function ReviewQueue() {
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                         <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-primary)' }}>
-                          Select Proper Eugenio (1993) Genre:
+                          Select Proper Eugenio (1996) Genre:
                         </label>
                         <select
                           value={correctingGenre}
@@ -605,7 +605,7 @@ export default function ReviewQueue() {
                 📖 Category Taxonomies
               </h3>
               <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--text-secondary)' }}>
-                Official Eugenio (1993) definitions to guide objective human verification without relying solely on keywords.
+                Official Eugenio (1996) definitions to guide objective human verification without relying solely on keywords.
               </p>
             </div>
 

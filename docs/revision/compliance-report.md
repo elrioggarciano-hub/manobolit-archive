@@ -12,7 +12,7 @@
 
 **Date of this report:** December 7, 2026 (updated after the hold-out test and the revision of the model on the same day)
 
-**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v5 (tracked and clean versions, 142 pages). Page numbers in this report refer to the clean version.
+**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v6 (tracked and clean versions, 144 pages). Page numbers in this report refer to the clean version.
 
 ## Purpose
 
@@ -62,17 +62,18 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 5. The model was then revised: it also reads three form features of a text (length, whether an answer line is recorded, whether it has a question mark), and when no genre rule matches a text, the model score alone is used. Run again, the model alone was correct on 4 of 5, and the deployed engine answered 4 and was correct on 3 (the folk song was not answered; the riddle was called a proverb). The test was saved in the system (December 7, 2026).
 6. Under the stricter evaluation on the 22 entries, the revised engine classified 19 of 22 correctly (86.4%; 90.5% of the entries it answered), the trained model alone 90.9%, and the rules alone 50.0%. Before the revision, the figures were 59.1%, 72.7%, and 50.0%.
 7. A text from outside oral literature (a verse of the Agusan Manobo Bible) was passed through the whole pipeline. Before the revision it was marked Unclassified; the revised engine gives it Proverb with a final score of 0.364. This is reported as a limitation.
+8. One of the five pieces (the proverb on the carabao) was entered on the Classification page as new text and classified without being saved: Proverb, rule score 25.0%, model score 36.2%, final score 36.2%, with the rule weight shown as 0 because no genre rule matched (Figure 17b; December 7, 2026).
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History.
-- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 8–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 44–47, 69–72); Chapter 4, Tables 9 to 9d (pp. 115–120); Chapter 5, Finding 7 and Recommendation 10 (pp. 129, 138).
+- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 8–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 44–47, 69–72); Chapter 4, Tables 9 to 9d and Figure 17b (pp. 115–122); Chapter 5, Finding 7 and Recommendation 10 (pp. 131, 140).
 
 **Status:** Partly complied. A separate test was carried out, but on five published pieces only.
 
 **Remaining:**
 - The hold-out test is small (one piece changes the accuracy by 20 percentage points), and the second run is not blind, because the model was revised after the first run. A blind test on new pieces whose genres are assigned by an expert is still needed.
 - The answers of the revised engine have final scores close to the threshold (0.350 to 0.368), and a Bible verse also receives a genre, so every result still needs the review of an administrator.
-- The classification of a new uploaded entry will be shown together with the demonstration of item 13.
+- Figure 17b shows a new piece classified on the Classification page; an entry uploaded with a new recording and then classified will be shown with the demonstration of item 13.
 
 ### Item 2. Contribution of the rules and the model
 
@@ -157,7 +158,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Where to see it:**
 - System: the Manobo Translator; the translations suggested in the New Entry form and on the Classification page.
-- Manuscript: Chapter 3, Translation (Formula 12a, pp. 50–53); Chapter 4, Figure 18 and Table 9e (pp. 102, 121).
+- Manuscript: Chapter 3, Translation (Formula 12a, pp. 50–53); Chapter 4, Figure 18 and Table 9e (pp. 102, 123).
 
 **Status:** Partly complied. The confidence is recomputed and the untranslated words are identified; coverage itself has not increased.
 
@@ -196,7 +197,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Where to see it:**
 - System: Admin Panel › Vocabulary Review.
-- Manuscript: Chapter 3, Vocabulary Extraction and Review (p. 53); Chapter 4, Figure 18a and Table 9f (pp. 103, 122).
+- Manuscript: Chapter 3, Vocabulary Extraction and Review (p. 53); Chapter 4, Figure 18a and Table 9f (pp. 103, 123).
 
 **Status:** Partly complied. The extraction is done; the lexicon has not yet grown.
 
@@ -410,7 +411,7 @@ The two items that need improvement are these:
 - after logout, a copy of the session token made before logout remains valid until it expires;
 - a word with several stored meanings is always translated with its first meaning.
 
-Both are listed as recommendations in Chapter 5. The decision-layer and trainer tests were run again after the revision of the model on December 7, 2026; the request tests are those of December 6, 2026 and will be run again before final submission.
+Both are listed as recommendations in Chapter 5. The decision-layer and trainer tests were run again after the revision of the model on December 7, 2026. The request tests were also run again on December 7, 2026, against the revised system (evidence/final-20261207/test-api.txt): 43 passed, 2 need improvement (the same two), 0 failed, and no row in the database changed. For that run, the check of the final-score formula was updated to the revised rule, in which the rule weight is 0 when no genre rule matches (4 of the 22 entries); the earlier check assumed a weight of 0.5 in every case.
 
 ## Certification
 

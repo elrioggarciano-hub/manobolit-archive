@@ -1,0 +1,22 @@
+Score card
+  PASS S1 final = w·rule + (1−w)·ML for every genre; rows sorted; contributions add up
+  PASS S2 top below τ → UNCLASSIFIED with reason BELOW_THRESHOLD
+  PASS S3 fewer words than minWords → TOO_LITTLE_TEXT even with a high score
+  PASS S4 τ = 0 never abstains on score; formula states the weights
+  PASS S5 no genre rule matched → rule weight 0, the ML score decides with the same τ; stated in the formula
+(w, τ) selection
+  PASS N1 blend/decide arithmetic
+  PASS N2 w maximises macro-F1; among ties the one closest to 0.5 wins
+  PASS N3 τ minimises (errors + c·abstentions)/n; ties → smaller τ
+Metrics
+  PASS M1 accuracy, macro and weighted P/R/F1, abstention counted as an error
+Location priority (real gazetteer seed: Tudela, Santa Maria, San Andres)
+  PASS L1 a place named in the text wins over recorded metadata, and says so
+  PASS L2 lower-case or partial names are not place mentions ("maria", "dam")
+  PASS L3 no mention, no metadata → source citation, else "Location Not Identified"
+  PASS L4 a name shared by two places is ambiguous → not used
+Highlighting
+  PASS H1 offsets point at the term as written; phrase beats the keyword inside it; missing terms reported
+  PASS H2 word boundaries: "sing" does not highlight inside "crossing"
+
+15 tests passed

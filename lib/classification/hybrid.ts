@@ -3,7 +3,7 @@
 // 2. Character N-Gram TF-IDF Centroid Model (3-5-grams per word with boundary markers)
 // 3. Statistical Information Retrieval: Word-Level TF-IDF Vector Space Model (VSM)
 // 4. Dialect-Aware Orthographic Matching: Levenshtein + Dice Variants
-// 5. Domain Rules: Eugenio (1993) & Andres (1985) Taxonomies
+// 5. Domain Rules: Eugenio (1996) & Andres (1985) Taxonomies
 
 import { classifyWithVSM, VSMResult, FeatureWeight, TfidfModel } from './tfidf'
 import { findOrthographicDialectMatches, FuzzyMatchResult, DialectVariant } from './fuzzy'
