@@ -54,7 +54,8 @@ interface Entry {
 }
 
 const SOURCE_LABELS: Record<string, string> = {
-  RULES_PLUS_COLAB_MODEL: 'the rule-based engine (Eugenio 1993 / Andres 1985) combined with the machine-learning model trained in Google Colab',
+  // Used for models trained in Colab and for models retrained in the system with the same procedure.
+  RULES_PLUS_COLAB_MODEL: 'the rule-based engine (Eugenio 1993 / Andres 1985) combined with the machine-learning model trained on the verified entries',
   RULES_PLUS_LEARNED_ENSEMBLE: 'the rule-based engine (Eugenio 1993 / Andres 1985) combined with the in-app learned models',
   COLAB_TRAINED_MODEL: 'the machine-learning model trained in Google Colab on human-verified entries',
   TS_LEARNED_ENSEMBLE: 'the in-app learned ensemble (Naive Bayes, TF-IDF, character n-grams, k-NN)',
@@ -80,9 +81,17 @@ const getAnalysisText = (entry: Entry, latest?: Classification) => {
     latest.classifiedGenre === 'UNCLASSIFIED'
       ? `${source.charAt(0).toUpperCase() + source.slice(1)} was not confident enough to assign a genre, so the entry was sent for human review.`
       : `Predicted as ${pretty(latest.classifiedGenre)} by ${source}${latest.modelVersion ? ` (version ${latest.modelVersion})` : ''}, with a final score of ${pct}%.`
-  const top = latest.scoreCard?.rows.find(r => r.genre === latest.classifiedGenre)
-  if (top && latest.scoreCard) {
-    text += ` Final score = ${latest.scoreCard.weights.rule} × rule score (${Math.round(top.ruleScore * 100)}%) + ${latest.scoreCard.weights.ml} × machine-learning score (${Math.round(top.mlScore * 100)}%).`
+  const sc = latest.scoreCard
+  if (sc) {
+    const assigned = sc.rows.find(r => r.genre === latest.classifiedGenre)
+    // When the engine abstains, explain the genre with the highest final score and why it was not enough.
+    const best = assigned || [...sc.rows].sort((a, b) => b.final - a.final)[0]
+    if (best) {
+      const formula = `${sc.weights.rule} × rule score (${Math.round(best.ruleScore * 100)}%) + ${sc.weights.ml} × machine-learning score (${Math.round(best.mlScore * 100)}%)`
+      text += assigned
+        ? ` Final score = ${formula}.`
+        : ` Highest final score: ${pretty(best.genre)}, ${formula} = ${Math.round(best.final * 100)}%${best.final < sc.threshold ? `, below the minimum of ${Math.round(sc.threshold * 100)}%` : ''}.`
+    }
   }
   if (alternatives.length) text += ` Next highest: ${alternatives.join(', ')}.`
   text += ' The final score is a blend of the two, not a probability of being correct.'
