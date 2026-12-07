@@ -2,7 +2,7 @@
 // (data/lexicon.json). Run: npm run test:translation
 import assert from 'assert'
 import lexiconData from '../../data/lexicon.json'
-import { buildLexicon, LexiconRow } from '../../lib/translation/lexicon'
+import { buildLexicon, LexiconRow, EMPTY_LEXICON } from '../../lib/translation/lexicon'
 import { translateText } from '../../lib/translation/fallback'
 import { normalizeToken } from '../../lib/text/normalize'
 import { runTranslationPipeline, cleanPhraseSide } from '../../lib/translation/pipeline'
@@ -86,6 +86,20 @@ ok('T8 a stored riddle answer ("Answer: …") is not output, and the English sid
   const back = runTranslationPipeline('xtest is white xtest', { phrases: phrases.map(p => ({ ...p, source: p.target, target: p.source })), lookupWord: () => null })
   assert.strictEqual(back.coverage.matchedPhraseCount, 1)
   assert.strictEqual(cleanPhraseSide('Tubag: x'), '')
+})
+
+ok('L1 each buildLexicon has its own lists (no rows carried over from an earlier build)', () => {
+  const count = (k: string) => data.entries.filter(e => e.kind === k).length
+  const again = buildLexicon(data.entries, data.groupOrder, 'database') // second build, as after a cache refresh
+  for (const l of [lex, again]) {
+    assert.strictEqual(l.words.length, count('WORD'))
+    assert.strictEqual(l.webonary.length, count('WEBONARY'))
+    assert.strictEqual(l.phrases.length, count('PHRASE'))
+    assert.strictEqual(l.prefixes.length, count('PREFIX'))
+    assert.strictEqual(l.suffixes.length, count('SUFFIX'))
+  }
+  assert.notStrictEqual(lex.words, again.words)
+  assert.strictEqual(EMPTY_LEXICON.words.length + EMPTY_LEXICON.webonary.length + EMPTY_LEXICON.phrases.length, 0)
 })
 
 console.log(`${passed} translation tests passed`)

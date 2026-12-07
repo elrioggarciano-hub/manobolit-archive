@@ -86,7 +86,12 @@ const s = (v: string | null | undefined) => (v ?? '').toString()
 /** Builds lookup structures from lexicon rows (active rows only, in sortOrder). */
 export function buildLexicon(rows: LexiconRow[], groupOrder: string[] = [], origin: Lexicon['origin'] = 'database'): Lexicon {
   const active = rows.filter(r => r.isActive !== false).sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-  const lex: Lexicon = { ...EMPTY_LEXICON, dialectVariants: {}, origin }
+  // New arrays for every build. A spread of EMPTY_LEXICON would share its arrays, so every lexicon built in
+  // the same process (the bundled fallback at start-up, then each database reload) appended to one list:
+  // the live lexicon showed each row twice and grew by another copy at every cache refresh.
+  const lex: Lexicon = {
+    phrases: [], words: [], webonary: [], dialectVariants: {}, prefixes: [], suffixes: [], groupOrder: [], origin,
+  }
 
   for (const r of active) {
     switch (r.kind) {
