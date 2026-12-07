@@ -11,7 +11,7 @@
   ],
   "pages": [
    "Ch. 1: pp. 4, 8–9",
-   "Ch. 3: pp. 44–46, 69–72",
+   "Ch. 3: pp. 44–47, 69–72",
    "Ch. 4: pp. 115–120 (Tables 9–9d)",
    "Ch. 5: pp. 129, 132, 138"
   ],
@@ -27,7 +27,7 @@
    "The same decision is used on the Classification page, when an entry is saved, on the entry page, and in the Review Queue."
   ],
   "pages": [
-   "Ch. 3: pp. 41–47 (Formulas 1–8)",
+   "Ch. 3: pp. 41–48 (Formulas 1–8)",
    "Ch. 4: pp. 92–101 (Figures 14–17a)"
   ],
   "status": "Complied"
@@ -41,7 +41,8 @@
    "Detected keywords are highlighted in the Manobo text and the translation of every result.",
    "Table A (Chapter 2) gives, for each genre, its defining features from the source studies with page numbers (Catipay and Curato, 2024; Maravilla, 2024) and the markers the system uses: the form of the text, read by the model, and genre terms.",
    "All keywords are kept in a keyword repository (Admin › Classification Rules) with genre, language, provenance, and a field for the literature citation.",
-   "Check of the list: 342 of the 444 genre terms occur in none of the 22 texts; 42 occur only in entries of their own genre."
+   "Check of the list: 342 of the 444 genre terms occur in none of the 22 texts; 42 occur only in entries of their own genre.",
+   "Recorded December 7, 2026: source and page for 15 genre terms that match Table A; 94 terms marked as discovered from the verified entries (audit log; earlier values saved)."
   ],
   "pages": [
    "Ch. 2: pp. 17–19 (Table A)",
@@ -49,7 +50,7 @@
    "Ch. 4: p. 98",
    "Ch. 5: p. 139"
   ],
-  "status": "Partly complied. Highlighting and Table A done; the source and page of each term are still to be entered in the keyword repository."
+  "status": "Partly complied. Highlighting and Table A done; 109 of 444 genre terms have a recorded origin (15 cited, 94 from entries); 335 genre terms and the 460 theme terms still to be traced."
  },
  {
   "no": 4,
@@ -76,7 +77,7 @@
    "Phrases are matched before single words."
   ],
   "pages": [
-   "Ch. 3: pp. 50–52",
+   "Ch. 3: pp. 50–53",
    "Ch. 4: pp. 102, 121 (Table 9e)",
    "Ch. 5: pp. 131, 139"
   ],
@@ -108,7 +109,7 @@
   ],
   "pages": [
    "Ch. 2: p. 27",
-   "Ch. 3: p. 52",
+   "Ch. 3: p. 53",
    "Ch. 4: pp. 103, 122 (Table 9f)",
    "Ch. 5: p. 139"
   ],
@@ -123,7 +124,7 @@
    "When an entry is created or edited, its words are compared with the lexicon; known words (including affixed forms) are skipped, and only unrecorded forms go to the review queue."
   ],
   "pages": [
-   "Ch. 3: pp. 52–54"
+   "Ch. 3: pp. 53–55"
   ],
   "status": "Complied"
  },
@@ -136,7 +137,7 @@
    "A word already in the lexicon or the queue is refused before saving, and the database enforces uniqueness. Possible duplicates (spelling variants, affixed forms, similar spellings, Formula 12b) are shown to the reviewer and never merged automatically."
   ],
   "pages": [
-   "Ch. 3: pp. 52–53"
+   "Ch. 3: pp. 53–54"
   ],
   "status": "Complied"
  },
@@ -205,7 +206,7 @@
    "Every score card shows the formula (final = 0.5 × rule score + 0.5 × model score; model score alone when no genre rule matches), the threshold 0.35, the minimum of three words, and the reason whenever the system abstains (Unclassified)."
   ],
   "pages": [
-   "Ch. 3: pp. 45–47 (Formulas 7–8)",
+   "Ch. 3: pp. 46–48 (Formulas 7–8)",
    "Ch. 4: p. 98"
   ],
   "status": "Complied"

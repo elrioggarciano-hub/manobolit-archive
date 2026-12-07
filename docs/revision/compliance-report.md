@@ -12,7 +12,7 @@
 
 **Date of this report:** December 7, 2026 (updated after the hold-out test and the revision of the model on the same day)
 
-**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v3 (tracked and clean versions, 142 pages). Page numbers in this report refer to the clean version.
+**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v4 (tracked and clean versions, 142 pages). Page numbers in this report refer to the clean version.
 
 ## Purpose
 
@@ -65,7 +65,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History.
-- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 8–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 44–46, 69–72); Chapter 4, Tables 9 to 9d (pp. 115–120); Chapter 5, Finding 7 and Recommendation 10 (pp. 129, 138).
+- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 8–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 44–47, 69–72); Chapter 4, Tables 9 to 9d (pp. 115–120); Chapter 5, Finding 7 and Recommendation 10 (pp. 129, 138).
 
 **Status:** Partly complied. A separate test was carried out, but on five published pieces only.
 
@@ -92,7 +92,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Where to see it:**
 - System: the Classification page (score card); any entry page (final score with its two parts); Admin Panel › Review Queue.
-- Manuscript: Chapter 3, Formulas 5 to 8 (pp. 44–47); Chapter 4, Figures 14, 15, 17, and 17a (pp. 92–101).
+- Manuscript: Chapter 3, Formulas 5 to 8 (pp. 44–48); Chapter 4, Figures 14, 15, 17, and 17a (pp. 92–101).
 
 **Status:** Complied.
 
@@ -109,19 +109,17 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 - Detected keywords are highlighted in the Manobo text and in the translation on every classification result.
 - Table A of Chapter 2 gives, for each genre, its defining features as described in the source studies, with page numbers (Catipay and Curato, 2024; Maravilla, 2024), and the markers the system uses: the form of the text, which the trained model reads, and genre terms. None of the listed genre terms occurs in the 22 archive texts; the table says so.
 - The repository holds 444 genre terms and 460 theme terms. When it was checked against the texts, 342 of the genre terms occurred in none of the 22 texts, which confirms the panel's observation. Another 42 terms occur only in entries of their own genre, which indicates that they were taken from the data rather than the literature.
+- On December 7, 2026, the source and page were entered in the keyword repository for the 15 genre terms whose content words all occur in a description cited in Table A (5 riddle, 6 proverb, and 4 folk song terms; no folktale term). Another 94 terms that occur only in verified entries of their own genre were marked "discovered from verified entries". Each change is in the audit log, and the earlier values were saved (docs/revision/backups/RuleTerm-genre-pre-citations-20261207.json). These records do not change the scores.
 
 **Where to see it:**
 - System: Classification page (highlighted keywords); Admin Panel › Classification Rules (keyword repository).
 - Manuscript: Chapter 2, Eugenio's Taxonomy (Table A); Chapter 3, the Classification Engine; Chapter 5, Recommendation 11.
 
-**Status:** Partly complied. The highlighting and Table A are complied; the source and page of each term are not yet recorded in the keyword repository.
+**Status:** Partly complied. The highlighting and Table A are complied. In the keyword repository, 109 of the 444 genre terms now have a recorded origin (15 with source and page, 94 discovered from the entries); 335 genre terms and the 460 theme terms have none yet.
 
 **Remaining:**
-- record the source and page of every genre keyword in the keyword repository, using Table A of Chapter 2;
-- mark the terms found in the verified entries as such;
-- remove the terms that have neither a literature source nor an occurrence in the texts.
-
-[TO VERIFY: update when the citations are entered.]
+- record the source and page of the remaining genre terms and of the theme terms, from Eugenio (1993) and Andres (1985) if the volumes are available;
+- with the adviser's approval, remove from the production rule profile the terms that have neither a literature source nor an occurrence in the texts.
 
 ### Item 4. Criteria and evidence on the result page
 
@@ -159,7 +157,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Where to see it:**
 - System: the Manobo Translator; the translations suggested in the New Entry form and on the Classification page.
-- Manuscript: Chapter 3, Translation (Formula 12a, pp. 50–52); Chapter 4, Figure 18 and Table 9e (pp. 102, 121).
+- Manuscript: Chapter 3, Translation (Formula 12a, pp. 50–53); Chapter 4, Figure 18 and Table 9e (pp. 102, 121).
 
 **Status:** Partly complied. The confidence is recomputed and the untranslated words are identified; coverage itself has not increased.
 
@@ -198,7 +196,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Where to see it:**
 - System: Admin Panel › Vocabulary Review.
-- Manuscript: Chapter 3, Vocabulary Extraction and Review (p. 52); Chapter 4, Figure 18a and Table 9f (pp. 103, 122).
+- Manuscript: Chapter 3, Vocabulary Extraction and Review (p. 53); Chapter 4, Figure 18a and Table 9f (pp. 103, 122).
 
 **Status:** Partly complied. The extraction is done; the lexicon has not yet grown.
 
@@ -334,7 +332,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Where to see it:**
 - System: the Classification page.
-- Manuscript: Chapter 3, Formulas 7 and 8 (pp. 45–47); Chapter 4, Figure 17a (p. 98).
+- Manuscript: Chapter 3, Formulas 7 and 8 (pp. 46–48); Chapter 4, Figure 17a (p. 98).
 
 **Status:** Complied.
 

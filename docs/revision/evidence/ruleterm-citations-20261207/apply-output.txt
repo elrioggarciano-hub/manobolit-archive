@@ -1,0 +1,15 @@
+genre terms 444 | NOT_RECORDED in the 4 archive genres 293
+
+FRAMEWORK_LITERATURE: 15
+  RIDDLE: puzzle [pp. 43–44]; question [pp. 43–44]; question and answer [pp. 43–44]; solve [pp. 43–44]; wordplay [pp. 43–44]
+  PROVERB: behavior [pp. 45–46] {in entries}; it is wise [p. 55]; lesson [pp. 45–46]; moral [p. 55]; saying [pp. 45–46]; wisdom [pp. 45–46]
+  FOLKTALE: 
+  SONG: history of the tribe [p. 43] {in entries}; lyric [p. 10]; music [p. 10]; tribe [p. 43] {in entries}
+
+DISCOVERED_FROM_ENTRIES: 94
+  RIDDLE: amonohon; angud to; anino; answer:; atabay; batong; bitok; bitoy; buhi gihapon; damgo; how can you escape; inggad pusilon; kaba-kaba; kunag baja; likat diyat; lubi; pag aslag; planted tobacco; pultahan; pusilon; rembo; tu maintok pad; tubo; uling; wheel of eba
+  PROVERB: abusar; abusing; antus; bayho; behavior is not edible; bring peace; buntas; cure; edible; kalinuw; kan kinaiya nu; kinaiya; kunag ka kuun; kuun; malisud; marujow dag ahaun; mismo; no matter how hard; not edible; paminug; peace; peace and cure loneliness; salig; swim; tambi; tambi tu kamingow; trust; yangoy; your face is beautiful
+  FOLKTALE: animal; bata; diwata; fairy; fairy took me; goddess; horse; in a village; kan isda diya; mang juan; marco; marta; miduun subuka; native; one day; sa bukano idow; stream; su kadukiliman; tagbanwa; tala; yumad
+  SONG: dasigon ko iyu; i weep when; kabubunganan; kamingaw; kapait; katribuhan; kumpaniya; lantawod; lugdang; naupow; naupow on tu mgo bubungan; pananom; sinugow; tears; tears are falling; the night has come; tribu; weep; what was buried
+
+Updated 109 terms

@@ -43,7 +43,7 @@ Note. Diansig et al. (2024) was checked against Crossref and the article itself 
 **Why:** the panel asked for a keyword list per genre based on related literature. At present none of the 904 rule terms has a recorded literature source, and 342 of the 444 genre terms occur in none of the archive texts. The literature basis of each genre must be written from the sources themselves; it cannot be supplied by the system. The paragraph and table below are a frame for the proponents to complete.
 
 ::: revised
-For the rules to rest on the literature rather than on the archive, the markers of each genre are taken from the descriptions of the genre in the literature. The two source studies of the archive, which are anchored on Eugenio's classification of Philippine folk literature, describe the four genres as summarized in Table A. The classification engine uses two kinds of markers that follow from these descriptions: the form of the text, which the trained model reads (Chapter 3, Formulas 5 and 6), and genre terms in the rule base. The keyword repository of the system records, for each rule term, its source and page, or marks it as discovered from the verified entries.
+For the rules to rest on the literature rather than on the archive, the markers of each genre are taken from the descriptions of the genre in the literature. The two source studies of the archive, which are anchored on Eugenio's classification of Philippine folk literature, describe the four genres as summarized in Table A. The classification engine uses two kinds of markers that follow from these descriptions: the form of the text, which the trained model reads (Chapter 3, Formulas 5 and 6), and genre terms in the rule base. The keyword repository of the system has a field for the source and page of each rule term and can mark a term as discovered from the verified entries; the note to Table A gives how many terms are cited.
 :::
 
 | Genre | Defining features in the literature | Source and page | Markers used by the system |
@@ -54,7 +54,7 @@ For the rules to rest on the literature rather than on the archive, the markers 
 | Folk song | A traditional song transmitted orally within the Manobo community, with music and lyrics, performed during communal gatherings, rituals, ceremonies, celebrations, and daily activities; its themes include love and courtship, family life, nature, historical struggles, and social protest. | Maravilla (2024), pp. 10, 43 | Form: long text. Rule terms: "chorus", "refrain", "verse", "melody", "communal singing", "repetitive lines" |
 
 ::: revised
-Note. The descriptions and page numbers are those of the two source studies. None of the rule terms in the last column occurs in the 22 archive texts: they describe the form of a piece in English, while the archive texts are Manobo transcriptions with plain translations. In the archive, the genres are separated mainly by the form markers, which the trained model reads (Chapter 4).
+Note. The descriptions and page numbers are those of the two source studies. None of the rule terms in the last column occurs in the 22 archive texts: they describe the form of a piece in English, while the archive texts are Manobo transcriptions with plain translations. In the archive, the genres are separated mainly by the form markers, which the trained model reads (Chapter 4). In the keyword repository, 15 genre terms of the four genres are recorded with a source and page from this table (5 riddle, 6 proverb, and 4 folk song terms), because every content word of the term occurs in the cited description; examples are "wordplay" and "question and answer" (Catipay and Curato, 2024, pp. 43–44) and "lyric" and "music" (Maravilla, 2024, p. 10). No folktale term met this test. Another 94 terms, which occur only in verified entries of their own genre, are marked as discovered from the entries, and the remaining 184 terms of the four genres have no recorded source (as of December 7, 2026). These records describe where a term comes from; they do not change how the engine scores a text.
 :::
 
 ::: revised
@@ -141,5 +141,5 @@ Automatic speech recognition could turn a new recording into a draft transcripti
 
 | Mark | Change | What is needed | Decision |
 |---|---|---|---|
-| Genre markers (Table A) | 2.1 | Table A completed from the source studies (December 7, 2026). Still to do: enter the source and page of each term in the keyword repository | Item 3, D4 |
+| Genre markers (Table A) | 2.1 | Table A completed from the source studies, and source and page entered for the 15 terms that match it (December 7, 2026). Still to do: the 184 genre terms of the four genres with no recorded source | Item 3, D4 |
 | Folk-song subgenres | 2.1 | Stated from Maravilla (2024, p. 6); subgenres left to a later study | Q5 |
