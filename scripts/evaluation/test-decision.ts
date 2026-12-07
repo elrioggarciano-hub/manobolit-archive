@@ -46,10 +46,24 @@ ok('S3 fewer words than minWords → TOO_LITTLE_TEXT even with a high score', ()
   assert.strictEqual(c.wordCount, 2)
 })
 ok('S4 τ = 0 never abstains on score; formula states the weights', () => {
-  const c = buildScoreCard({ ruleScores: [], mlScores: [{ genre: 'A', probability: 0.26 }, { genre: 'B', probability: 0.25 }], ruleFired: false, text: words, mlSource: 'IN_APP_ENSEMBLE', config: cfg({ ruleWeight: 0.2, threshold: 0 }) })
+  const c = buildScoreCard({ ruleScores: [], mlScores: [{ genre: 'A', probability: 0.26 }, { genre: 'B', probability: 0.25 }], ruleFired: true, text: words, mlSource: 'IN_APP_ENSEMBLE', config: cfg({ ruleWeight: 0.2, threshold: 0 }) })
   assert.strictEqual(c.decision, 'A')
   assert.ok(c.formula.includes('0.2 × rule score + 0.8 × ML score'))
   assert.ok(c.flags.includes('IN_APP_ENSEMBLE'))
+})
+ok('S5 no genre rule matched → rule weight 0, the ML score decides with the same τ; stated in the formula', () => {
+  const even = [{ genre: 'A', confidence: 0.5 }, { genre: 'B', confidence: 0.5 }]
+  const c = buildScoreCard({ ruleScores: even, mlScores: [{ genre: 'A', probability: 0.4 }, { genre: 'B', probability: 0.6 }], ruleFired: false, text: words, mlSource: 'TRAINED_MODEL', config: cfg() })
+  assert.deepStrictEqual(c.weights, { rule: 0, ml: 1 })
+  assert.strictEqual(c.decision, 'B')
+  close(c.top!.final, 0.6)
+  assert.strictEqual(c.top!.ruleContribution, 0)
+  assert.ok(c.formula.includes('no genre rule matched'))
+  // the same input with a matching rule keeps the configured weight
+  const f = buildScoreCard({ ruleScores: even, mlScores: [{ genre: 'A', probability: 0.4 }, { genre: 'B', probability: 0.6 }], ruleFired: true, text: words, mlSource: 'TRAINED_MODEL', config: cfg() })
+  assert.strictEqual(f.weights.rule, cfg().ruleWeight)
+  // evaluation code applies the same rule
+  blend([0.5, 0.5], [0.4, 0.6], 0.5, false).forEach((v, i) => close(v, [0.4, 0.6][i], 1e-9))
 })
 
 console.log('(w, τ) selection')

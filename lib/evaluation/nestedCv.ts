@@ -58,8 +58,10 @@ export const DEFAULT_SELECTION: SelectionConfig = {
 const argmax = (a: number[]) => a.reduce((b, v, i) => (v > a[b] ? i : b), 0)
 const round4 = (x: number) => Math.round(x * 10000) / 10000
 
-export function blend(rule: number[], ml: number[], w: number): number[] {
-  return rule.map((r, k) => w * r + (1 - w) * ml[k])
+/** Same rule as buildScoreCard: when no genre rule matched (ruleFired false), the rule weight is 0. */
+export function blend(rule: number[], ml: number[], w: number, ruleFired = true): number[] {
+  const ww = ruleFired ? w : 0
+  return rule.map((r, k) => ww * r + (1 - ww) * ml[k])
 }
 
 export function decide(scores: number[], classes: string[], tau: number): { label: string; top: number } {
@@ -83,11 +85,13 @@ export function selectWeightAndThreshold(
   ruleMat: number[][],
   mlMat: number[][],
   classes: string[],
-  sel: SelectionConfig = DEFAULT_SELECTION
+  sel: SelectionConfig = DEFAULT_SELECTION,
+  /** per entry: did a genre rule match? (missing = yes) */
+  fired?: boolean[]
 ): Selection {
   let best: { w: number; f1: number; acc: number } | null = null
   for (const w of sel.weights) {
-    const pred = ruleMat.map((r, i) => classes[argmax(blend(r, mlMat[i], w))])
+    const pred = ruleMat.map((r, i) => classes[argmax(blend(r, mlMat[i], w, fired?.[i] ?? true))])
     const m = computeMetrics(yTrue, pred, classes)
     const better =
       !best ||
@@ -97,7 +101,7 @@ export function selectWeightAndThreshold(
     if (better) best = { w, f1: m.macroF1, acc: m.accuracy }
   }
   const w = best!.w
-  const scores = ruleMat.map((r, i) => blend(r, mlMat[i], w))
+  const scores = ruleMat.map((r, i) => blend(r, mlMat[i], w, fired?.[i] ?? true))
   let bestT: { t: number; risk: number; cov: number } | null = null
   for (const t of sel.thresholds) {
     let wrong = 0, abstain = 0
@@ -203,13 +207,13 @@ export function runNestedCv(
 
     // inner: out-of-fold ML probabilities for the training entries, then choose (w, τ)
     const innerMl = looMlProba(records, trainIdx, classes, cfg, cache)
-    const selection = selectWeightAndThreshold(trainIdx.map(j => records[j].label), trainIdx.map(j => ruleVec(fold[j])), innerMl, classes, sel)
+    const selection = selectWeightAndThreshold(trainIdx.map(j => records[j].label), trainIdx.map(j => ruleVec(fold[j])), innerMl, classes, sel, trainIdx.map(j => fold[j].ruleFired))
 
     // outer test: refit on all training entries
     const ml = mlProba(records, trainIdx, i, classes, cfg, cache)
     const rule = ruleVec(rec)
-    const fixedD = decide(blend(rule, ml, fixed.weight), classes, fixed.threshold)
-    const nestedD = decide(blend(rule, ml, selection.weight), classes, selection.threshold)
+    const fixedD = decide(blend(rule, ml, fixed.weight, rec.ruleFired), classes, fixed.threshold)
+    const nestedD = decide(blend(rule, ml, selection.weight, rec.ruleFired), classes, selection.threshold)
 
     predictions.push({
       id: rec.id,
@@ -241,7 +245,7 @@ export function finalSelection(records: EvalRecord[], cfg: TrainerConfig = DEFAU
   const classes = Array.from(new Set(records.map(r => r.label))).sort()
   const all = records.map((_, i) => i)
   const ml = looMlProba(records, all, classes, cfg, cache)
-  const s = selectWeightAndThreshold(records.map(r => r.label), records.map(r => classes.map(c => r.ruleScores[c] ?? 0)), ml, classes, sel)
+  const s = selectWeightAndThreshold(records.map(r => r.label), records.map(r => classes.map(c => r.ruleScores[c] ?? 0)), ml, classes, sel, records.map(r => r.ruleFired))
   return { ...s, classes, mlLoo: ml }
 }
 
@@ -251,5 +255,5 @@ export function selectionSensitivity(records: EvalRecord[], costs: number[], cfg
   const all = records.map((_, i) => i)
   const ml = looMlProba(records, all, classes, cfg, cache)
   const rule = records.map(r => classes.map(c => r.ruleScores[c] ?? 0))
-  return costs.map(c => ({ abstainCost: c, ...selectWeightAndThreshold(records.map(r => r.label), rule, ml, classes, { ...sel, abstainCost: c }) }))
+  return costs.map(c => ({ abstainCost: c, ...selectWeightAndThreshold(records.map(r => r.label), rule, ml, classes, { ...sel, abstainCost: c }, records.map(r => r.ruleFired)) }))
 }

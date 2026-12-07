@@ -151,7 +151,7 @@ async function main() {
     })
     pred.HYBRID_DEPLOYED.push(card.decision); score.HYBRID_DEPLOYED.push(card.top?.final ?? null)
 
-    const d = decide(blend(ruleVec, ml, sel.weight), classes, sel.threshold)
+    const d = decide(blend(ruleVec, ml, sel.weight, prod.fired), classes, sel.threshold)
     pred.HYBRID_SELECTED.push(d.label); score.HYBRID_SELECTED.push(d.top)
     rows.push(`  ${it.id.padEnd(10)} ${it.label.padEnd(9)} rules ${pred.RULES_FRAMEWORK_ONLY[i].padEnd(12)} ML ${pred.ML_ONLY[i].padEnd(9)} deployed ${card.decision.padEnd(12)} selected ${d.label}`)
   })

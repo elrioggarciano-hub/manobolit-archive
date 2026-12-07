@@ -3,6 +3,10 @@
 //   final(g) = w · rule(g) + (1 − w) · ml(g)
 //     rule(g): rule score, softmax-normalised (T = 0.25) over the genres with verified data
 //     ml(g):   probability from the trained model (or the in-app learned ensemble when none is active)
+//     w = 0 when no genre rule matched the text: the rule part then carries no evidence (every genre gets
+//     the same rule score), and keeping its weight only lowered every final score below the threshold, so
+//     a new text without archive keywords was never answered (hold-out test of 2026-12-07). Since that date
+//     the ML score alone decides in that case; the threshold is unchanged.
 //   decision = argmax_g final(g), unless an abstention reason applies → UNCLASSIFIED
 //
 // "Confidence" is final(top): a blended score between 0 and 1. It is NOT a calibrated probability
@@ -33,7 +37,7 @@ export const DECISION_CONFIG: DecisionConfig = {
   rulesProfile: 'framework-only',
   minWords: 3,
   source: 'FIXED_A_PRIORI',
-  note: 'Pre-revision values (w = 0.5 and τ = 0.35, set a priori). Nested cross-validation selects w = 0.2, τ = 0; awaiting approval.',
+  note: 'w = 0.5 and τ = 0.35, set a priori; w = 0 when no genre rule matches (since 2026-12-07).',
 }
 
 export type AbstentionReason = 'TOO_LITTLE_TEXT' | 'BELOW_THRESHOLD'
@@ -86,7 +90,8 @@ export function buildScoreCard(input: {
   config?: DecisionConfig
 }): ScoreCard {
   const cfg = input.config ?? DECISION_CONFIG
-  const w = cfg.ruleWeight
+  // No genre rule matched → the rule part has no evidence → weight 0 (see the header)
+  const w = input.ruleFired ? cfg.ruleWeight : 0
   const rule = new Map(input.ruleScores.map(r => [r.genre, r.confidence]))
   const ml = new Map(input.mlScores.map(p => [p.genre, p.probability]))
   const genres = Array.from(new Set([...input.mlScores.map(p => p.genre), ...input.ruleScores.map(r => r.genre)]))
@@ -122,7 +127,7 @@ export function buildScoreCard(input: {
   return {
     rows,
     weights: { rule: w, ml: r3(1 - w) },
-    formula: `final = ${w} × rule score + ${r3(1 - w)} × ML score; answer = highest final score${cfg.threshold > 0 ? `, if it is at least ${cfg.threshold}` : ''}`,
+    formula: `final = ${w} × rule score + ${r3(1 - w)} × ML score${input.ruleFired ? '' : ` (no genre rule matched, so the rule weight ${cfg.ruleWeight} is set to 0)`}; answer = highest final score${cfg.threshold > 0 ? `, if it is at least ${cfg.threshold}` : ''}`,
     top,
     runnerUp,
     margin: top && runnerUp ? r3(top.final - runnerUp.final) : top ? top.final : 0,
