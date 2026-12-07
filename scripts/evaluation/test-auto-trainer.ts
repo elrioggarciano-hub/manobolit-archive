@@ -25,7 +25,8 @@ const rows = (payload.dataset || payload).map((r: any) => ({
   ruleScores: r.ruleScores,
 }))
 
-const cfg = { ...DEFAULT_TRAINER_CONFIG, preprocessing: colab.preprocessing, unclassifiedThreshold: colab.unclassifiedThreshold }
+// formFeatures off: the notebook has no form features, so this checks the shared n-gram pipeline only
+const cfg = { ...DEFAULT_TRAINER_CONFIG, preprocessing: colab.preprocessing, unclassifiedThreshold: colab.unclassifiedThreshold, formFeatures: false }
 const { artifact, durationMs } = trainGenreModel(rows, cfg, 'parity-check')
 const ours = compileArtifact(artifact)
 
@@ -61,3 +62,16 @@ assert.ok(probDiff < 1e-2, 'probabilities differ from scikit-learn by more than 
 assert.ok(parity.passed, 'artifact failed its own parity tests')
 assert.strictEqual(m.accuracy, cm.accuracy, 'LOOCV accuracy differs from the notebook')
 console.log('OK: in-app trainer matches the Colab notebook')
+
+// 4. Default in-app model (with form features): the stored artifact reproduces its own probabilities, and
+//    the form features are read from the raw input at inference (answer line, question mark, length)
+const withForm = trainGenreModel(rows, { ...cfg, formFeatures: true }, 'parity-check-form')
+const formModel = compileArtifact(withForm.artifact)
+const formParity = runParityTests(formModel)
+assert.deepStrictEqual(withForm.artifact.vectorizers.map(v => v.analyzer), ['char_wb', 'form'], 'form vectorizer missing')
+assert.ok(formParity.passed, `form-feature artifact failed its parity tests (max ${formParity.maxDiff})`)
+const probe = (t: string, tr = '') => predictWithCompiled(formModel, { transcription: t, translation: tr }).probabilities.map(p => p.probability)
+assert.notDeepStrictEqual(probe('abc def ghi'), probe('abc def ghi', 'Answer: x'), 'an answer line does not change the form input')
+assert.throws(() => compileArtifact({ ...withForm.artifact, vectorizers: [withForm.artifact.vectorizers[0], { ...withForm.artifact.vectorizers[1], terms: ['form:x', 'form:y', 'form:z'] }] }), /unknown form features/)
+console.log(`Form features: LOOCV ML-only ${withForm.artifact.metrics.accuracy} (n-grams only ${m.accuracy}); self-parity ${formParity.passed ? 'passed' : 'FAILED'} (max ${formParity.maxDiff.toExponential(2)})`)
+console.log('OK: form-feature model')

@@ -4,10 +4,12 @@
 // app whenever the verified dataset changes (autoTrainer.ts, same algorithm and artifact format).
 // Artifacts are stored in the MLModelRegistry table. This file contains NO vocabulary or keywords: every term,
 // IDF value and weight comes from the uploaded artifact. It only re-implements scikit-learn's
-// TfidfVectorizer (word / char_wb) + linear model (LogisticRegression) inference so it can run on Vercel.
+// TfidfVectorizer (word / char_wb) + linear model (LogisticRegression) inference so it can run on Vercel,
+// plus the fixed form features of formFeatures.ts when the in-app trainer included them.
 // Each artifact carries parity tests (inputs + sklearn probabilities) that must be reproduced on upload.
 
 import { prisma } from '../database/prisma'
+import { FORM_FEATURE_NAMES, computeFormFeatures } from './formFeatures'
 
 export const ARTIFACT_FORMAT = 'manobolit-sklearn-linear-v1'
 const SUPPORTED_TOKEN_PATTERN = "(?u)\\b[\\w'-]+\\b"
@@ -15,7 +17,8 @@ export const PARITY_TOLERANCE = 1e-4
 
 export interface VectorizerArtifact {
   name: string
-  analyzer: 'word' | 'char_wb'
+  /** 'form': fixed form features (formFeatures.ts), raw values, no TF-IDF; in-app trainer only */
+  analyzer: 'word' | 'char_wb' | 'form'
   ngramRange: [number, number]
   sublinearTf: boolean
   tokenPattern?: string
@@ -180,7 +183,9 @@ export function compileArtifact(raw: any): CompiledModel {
 
   let offset = 0
   const vectorizers: CompiledVectorizer[] = a.vectorizers.map(v => {
-    if (v.analyzer !== 'word' && v.analyzer !== 'char_wb') throw new Error(`Unsupported analyzer ${v.analyzer}`)
+    if (v.analyzer !== 'word' && v.analyzer !== 'char_wb' && v.analyzer !== 'form') throw new Error(`Unsupported analyzer ${v.analyzer}`)
+    if (v.analyzer === 'form' && JSON.stringify(v.terms) !== JSON.stringify(FORM_FEATURE_NAMES))
+      throw new Error(`Vectorizer ${v.name}: unknown form features (expected ${FORM_FEATURE_NAMES.join(', ')})`)
     if (v.analyzer === 'word' && v.tokenPattern !== SUPPORTED_TOKEN_PATTERN) throw new Error(`Unsupported token pattern ${v.tokenPattern}`)
     if (v.terms.length !== v.idf.length) throw new Error(`Vectorizer ${v.name}: terms/idf length mismatch`)
     const compiled = { ...v, index: new Map(v.terms.map((t, i) => [t, i])), offset }
@@ -201,6 +206,13 @@ export function predictWithCompiled(model: CompiledModel, input: Record<string, 
   const text = preprocessForModel(input, model)
   const scores = a.intercept.slice()
   for (const v of model.vectorizers) {
+    if (v.analyzer === 'form') {
+      // Computed from the raw input (line breaks, "?" and answer lines are removed by preprocessing)
+      computeFormFeatures(input, model.answerRegex).forEach((w, idx) => {
+        for (let k = 0; k < scores.length; k++) scores[k] += a.coef[k][v.offset + idx] * w
+      })
+      continue
+    }
     for (const [idx, w] of vectorize(text, v)) {
       for (let k = 0; k < scores.length; k++) scores[k] += a.coef[k][v.offset + idx] * w
     }

@@ -1,0 +1,46 @@
+{
+  "description": "Pieces printed in Diansig, J. P., Quijano, G. M., Valdez, R. G. B., & Monteza, A. M. M. (2024). Delving into the Manobo Tribe's literary pieces and culture. Leksika, 18(2), 81-94. https://doi.org/10.30595/lks.v18i2.22868. Text and genre exactly as printed by the authors (genre labels are theirs, not the researchers'). Not used in rule writing, model training or weight selection. Caveats: compiled by the authors from online and earlier sources; the Manobo variety is not stated for the song and the riddle; the song is printed only in excerpts. Epic (Agyu, English only, Ilianen) and poem (genre not in the archive) are excluded.",
+  "synthetic": false,
+  "items": [
+    {
+      "id": "L001",
+      "title": "Si Aken (excerpts)",
+      "transcription": "Si aken mid penggeleyek, A rot balay te do eg kagagarin. Na wey key ra ed paulia, Ke alas dosi en ke andew, Ne marasiy ne merehen. So amun imbe biveyag da ke, Mga Lukas ko pameneyik ara, Eg Kaan.",
+      "translation": "I am working, with a rich man and the work is not easy. Then we will go home, It's twelve o'clock in the afternoon. It's hard to be a servant. I hope my mother is still alive, the one who prepares my food, and all I have to do is eat, her deliciously cooked food.",
+      "label": "SONG",
+      "source": "Leksika 18(2) 2024, pp. 83-84; translated by Vegafria & Calibayan (2016); genre: folk song (Table 1)"
+    },
+    {
+      "id": "L002",
+      "title": "Wayig (riddle)",
+      "transcription": "Ke Metigker ne raha, nedeyeyuwenuhaid kena lavewed bulat.",
+      "translation": "A patient woman, who is oppressed but remains strong.",
+      "label": "RIDDLE",
+      "source": "Leksika 18(2) 2024, pp. 84-86; translated by John Catoto (2016); genre: riddle (Table 1); answer printed as 'Wayig' and left out of the text"
+    },
+    {
+      "id": "L003",
+      "title": "Proverb: the carabao with four feet",
+      "transcription": "Anoy man tu karabaw nu upat tu kubong di paka hidjas.",
+      "translation": "If a carabao with its four feet makes a wrong step, how much more a man?",
+      "label": "PROVERB",
+      "source": "Leksika 18(2) 2024, pp. 86-87; 'Agusanon Manobo' proverb, translated by Agusanon Manobo (2023)"
+    },
+    {
+      "id": "L004",
+      "title": "Proverb: a woman is like an egg",
+      "transcription": "Tu buhi angod tu atoijog. Basta nwbuong on kunad ug kaulin.",
+      "translation": "A woman is like an egg. Once it is broken, it can never be repaired.",
+      "label": "PROVERB",
+      "source": "Leksika 18(2) 2024, p. 87; 'Agusanon Manobo' proverb, translated by Agusanon Manobo (2023)"
+    },
+    {
+      "id": "L005",
+      "title": "Proverb: the hardest stone",
+      "transcription": "Bisan bato nu bantilis mai duon panahon nu ug kahilis gihapon.",
+      "translation": "The hardest stone is eroded by constant dropping of water.",
+      "label": "PROVERB",
+      "source": "Leksika 18(2) 2024, p. 88; 'Agusanon Manobo' proverb, translated by Agusanon Manobo (2023)"
+    }
+  ]
+}

@@ -44,7 +44,7 @@ function fingerprintOf(rows: (TrainingRow & { contentHash?: string })[], cfg: Tr
     ])
   return crypto
     .createHash('sha256')
-    .update(JSON.stringify({ canonical, preprocessing: cfg.preprocessing, C: cfg.C, ngramRange: cfg.ngramRange }))
+    .update(JSON.stringify({ canonical, preprocessing: cfg.preprocessing, C: cfg.C, ngramRange: cfg.ngramRange, formFeatures: cfg.formFeatures }))
     .digest('hex')
 }
 

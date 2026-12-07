@@ -175,7 +175,7 @@ async function main() {
     protocol: 'HOLDOUT_TEST',
     datasetDescription: input.description || `Hold-out file ${path.basename(fileArg)}`,
     records: items.map(it => ({ id: it.id, title: it.title, label: it.label, group: it.source, contentHash: crypto.createHash('sha256').update(norm(`${it.transcription || ''} ${it.translation || ''}`)).digest('hex') })),
-    modelVersion: 'char_wb 3-5 TF-IDF + LogisticRegression (fit on all verified entries)',
+    modelVersion: `char_wb 3-5 TF-IDF${DEFAULT_TRAINER_CONFIG.formFeatures ? ' + form features' : ''} + LogisticRegression (fit on all verified entries)`,
     trainSize: train.length,
     testSize: items.length,
     config: { holdoutFileSha256: fileHash, excluded, deployed: { ruleWeight: DECISION_CONFIG.ruleWeight, threshold: DECISION_CONFIG.threshold, rulesProfile: DECISION_CONFIG.rulesProfile, minWords: DECISION_CONFIG.minWords }, selected: { weight: sel.weight, threshold: sel.threshold }, trainer: { C: DEFAULT_TRAINER_CONFIG.C, ngramRange: DEFAULT_TRAINER_CONFIG.ngramRange } },

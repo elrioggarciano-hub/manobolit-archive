@@ -8,8 +8,10 @@
 //   LogisticRegression(C=1.0, class_weight="balanced", lbfgs)      fitLogReg (L-BFGS, same objective)
 //   cross_val_predict(LeaveOneOut)                                 runLoocv
 //
-// It produces the same 'manobolit-sklearn-linear-v1' artifact the notebook exports, so inference
-// (trainedModel.ts) is unchanged. Pure functions only: no database access.
+// It produces the same 'manobolit-sklearn-linear-v1' artifact the notebook exports. With
+// cfg.formFeatures (default since 2026-12-07) it adds the form features of formFeatures.ts as one more
+// vectorizer ('form'), which trainedModel.ts also reads; with it off the output equals the notebook's.
+// Pure functions only: no database access.
 
 import {
   ARTIFACT_FORMAT,
@@ -18,6 +20,7 @@ import {
   preprocessText,
   charWbNgrams,
 } from './trainedModel'
+import { FORM_FEATURE_NAMES, computeFormFeatures } from './formFeatures'
 
 export interface TrainingRow {
   id?: string
@@ -37,6 +40,12 @@ export interface TrainerConfig {
   ngramRange: [number, number]
   seed: number
   learningCurveRepeats: number
+  /**
+   * Add the form features of formFeatures.ts (length, stated answer, question) to the character n-grams.
+   * Off reproduces the Colab notebook exactly (test:auto-trainer); on is the in-app default since
+   * 2026-12-07, because the n-grams alone did not carry over to new texts.
+   */
+  formFeatures: boolean
 }
 
 // Same values as the notebook's configuration cells
@@ -57,6 +66,7 @@ export const DEFAULT_TRAINER_CONFIG: TrainerConfig = {
   ngramRange: [3, 5],
   seed: 42,
   learningCurveRepeats: 10,
+  formFeatures: true,
 }
 
 // ── TF-IDF (char_wb) ─────────────────────────────────────────────────────────
@@ -288,23 +298,52 @@ function predictProba(model: LinearModel, x: Sparse): number[] {
   return e.map(v => v / sum)
 }
 
+/** One document: its character n-gram counts and, when enabled, its form features (formFeatures.ts). */
+interface Doc {
+  grams: GramCounts
+  form: number[] | null
+}
+
 interface FittedPipeline {
   vec: Tfidf
   model: LinearModel
+  /** Total feature width: n-gram terms, then the form features (if any) */
+  width: number
 }
 
-function fitPipeline(docs: GramCounts[], labels: string[], cfg: TrainerConfig): FittedPipeline {
-  const vec = fitTfidf(docs, cfg.ngramRange)
-  const X = docs.map(d => transform(d, vec))
-  return { vec, model: fitLogReg(X, labels, vec.terms.length, cfg.C) }
+/** TF-IDF n-grams (l2-normalised, as scikit-learn), followed by the raw form features after the last term. */
+function features(doc: Doc, vec: Tfidf): Sparse {
+  const x = transform(doc.grams, vec)
+  if (!doc.form) return x
+  const D = vec.terms.length
+  return {
+    idx: Int32Array.from([...Array.from(x.idx), ...doc.form.map((_, k) => D + k)]),
+    val: Float64Array.from([...Array.from(x.val), ...doc.form]),
+  }
+}
+
+function fitPipeline(docs: Doc[], labels: string[], cfg: TrainerConfig): FittedPipeline {
+  const vec = fitTfidf(docs.map(d => d.grams), cfg.ngramRange)
+  const X = docs.map(d => features(d, vec))
+  const width = vec.terms.length + (docs[0]?.form ? docs[0].form.length : 0)
+  return { vec, model: fitLogReg(X, labels, width, cfg.C), width }
 }
 
 /** Probabilities aligned to `classes` (a class unseen by this pipeline gets 0, like cross_val_predict). */
-function pipelineProba(p: FittedPipeline, doc: GramCounts, classes: string[]): number[] {
-  const probs = predictProba(p.model, transform(doc, p.vec))
+function pipelineProba(p: FittedPipeline, doc: Doc, classes: string[]): number[] {
+  const probs = predictProba(p.model, features(doc, p.vec))
   return classes.map(c => {
     const i = p.model.classes.indexOf(c)
     return i >= 0 ? probs[i] : 0
+  })
+}
+
+/** Builds the documents of a set of rows: preprocessed text for the n-grams, raw text for the form features. */
+function docBuilder(cfg: TrainerConfig) {
+  const { answerRegex, stripRegex } = buildPreprocessRegexes(cfg.preprocessing)
+  return (r: Record<string, string | null | undefined>): Doc => ({
+    grams: countGrams(preprocessText(r, cfg.preprocessing.fields, answerRegex, stripRegex), cfg.ngramRange),
+    form: cfg.formFeatures ? computeFormFeatures(r, answerRegex) : null,
   })
 }
 
@@ -319,10 +358,9 @@ export function fitAndPredictProba(
   classes: string[],
   cfg: TrainerConfig = DEFAULT_TRAINER_CONFIG
 ): number[][] {
-  const { answerRegex, stripRegex } = buildPreprocessRegexes(cfg.preprocessing)
-  const grams = (r: TrainingRow) => countGrams(preprocessText(r as any, cfg.preprocessing.fields, answerRegex, stripRegex), cfg.ngramRange)
-  const p = fitPipeline(train.map(grams), train.map(r => r.genre), cfg)
-  return test.map(r => pipelineProba(p, grams(r), classes))
+  const doc = docBuilder(cfg)
+  const p = fitPipeline(train.map(r => doc(r as any)), train.map(r => r.genre), cfg)
+  return test.map(r => pipelineProba(p, doc(r as any), classes))
 }
 
 // ── Metrics (scikit-learn definitions, zero_division=0) ──────────────────────
@@ -405,9 +443,8 @@ export function trainGenreModel(allRows: TrainingRow[], cfg: TrainerConfig = DEF
   const classes = Array.from(new Set(rows.map(r => r.genre))).sort()
   if (classes.length < 2) throw new Error('At least 2 genres with enough verified examples are needed to train')
 
-  const { answerRegex, stripRegex } = buildPreprocessRegexes(cfg.preprocessing)
-  const prep = (r: Record<string, string | null | undefined>) => preprocessText(r, cfg.preprocessing.fields, answerRegex, stripRegex)
-  const X = rows.map(r => countGrams(prep(r as any), cfg.ngramRange))
+  const doc = docBuilder(cfg)
+  const X = rows.map(r => doc(r as any))
   const y = rows.map(r => r.genre)
   const n = rows.length
 
@@ -465,7 +502,7 @@ export function trainGenreModel(allRows: TrainingRow[], cfg: TrainerConfig = DEF
       const test = perm.slice(size)
       if (new Set(train.map(i => y[i])).size < 2) continue
       const p = fitPipeline(train.map(i => X[i]), train.map(i => y[i]), cfg)
-      const correct = test.filter(i => p.model.classes[argmax(predictProba(p.model, transform(X[i], p.vec)))] === y[i]).length
+      const correct = test.filter(i => p.model.classes[argmax(predictProba(p.model, features(X[i], p.vec)))] === y[i]).length
       scores.push(correct / test.length)
     }
     if (scores.length) learningCurve.push({ trainSize: size, accuracy: round4(scores.reduce((a, b) => a + b, 0) / scores.length) })
@@ -480,7 +517,7 @@ export function trainGenreModel(allRows: TrainingRow[], cfg: TrainerConfig = DEF
     topFeatures[genre] = Array.from(row.keys())
       .sort((a, b) => row[b] - row[a])
       .slice(0, 15)
-      .map(i => ({ feature: final.vec.terms[i], weight: round4(row[i]) }))
+      .map(i => ({ feature: final.vec.terms[i] ?? FORM_FEATURE_NAMES[i - final.vec.terms.length], weight: round4(row[i]) }))
   })
 
   // Parity probes: the app's inference code must reproduce these probabilities from the stored artifact
@@ -497,12 +534,17 @@ export function trainGenreModel(allRows: TrainingRow[], cfg: TrainerConfig = DEF
     format: ARTIFACT_FORMAT,
     version: version || `auto-${stamp}`,
     createdAt: now.toISOString(),
-    algorithm: 'Character n-gram TF-IDF (3-5, char_wb) + Logistic Regression',
+    algorithm: cfg.formFeatures
+      ? 'Character n-gram TF-IDF (3-5, char_wb) + form features (length, stated answer, question) + Logistic Regression'
+      : 'Character n-gram TF-IDF (3-5, char_wb) + Logistic Regression',
     trainer: 'In-app automatic retraining (same algorithm as the Colab notebook)',
     classes,
     preprocessing: cfg.preprocessing,
     vectorizers: [
       { name: 'char', analyzer: 'char_wb', ngramRange: cfg.ngramRange, sublinearTf: true, terms: final.vec.terms, idf: Array.from(final.vec.idf, sig) },
+      ...(cfg.formFeatures
+        ? [{ name: 'form', analyzer: 'form' as const, ngramRange: [1, 1] as [number, number], sublinearTf: false, terms: [...FORM_FEATURE_NAMES], idf: FORM_FEATURE_NAMES.map(() => 1) }]
+        : []),
     ],
     coef: final.model.coef.map(r => Array.from(r, sig)),
     intercept: Array.from(final.model.intercept, sig),
@@ -522,7 +564,7 @@ export function trainGenreModel(allRows: TrainingRow[], cfg: TrainerConfig = DEF
       ...combined,
     },
     topFeatures,
-    parityTests: probeInputs.map(input => ({ input, probabilities: pipelineProba(final, countGrams(prep(input), cfg.ngramRange), classes) })),
+    parityTests: probeInputs.map(input => ({ input, probabilities: pipelineProba(final, doc(input), classes) })),
   }
 
   return {
