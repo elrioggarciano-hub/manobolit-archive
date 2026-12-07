@@ -83,8 +83,10 @@ After the final defense on December 1, 2026, the panel's resolutions, as recorde
 > The Google Gemini service is used only to word the explanation of a classification from the evidence that the system itself produced; it never decides the genre.
 
 ::: revised
-When it is configured, the Google Gemini service is used only to word the explanation of a classification from the evidence that the system itself produced; it never decides the genre, and a fixed template is used when it is not available. [TO VERIFY: whether the Gemini key is set on the deployed system (Vercel). If it is not, write "A fixed template words the explanation" and delete the Gemini sentence.]
+When it is configured, the Google Gemini service is used only to word the explanation of a classification from the evidence that the system itself produced; it never decides the genre, and a fixed template is used when it is not available.
 :::
+
+**Verified:** the deployed system wrote its explanations with Gemini on December 7, 2026 (the result page shows "Written by AI" only for Gemini explanations; figures/fig17a-classification-summary.png).
 
 ### Change 3.5 — Rule-Based Classification Engine Design, first paragraph (p. 34)
 
@@ -408,7 +410,6 @@ To ensure data security and continuous operation, database changes are applied t
 | Mark | Change | What is needed | Decision |
 |---|---|---|---|
 | Keyword citations | 3.5 | Source and page for each genre and theme term, or reclassify the term | Item 3, D4 |
-| Gemini on Vercel | 3.4 | Whether the Gemini key is set in the deployed system | — |
 | Weight and threshold | 3.7 | Keep w = 0.5 and τ = 0.35, or adopt w = 0.2 and τ = 0 | D1 |
 | Author-written training texts | 3.10 | Their number at submission, and whether to keep them | — |
 | Bisaya and Cebuano | 3.12 | Whether "Bisaya" means Cebuano in this study | Q1 |

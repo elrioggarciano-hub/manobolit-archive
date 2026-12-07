@@ -8,7 +8,7 @@ Each change gives its location, the current text (shortened), the revised text t
 
 The community validation (Tables 3 to 6 and 10, and their discussions) is not changed. Those are the ratings and words of the IP leaders and the validator, and only the proponents can report them. The changes concern the description of the revised system and the results that the system itself produced.
 
-**Screenshots.** The revised system has not yet been deployed: manobolit-archive.vercel.app still runs the version demonstrated on November 27. The figures listed below must be captured from the deployed system after the revision is deployed. The screenshots named in the notes were taken from the development copy and can be used as a guide. [TO VERIFY: deploy the revised system, then replace Figures 14 to 20 and add the new figures.]
+**Screenshots.** The revised system was deployed to manobolit-archive.vercel.app on December 7, 2026. Figures 15, 17a, 18 and 20 were captured from the deployed system and are in the figures folder next to this document (see figures/README.md). [TO VERIFY: Figures 14, 16 and 18a show administrator pages; capture them after logging in as administrator on the deployed system.]
 
 **Table numbers.** New tables are numbered 9a to 9e and 11, so that the existing Tables 1 to 10 keep their numbers. Renumber all tables in order if your format requires it.
 
@@ -317,7 +317,7 @@ Not tested: the upload of a new recording to storage and the creation of an entr
 
 | Mark | Change | What is needed | Decision |
 |---|---|---|---|
-| Deployment and screenshots | Start, 4.2–4.8 | Deploy the revised system; capture Figures 14–20, 17a, 18a | — |
+| Admin screenshots | Start, 4.2, 4.4, 4.7 | Capture Figures 14, 16 and 18a while logged in as administrator | — |
 | "0.79" | 4.11 (Table 9a) | Which figure the manuscript reported | D5 |
 | Independent test | 4.11 | New expert-labelled pieces and the hold-out test | Q3 |
 | Lexicon counts and sources | 4.12 | Counts at submission; imported dictionaries | Q4 |
