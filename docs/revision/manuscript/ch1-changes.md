@@ -4,22 +4,22 @@ Base document: Manuscript_Chapter_1-5_Final nagud.pdf (30 November 2026), the ve
 
 ## How to use this document
 
-Each change gives its location, the current text (shortened), the revised text to paste into your Word file, and the minutes item it answers. Text marked **[TO VERIFY: …]** needs a decision or data from the proponents; all marks are listed at the end.
+Each change gives its location, the current text (shortened), the revised text to paste into your Word file, and the minutes item it answers. All marks that needed a decision were resolved on December 12, 2026; the resolutions are listed at the end.
 
 Chapter 1 was revised after Chapters 3 and 4, so that its problem statement, objectives, scope and definitions match what the revised system does and what was actually measured.
 
-**The title is not changed.** The official title is "ManoboLit Archive: A Rule-Based Digital Classification and Retrieval System for Agusan Manobo Oral Literature and Folk Songs". The engine now combines rules with machine learning, and under the stricter evaluation the model alone is more accurate than the rules (Chapter 4, Table 9b). [TO VERIFY: decide with your adviser whether the title stays as it is, with the rules described as the explainable basis of the engine, or is changed (for example, "A Rule-Based and Machine-Learning…"). A title change needs the approval of the panel.]
+**The title is not changed.** The official title is "ManoboLit Archive: A Rule-Based Digital Classification and Retrieval System for Agusan Manobo Oral Literature and Folk Songs". The engine now combines rules with machine learning, and under the stricter evaluation the model alone is more accurate than the rules (Chapter 4, Table 9b). The title is kept: the rules remain the explainable basis of every classification, every genre keyword in use has a recorded origin, and a change of title would need the approval of the panel.
 
 ## Minutes items answered in this chapter
 
 | Minutes item | Where in Chapter 1 |
 |---|---|
 | 1 and 16. Separate test set; actual results | Changes 1.2, 1.5, 1.7 |
-| 2 and 14. Rule score, model score, final score, abstention | Changes 1.3, 1.7 |
-| 5, 6. Translation coverage; automatic translation | Changes 1.3, 1.4, 1.7 |
-| 7–11. Vocabulary expansion and review | Changes 1.3, 1.4, 1.7 |
+| 2 and 14. Rule score, model score, final score, abstention | Changes 1.4, 1.7 |
+| 5, 6. Translation coverage; automatic translation | Changes 1.4, 1.7 |
+| 7–11. Vocabulary expansion and review | Changes 1.4, 1.7 |
 | 12–13. Audio and transcription | Changes 1.4, 1.5 |
-| Summary: Bisaya and Cebuano | Change 1.3 |
+| Summary: Bisaya and Cebuano | Change 1.4 |
 | Summary: subgenres | Change 1.5 |
 
 ## Changes
@@ -50,17 +50,9 @@ At the final defense, the panel required that every classification show how it w
 
 **Note:** the clause on published pieces was added on December 7, 2026, after the first hold-out test (five pieces from Diansig et al., 2024; Chapter 4, Table 9f).
 
-### Change 1.3 — Objectives 1 and 3 (p. 6)
+### Change 1.3 — Objectives (p. 6): not changed
 
-**Answers:** items 2, 5, 6, 7–11 and 14; summary point on Bisaya and Cebuano.
-
-[TO VERIFY: confirm with your adviser that the specific objectives may be reworded after the final defense. If they may not, keep the original objectives and move the added features into the Scope of the Study (Change 1.4).]
-
-::: revised
-1. Design and develop a responsive web-based ManoboLit Archive system with modules for digital archiving, rule-based and machine-learning classification of genres and themes with a transparent score for every result, audio playback with full transcriptions, manual transcription of new recordings, multidimensional search and filtering, an analytics dashboard, and lexical validation, vocabulary review, and automatic translation from Agusan Manobo to English or Bisaya (Cebuano).
-
-3. Develop a rule-based classification engine based on the taxonomies of Eugenio (1996) and Andres (1985), supported by a machine-learning model trained on the verified entries, evaluate it with records that state the data, date, and results of each test, and develop a lexical validation engine using Finite-State Affix Decomposition against the SIL Webonary Agusan Manobo Dictionary (ISO 639-3: msm) and the Agusan Manobo Bible.
-:::
+**Decision (December 12, 2026):** the specific objectives are kept exactly as they were approved at the defense. The features added in the revision (the score card of every classification, the keyword repository, automatic translation with coverage, the vocabulary review queue, manual transcription, and the evaluation records) are described in the Scope of the Study (Change 1.4), which answers items 2, 5, 6, 7–11 and 14.
 
 **Note:** the minutes list English, Bisaya, and Cebuano separately. "Bisaya" and "Binisaya" are recorded names of Cebuano (ISO 639-3: ceb) in the Glottolog catalogue of languages (Hammarström et al., n.d.), so the study treats them as one target language and writes "Bisaya (Cebuano)". The same explanation is given in Chapter 3 (Translation). Reference entry: see the Chapter 2 change document.
 
@@ -68,11 +60,13 @@ At the final defense, the panel required that every classification show how it w
 
 **Location:** the bulleted list after "The system includes the following:".
 
+**Answers:** items 2, 5, 6, 7–11 and 14; summary point on Bisaya and Cebuano.
+
 ::: revised
 - a classification engine that combines rules stored in the database with a machine-learning model trained on the verified entries, and shows the rule score, the model score, and the final score of every result, with the reason whenever it does not assign a genre;
 - a keyword repository that records the language, provenance, and citation of every rule term, and highlights the matched terms in the text;
 - lexical validation through finite-state affix decomposition against the SIL Webonary Agusan Manobo Dictionary, the Agusan Manobo dictionary of SIL Philippines (Gelacio et al., 2000), and the Agusan Manobo Bible;
-- automatic translation from Agusan Manobo to English or Bisaya, which reports the share of words found in verified sources and lists the words with no equivalent;
+- automatic translation from Agusan Manobo to English or Bisaya (Cebuano), which reports the share of words found in verified sources and lists the words with no equivalent;
 - a vocabulary review queue in which new words found in the entries wait for an administrator's approval before they enter the lexicon, with duplicate detection and a lexicon dashboard;
 - audio playback with the full transcription displayed, and manual transcription of new recordings with a record of how each transcription was produced;
 - multidimensional search and filtering by genre, theme, keyword, and community location; and
@@ -86,7 +80,7 @@ At the final defense, the panel required that every classification show how it w
 **Answers:** items 1, 12, 13 and 16; summary point on subgenres.
 
 ::: revised
-The classification engine is evaluated mainly on the 22 verified entries, which are also the data from which its rules were partly written, so the accuracy reported on them is an estimate on the archive and not an independent test. Pieces from outside the archive were tested only once, with five published pieces (Diansig et al., 2024), and the engine was changed after that test was first run; no set of new pieces labelled by an expert was available. Genres are classified at the level of Eugenio's (1996) categories (riddle, proverb, folktale, and folk song); subgenres of folk songs are not classified, because the source studies do not label them. Automatic speech recognition is not included, because no speech-recognition model exists for Agusan Manobo; new recordings are transcribed manually. The lexicon is expanded only with words approved by an administrator or taken from a published dictionary (Gelacio et al., 2000), and the system does not supply meanings for new words. [TO VERIFY: decisions Q3 (a blind test on new expert-labelled pieces) and Q5 (subgenres). Remove or revise the corresponding sentence if either is done.]
+The classification engine is evaluated mainly on the 22 verified entries, which are also the data from which its rules were partly written, so the accuracy reported on them is an estimate on the archive and not an independent test. Pieces from outside the archive were tested only once, with five published pieces (Diansig et al., 2024), and the engine was changed after that test was first run; no set of new pieces labelled by an expert was available. Genres are classified at the level of Eugenio's (1996) categories (riddle, proverb, folktale, and folk song); subgenres of folk songs are not classified, because the source studies do not label them. Automatic speech recognition is not included, because no speech-recognition model exists for Agusan Manobo; new recordings are transcribed manually. The lexicon is expanded only with words approved by an administrator or taken from a published dictionary (Gelacio et al., 2000), and the system does not supply meanings for new words.
 :::
 
 ### Change 1.6 — IPO description and Figure 1 (pp. 9–12)
@@ -133,10 +127,10 @@ Term-Held-Out Evaluation. This refers to the evaluation in which every rule keyw
 Transcription Provenance. This refers to the record of how a transcription was produced: copied from the source study, typed while listening to the recording, or drafted by speech recognition with or without review by a person.
 :::
 
-## Items to verify before submission
+## Resolution of the items to verify (December 12, 2026)
 
-| Mark | Change | What is needed | Decision |
-|---|---|---|---|
-| Title | Start | Keep the title or request a change | Panel approval |
-| Objectives | 1.3 | Whether the objectives may be reworded | Adviser |
-| Independent test; subgenres | 1.5 | New expert-labelled pieces for a blind test (five published pieces were tested on December 7, 2026); subgenre labels | Q3, Q5 |
+| Mark | Change | Resolution |
+|---|---|---|
+| Title | Start | Kept; a change would need the approval of the panel |
+| Objectives | 1.3 | Kept as approved at the defense; the added features are in the Scope of the Study (Change 1.4) |
+| Independent test; subgenres | 1.5 | Stated as limits: no blind test on new expert-labelled pieces and no subgenre labels exist; the sentence stays as written |

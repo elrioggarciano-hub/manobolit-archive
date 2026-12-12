@@ -1,0 +1,17 @@
+// Read-only: how much of each archive transcription occurs in the source documents (word 4-grams)
+import 'dotenv/config'
+import fs from 'fs'
+import { prisma } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/database/prisma'
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z\u00C0-\u024F' ]+/g, ' ').split(/\s+/).filter(Boolean)
+async function main() {
+  const src = norm(fs.readFileSync(process.argv[2], 'utf8'))
+  const grams = new Set<string>(); for (let i = 0; i + 4 <= src.length; i++) grams.add(src.slice(i, i + 4).join(' '))
+  const es = await prisma.literatureEntry.findMany({ select: { title: true, transcription: true, source: true } })
+  for (const e of es) {
+    const w = norm(e.transcription || ''); let hit = 0, n = 0
+    for (let i = 0; i + 4 <= w.length; i++) { n++; if (grams.has(w.slice(i, i + 4).join(' '))) hit++ }
+    console.log(((hit / Math.max(n, 1)) * 100).toFixed(0).padStart(4) + '%', String(n).padStart(4), e.source, '|', e.title)
+  }
+  await prisma.$disconnect()
+}
+main().catch(e => { console.error('ERROR', e.message); process.exit(1) })

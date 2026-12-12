@@ -4,7 +4,7 @@ Base document: Manuscript_Chapter_1-5_Final nagud.pdf (30 November 2026), the ve
 
 ## How to use this document
 
-Each change gives its location, the current text (shortened), the revised text to paste into your Word file, and the minutes item it answers. Text marked **[TO VERIFY: …]** needs a decision or data from the proponents; all marks are listed at the end.
+Each change gives its location, the current text (shortened), the revised text to paste into your Word file, and the minutes item it answers. All marks that needed a decision were resolved on December 12, 2026; the resolutions are listed at the end.
 
 Chapter 5 must report only what Chapter 4 shows. Every figure below appears in a Chapter 4 table (Tables 9 to 11). If a Chapter 4 figure changes, for example after new pieces are tested (decision Q3), change it here too.
 
@@ -71,7 +71,7 @@ This chapter presents the summary of findings, the conclusions, and the recommen
 3. Functionality of the classification system. Rule-based pattern matching, supported by a Logistic Regression model trained on the verified entries, assigns the genre and theme labels, and every result shows its rule score, model score, and final score. On the 22 verified entries the deployed engine reached 95.5% when the rule keywords were scored on the same entries from which they were partly written; when the keywords taken only from the entry being tested were removed, it reached 90.9%, with every answer correct, and the model alone 90.9%. The rules use only the keywords whose origin is recorded. On five published pieces that were not used to build the engine, the revised engine answered four and was correct on three, but this test is small and was run again after the engine had been changed. These are estimates, not proof of accuracy on new texts. Of the 1,297 word tokens in the titles and transcriptions, 791 (61.0%) are covered by the lexicon built from SIL Webonary, the SIL Agusan Manobo dictionary (Gelacio et al., 2000), and the archive, and 287 distinct forms are still unknown. The IP leaders rated this objective Satisfied, and the riddle answers are removed before classification, as the IT expert recommended.
 :::
 
-[TO VERIFY: find how the 1,240-word and 59.3% figures were computed. If their source is found and still valid, report them next to the scan figures and explain the difference; otherwise use the revised text as it is.]
+**Resolution:** no source of the 1,240-word and 59.3% figures was found in the data or the code, so the revised text is used as it is.
 
 ### Change 5.4 — Conclusions 6 and 7 (p. 96), replace, and add conclusions 8 to 10
 
@@ -125,12 +125,12 @@ This chapter presents the summary of findings, the conclusions, and the recommen
 17. Choose the weight and threshold on new data. The selection procedure run on the 22 entries chose the present weight (0.5) and threshold (0.35). Because the final scores of the revised engine lie close together and a text that is not oral literature can pass the threshold, select them again on a separate part of new expert-labelled data, never on the pieces used to report the accuracy, and add a check that a text is oral literature before a genre is given.
 :::
 
-[TO VERIFY: decisions P7-1, P7-2, Q3 (a blind test on new expert-labelled pieces), Q5, Q6. If any of Recommendations 10 to 17 is carried out before submission, move it to the findings and report the result instead.]
+**Resolution:** none of Recommendations 10 to 17 was carried out before submission, so all remain recommendations.
 
-## Items to verify before submission
+## Resolution of the items to verify (December 12, 2026)
 
-| Mark | Change | What is needed | Decision |
-|---|---|---|---|
-| 1,240 words and 59.3% | 5.3 | Source of the old vocabulary figures, or drop them | — |
-| Recommendations 10–17 | 5.6 | Which items are done before submission | P7-1, P7-2, Q3, Q5, Q6 |
-| Test totals | 5.2 | Keep finding 11 equal to the totals of Table 11 | — |
+| Mark | Change | Resolution |
+|---|---|---|
+| 1,240 words and 59.3% | 5.3 | Not reproducible from the data or the code; replaced by the scan figures |
+| Recommendations 10–17 | 5.6 | None carried out before submission; all remain recommendations |
+| Test totals | 5.2 | Finding 11 equals the totals of Table 11 (119 tests: 117 passed, 2 need improvement, 0 failed) |

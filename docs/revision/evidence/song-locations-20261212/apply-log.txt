@@ -1,0 +1,9 @@
+reference (Kadikiluman): {"communityLocation":"Sta Maria","municipality":"Trento","barangay":"Sta Maria","province":"Agusan del Sur"}
+before: {"id":"cmvnxgnad0001awur5hbvddjs","title":"Kapoit to Kanak Kahimtang","communityLocation":"Sitio Dam, Brgy. Tudela","municipality":"Trento","barangay":"Tudela","province":"Agusan del Sur"}
+before: {"id":"cmvnxgndm0002awurbswjwf5u","title":"Kasaysayan tu Katribuhan","communityLocation":"Sitio Dam, Brgy. Tudela","municipality":"Trento","barangay":"Tudela","province":"Agusan del Sur"}
+before: {"id":"cmvnxgngu0003awurd1ls30t7","title":"Opaw on tu Kabubunganan","communityLocation":"Sitio Dam, Brgy. Tudela","municipality":"Trento","barangay":"Tudela","province":"Agusan del Sur"}
+after: {"title":"Kapoit to Kanak Kahimtang","communityLocation":"Sta Maria","barangay":"Sta Maria","municipality":"Trento"}
+after: {"title":"Kadikiluman","communityLocation":"Sta Maria","barangay":"Sta Maria","municipality":"Trento"}
+after: {"title":"Ka nilugdang iyan on usab paibabow","communityLocation":"Sitio Dam, Brgy. Tudela","barangay":"Tudela","municipality":"Trento"}
+after: {"title":"Kasaysayan tu Katribuhan","communityLocation":"Sta Maria","barangay":"Sta Maria","municipality":"Trento"}
+after: {"title":"Opaw on tu Kabubunganan","communityLocation":"Sta Maria","barangay":"Sta Maria","municipality":"Trento"}

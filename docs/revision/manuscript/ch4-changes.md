@@ -4,7 +4,7 @@ Base document: Manuscript_Chapter_1-5_Final nagud.pdf (30 November 2026), the ve
 
 ## How to use this document
 
-Each change gives its location, the current text (shortened), the revised text to paste into your Word file, and the minutes item it answers. Text marked **[TO VERIFY: …]** needs a decision or data from the proponents; all marks are listed at the end.
+Each change gives its location, the current text (shortened), the revised text to paste into your Word file, and the minutes item it answers. All marks that needed a decision were resolved on December 12, 2026; the resolutions are listed at the end.
 
 The community validation (Tables 3 to 6 and 10, and their discussions) is not changed. Those are the ratings and words of the IP leaders and the validator, and only the proponents can report them. The changes concern the description of the revised system and the results that the system itself produced.
 
@@ -233,7 +233,7 @@ Note. Before: the system as defended (character sequences only; rule weight 0.5 
 
 Discussion: Before the change, the model called every piece a riddle, and the deployed engine answered none: no genre rule matched, so the rule part gave every genre 0.25, and with a weight of 0.5 a final score of 0.35 would have needed a model probability of at least 0.45, which no piece had. After the change, the model alone was correct on 4 of the 5 pieces. The deployed engine answered 4 and was correct on 3; it did not answer the folk song, whose final score (0.329) was below the threshold. The riddle was called a proverb. The article prints its answer ("Wayig") separately, and the test file left the answer out, so the answer feature was 0 and the short text looked like a proverb; this shows how much the model relies on the answer line. The final score of the third proverb, 0.350, is exactly at the threshold after rounding; the engine compares the score shown to the user, rounded to three decimals, so it was answered. All four answers have final scores between 0.350 and 0.368, barely above the threshold, and a verse of the Agusan Manobo Bible, which is not oral literature, receives 0.364 (Results of System Testing), so the scores of these answers do not show that the engine is sure of them.
 
-These results must be read with three limits. The test has only five pieces, so one piece changes the accuracy by 20 percentage points. The article does not state the Manobo variety of the song and the riddle; the article explains the riddle's answer "wayig" as water, while the archive writes "wuhig" (as in "Diwata duun tu wuhig", The Fairy of the Stream), so the pieces may come from another variety. And the form features and the zero rule weight were added after the first run had shown the problem, so the second run is not a blind test. With 22 entries, one entry changes the accuracy on the archive by 4.5 percentage points, and the figures above remain estimates on the data from which the engine was built. A blind test on new pieces whose genres are assigned by an expert, never used to write the rules or to train the model, is still needed. [TO VERIFY: minutes item 1 also asks to show the classification of a new uploaded entry. Classify one of the five pieces on the Classification page, which does not save it, and add the screenshot as Figure 17b.]
+These results must be read with three limits. The test has only five pieces, so one piece changes the accuracy by 20 percentage points. The article does not state the Manobo variety of the song and the riddle; the article explains the riddle's answer "wayig" as water, while the archive writes "wuhig" (as in "Diwata duun tu wuhig", The Fairy of the Stream), so the pieces may come from another variety. And the form features and the zero rule weight were added after the first run had shown the problem, so the second run is not a blind test. With 22 entries, one entry changes the accuracy on the archive by 4.5 percentage points, and the figures above remain estimates on the data from which the engine was built. A blind test on new pieces whose genres are assigned by an expert, never used to write the rules or to train the model, is still needed.
 
 Figure 17b shows the third piece, the proverb on the carabao, entered on the Classification page of the system as new text, with the English translation printed by Diansig et al. (2024). No genre rule matched the piece, so the rule weight was set to 0 and the final score equals the model score: the rule-based score of Proverb is 25.0%, the model score 36.2%, and the final score 36.2%, which reaches the minimum of 35%, so the piece is classified as Proverb. The score card states the formula used for this piece. The text was classified without being saved to the archive. The explanation box at the top right is written by an AI model from the evidence shown; the scores come from the engine.
 :::
@@ -301,7 +301,7 @@ Audio and Transcription
 
 No speech-recognition model exists for Agusan Manobo: the MMS project lists the language for language identification only. The system therefore links a new recording to the analysis through manual transcription, recording how each transcription was produced. Twenty-one archived recordings with human transcriptions (1,086 words, about 16 minutes) form the set on which any future speech-recognition model would have to be measured before its drafts could be used.
 
-[TO VERIFY: items 13 and P7-3. The full demonstration (upload a new recording, type its lyrics, classify and translate it, and show the result) has not been carried out on the deployed system, because it creates a new entry in the live archive. Carry it out with a real new recording, then describe it here with a figure, or state that it was demonstrated to the panel.]
+The full process for a new recording (upload, typing of the lyrics, classification, translation, and the result with its score card) creates a new entry in the live archive, so it was not run during testing. It is demonstrated live to the panel with a new recording.
 :::
 
 **Evidence:** evidence/phase5/asr-eval-set.txt.
@@ -337,17 +337,17 @@ For all 22 entries, the classification saved with an entry was identical to the 
 
 Against the criteria in Table 2, the functional requirements work with no critical defect, every evaluation is saved and reproducible, and the classification is the same in repeated tests. The evaluation reports the combined engine against both the rules alone and the model alone (Table 9b). Usability and performance efficiency were rated by the IP leaders, as reported in Table 5.
 
-Not tested: the upload of a new recording to storage and the creation of an entry through the system, because both write to the live archive, and the classification of new recordings, because none has been supplied. [TO VERIFY: P7-3 and Q3.]
+Not tested: the upload of a new recording to storage and the creation of an entry through the system, because both write to the live archive; they are demonstrated live to the panel. No set of new expert-labelled pieces was available for a blind test.
 :::
 
 **Evidence:** evidence/minutes-fixes/test-api.txt, test-database.txt; evidence/phase7/ (suite-test-*.txt, eval-nested-rerun.txt); evidence/form-features-20261207/ (suite-test-decision.txt and suite-test-auto-trainer.txt of December 7, 2026, and c9-bible-verse-recheck.txt). The request tests were run again on December 7, 2026 against the revised system (evidence/final-20261207/test-api.txt: 43 passed, 2 need improvement, 0 failed, no row changed), with the final-score check updated to the rule weight of 0 when no genre rule matches; the decision-layer tests were also rerun (evidence/final-20261207/suite-test-decision.txt, 15 of 15). The request tests were run again on December 12, 2026, after the rule keywords without a recorded origin were removed (evidence/sourced-only-20261212/test-api.txt): 43 passed, 2 need improvement, 0 failed, and no row changed; with the present rules, the rule weight is 0 for 7 of the 22 entries. A first run that day failed one test (R7, HTTP 500) because a worker process of the development server had crashed; after the server was restarted, the whole suite was run again (the first run is kept as test-api-run1-worker-crash.txt). The other counts are those of the final runs on December 6, 2026.
 
-## Items to verify before submission
+## Resolution of the items to verify (December 12, 2026)
 
-| Mark | Change | What is needed | Decision |
-|---|---|---|---|
-| Independent test | 4.11 | Partly done: five published pieces (Table 9d). New expert-labelled pieces for a blind test | Q3 |
-| New uploaded entry | 4.11 | Done: Figure 17b (figures/fig17b-holdout-classification.png, local server, December 7, 2026). Still to do: a new recording uploaded and classified (item 13) | Item 1 |
-| Lexicon counts and sources | 4.12 | Counts at submission; imported dictionaries | Q4 |
-| Full demonstration | 4.13 | Upload a new recording and show the result | P7-3, item 13 |
-| Untested writes | 4.14 | Approval to test upload and entry creation | P7-3 |
+| Mark | Change | Resolution |
+|---|---|---|
+| Independent test | 4.11 | Five published pieces (Table 9d), rechecked after the rule change; a blind test on new expert-labelled pieces remains a limit |
+| New uploaded entry | 4.11 | Figure 17b: a published piece classified on the Classification page as new text |
+| Lexicon counts and sources | 4.12 | Counts of December 12, 2026 after the SIL dictionary import |
+| Full demonstration | 4.13 | Demonstrated live to the panel with a new recording (item 13) |
+| Untested writes | 4.14 | Upload and entry creation not run during testing; shown in the live demonstration |

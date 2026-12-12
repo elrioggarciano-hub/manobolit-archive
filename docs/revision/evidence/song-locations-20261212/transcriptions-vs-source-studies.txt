@@ -1,0 +1,24 @@
+# Read-only, 2026-12-12: share of each archive transcription's word 4-grams that occur in the text of the two source studies
+# (Catipay & Curato, 2024: GRAMMARIAN-CATIPAY-CURATO (6).pdf; Maravilla, 2024: GRAMMARIAN-MARAVILLA-EDITED (4).pdf). Columns: share, number of 4-grams, source, title
+ 100%    1 Catipay & Curato (2024) | Anino (Shadow)
+ 100%    3 Catipay & Curato (2024) | Lubi (Coconut)
+ 100%    4 Catipay & Curato (2024) | Uling (Charcoal)
+ 100%    5 Catipay & Curato (2024) | Panultihon (Change your life)
+ 100%    5 Catipay & Curato (2024) | Tubo (Sugar Cane)
+ 100%    8 Catipay & Curato (2024) | Damgo (Dream)
+ 100%    8 Catipay & Curato (2024) | Gitanom na tabako (Planted Tobacco)
+ 100%    8 Catipay & Curato (2024) | Panultihon (Peace and cure loneliness)
+ 100%    9 Catipay & Curato (2024) | Batong (Beans)
+ 100%    9 Catipay & Curato (2024) | Kahayag (Light)
+ 100%    9 Catipay & Curato (2024) | Panultihon (Trust slowly)
+ 100%   10 Catipay & Curato (2024) | Panultihon (Attitude matters most)
+ 100%   22 Catipay & Curato (2024) | Panultihon (Life is hard)
+ 100%   64 Catipay & Curato (2024) | Yumad diya tu bubungan (The Mountain Native)
+ 100%   86 Catipay & Curato (2024) | Kan isda diya tu sapa (The Fish in the Stream)
+ 100%   94 Maravilla (2024) | Kapoit to Kanak Kahimtang
+ 100%  111 Maravilla (2024) | Opaw on tu Kabubunganan
+ 100%  124 Maravilla (2024) | Kasaysayan tu Katribuhan
+ 100%  139 Catipay & Curato (2024) | Diwata duun tu wuhig (The Fairy of the Stream)
+ 100%  140 Maravilla (2024) | Ka nilugdang iyan on usab paibabow
+ 100%  162 Catipay & Curato (2024) | Tagbanwa tu Batasan (The Fairy of Misfortune)
+ 100%  163 Maravilla (2024) | Kadikiluman

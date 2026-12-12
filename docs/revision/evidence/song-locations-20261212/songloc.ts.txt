@@ -1,0 +1,30 @@
+// Corrects the recording location of 3 folk songs to Maravilla (2024, Table 1, p. 36): Songs 2-5 at Sta. Maria, Trento.
+// Only communityLocation and barangay change; values copied from the entry already recorded at Sta. Maria (Kadikiluman).
+// Dry run by default; --apply writes, with a JSON backup and one AuditLog row per entry. Approved by the user on 2026-12-12.
+import 'dotenv/config'
+import fs from 'fs'
+import { prisma } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/database/prisma'
+const TITLES = ['Kapoit to Kanak Kahimtang', 'Kasaysayan tu Katribuhan', 'Opaw on tu Kabubunganan']
+const APPLY = process.argv.includes('--apply'), BACKUP = process.argv[2]
+async function main() {
+  const ref = await prisma.literatureEntry.findFirst({ where: { title: 'Kadikiluman' }, select: { communityLocation: true, municipality: true, barangay: true, province: true } })
+  if (!ref || ref.barangay !== 'Sta Maria') throw new Error('reference entry not as expected: ' + JSON.stringify(ref))
+  const rows = await prisma.literatureEntry.findMany({ where: { title: { in: TITLES } }, select: { id: true, title: true, communityLocation: true, municipality: true, barangay: true, province: true } })
+  if (rows.length !== 3) throw new Error('expected 3 entries, got ' + rows.length)
+  console.log('reference (Kadikiluman):', JSON.stringify(ref))
+  for (const r of rows) console.log('before:', JSON.stringify(r))
+  if (!APPLY) { console.log('dry run; nothing written'); return }
+  fs.writeFileSync(BACKUP, JSON.stringify({ takenAt: new Date().toISOString(), rows }, null, 1))
+  await prisma.$transaction(async tx => {
+    for (const r of rows) {
+      const after = { communityLocation: ref.communityLocation, barangay: ref.barangay }
+      await tx.literatureEntry.update({ where: { id: r.id }, data: after })
+      await tx.auditLog.create({ data: { action: 'UPDATE', entityType: 'LiteratureEntry', entityId: r.id, actor: 'researcher (scripted, approved 2026-12-12)',
+        summary: `Recording location corrected to the source study (Maravilla, 2024, Table 1, p. 36): "${r.title}" was recorded at Sta. Maria, Trento`,
+        before: JSON.stringify({ communityLocation: r.communityLocation, barangay: r.barangay }), after: JSON.stringify(after) } })
+    }
+  })
+  const now = await prisma.literatureEntry.findMany({ where: { type: 'FOLK_SONG' }, select: { title: true, communityLocation: true, barangay: true, municipality: true } })
+  for (const r of now) console.log('after:', JSON.stringify(r))
+}
+main().then(() => prisma.$disconnect()).catch(e => { console.error('ERROR', String(e.message).split('\n').slice(-3).join(' ')); process.exit(1) })

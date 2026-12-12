@@ -11,10 +11,10 @@
    "Limits stated in the manuscript: only 5 test pieces; the second run is not blind; final scores are close to the threshold, and a Bible verse also receives a genre. A further search of published studies (December 12, 2026) found no other piece of the four genres printed in full with its genre."
   ],
   "pages": [
-   "Ch. 1: pp. 4, 8–9",
-   "Ch. 3: pp. 45–49, 72–75",
-   "Ch. 4: pp. 118–126 (Tables 9–9d, Figure 17b)",
-   "Ch. 5: pp. 135, 138–140, 144–146"
+   "Ch. 1: pp. 4, 7–9",
+   "Ch. 3: pp. 44–48, 71–75",
+   "Ch. 4: pp. 117–125 (Tables 9–9d, Figure 17b)",
+   "Ch. 5: pp. 134, 137–139, 143–145"
   ],
   "status": "Partly complied. A blind test on new expert-labelled pieces is still needed; Figure 17b shows a new piece classified on the page; an uploaded entry with a new recording will be shown with item 13."
  },
@@ -28,8 +28,8 @@
    "The same decision is used on the Classification page, when an entry is saved, on the entry page, and in the Review Queue."
   ],
   "pages": [
-   "Ch. 3: pp. 42–50 (Formulas 1–8)",
-   "Ch. 4: pp. 95–104 (Figures 14–17a)"
+   "Ch. 3: pp. 41–49 (Formulas 1–8)",
+   "Ch. 4: pp. 94–103 (Figures 14–17a)"
   ],
   "status": "Complied"
  },
@@ -47,10 +47,10 @@
    "December 12, 2026: the production genre rules now use only the 109 terms with a recorded origin (Folktale 21, Riddle 30, Proverb 35, Folk Song 23); the other 335 genre terms were removed from the rules but kept in the repository (not deleted; earlier rules saved; audit log). Evaluation run again: rules alone answer fewer entries but every rule answer is correct; deployed engine 20 of 22 with no wrong answer."
   ],
   "pages": [
-   "Ch. 2: pp. 18–20 (Table A)",
-   "Ch. 3: pp. 42–43",
-   "Ch. 4: p. 101",
-   "Ch. 5: pp. 145–147"
+   "Ch. 2: pp. 17–19 (Table A)",
+   "Ch. 3: pp. 41–42",
+   "Ch. 4: p. 100",
+   "Ch. 5: pp. 144–146"
   ],
   "status": "Complied. Every genre keyword in use has a recorded origin (15 from the literature with page, 94 discovered from the verified entries; no folktale keyword from the literature), and detected keywords are highlighted. The 460 theme keywords still need sources (Recommendation 11)."
  },
@@ -63,8 +63,8 @@
    "The result page has separate sections: genre (score card and highlighted rule terms), themes (rule terms and the similar verified entries that support each theme), and location (the place and its basis: named in the text, recorded with the entry, or the source; otherwise “Location Not Identified”)."
   ],
   "pages": [
-   "Ch. 3: pp. 42–43",
-   "Ch. 4: pp. 97, 101–104"
+   "Ch. 3: pp. 41–42",
+   "Ch. 4: pp. 96, 100–103"
   ],
   "status": "Complied"
  },
@@ -80,9 +80,9 @@
    "Coverage increased: with 4,950 entries of the SIL Philippines Agusan Manobo dictionary (Gelacio et al., 2000), the lexicon covers 61.0% of the archive's words, up from 40.4%; translation tests rerun and passed."
   ],
   "pages": [
-   "Ch. 3: pp. 51–55",
-   "Ch. 4: pp. 105, 127–128 (Table 9e)",
-   "Ch. 5: pp. 137–139, 145–147"
+   "Ch. 3: pp. 50–54",
+   "Ch. 4: pp. 104, 126–127 (Table 9e)",
+   "Ch. 5: pp. 136–138, 144–146"
   ],
   "status": "Complied"
  },
@@ -95,8 +95,8 @@
    "The Translator translates while the user types (0.4 s after the last keystroke), with no button. The New Entry form and the Classification page also suggest translations automatically."
   ],
   "pages": [
-   "Ch. 3: pp. 52–53",
-   "Ch. 4: pp. 99, 105"
+   "Ch. 3: pp. 51–52",
+   "Ch. 4: pp. 98, 104"
   ],
   "status": "Complied"
  },
@@ -111,10 +111,10 @@
    "4,950 entries of the SIL Philippines Agusan Manobo dictionary (Gelacio et al., 2000) were imported: the lexicon now has 5,148 distinct forms and covers 61.0% of the archive's words; 119 queued forms are now known and 287 await meanings from speakers."
   ],
   "pages": [
-   "Ch. 2: p. 28",
-   "Ch. 3: pp. 54–55",
-   "Ch. 4: pp. 106, 127–128 (Table 9f)",
-   "Ch. 5: pp. 137–138, 142–143, 145–146"
+   "Ch. 2: p. 27",
+   "Ch. 3: pp. 53–54",
+   "Ch. 4: pp. 105, 126–127 (Table 9f)",
+   "Ch. 5: pp. 136–137, 141–142, 144–145"
   ],
   "status": "Complied"
  },
@@ -127,7 +127,7 @@
    "When an entry is created or edited, its words are compared with the lexicon; known words (including affixed forms) are skipped, and only unrecorded forms go to the review queue."
   ],
   "pages": [
-   "Ch. 3: pp. 54–58"
+   "Ch. 3: pp. 53–58"
   ],
   "status": "Complied"
  },
@@ -140,7 +140,7 @@
    "A word already in the lexicon or the queue is refused before saving, and the database enforces uniqueness. Possible duplicates (spelling variants, affixed forms, similar spellings, Formula 12b) are shown to the reviewer and never merged automatically."
   ],
   "pages": [
-   "Ch. 3: pp. 54–57"
+   "Ch. 3: pp. 53–57"
   ],
   "status": "Complied"
  },
@@ -153,7 +153,7 @@
    "Admin › Vocabulary Review: approve (only with a meaning), edit, or reject each word; every decision is recorded in the audit log."
   ],
   "pages": [
-   "Ch. 4: p. 106 (Figure 18a)"
+   "Ch. 4: p. 105 (Figure 18a)"
   ],
   "status": "Complied"
  },
@@ -166,7 +166,7 @@
    "The lexicon dashboard shows the distinct forms and original rows, the words added through review, the words waiting for review, the entries per source, and the latest additions."
   ],
   "pages": [
-   "Ch. 4: pp. 106, 127–128"
+   "Ch. 4: pp. 105, 126–127"
   ],
   "status": "Complied"
  },
@@ -180,9 +180,9 @@
    "Automatic speech recognition is not used, because no model exists for Agusan Manobo."
   ],
   "pages": [
-   "Ch. 1: pp. 16–17",
-   "Ch. 3: pp. 57–59",
-   "Ch. 4: pp. 99, 128–129"
+   "Ch. 1: pp. 15–16",
+   "Ch. 3: pp. 56–58",
+   "Ch. 4: pp. 98, 127–129"
   ],
   "status": "Complied (manual lyrics entry)"
  },
@@ -196,7 +196,7 @@
    "The full demonstration needs a new recording with its lyrics; it can be carried out before the panel."
   ],
   "pages": [
-   "Ch. 4: pp. 128–129"
+   "Ch. 4: pp. 127–129"
   ],
   "status": "Not yet complied (demonstration to be scheduled)"
  },
@@ -209,8 +209,8 @@
    "Every score card shows the formula (final = 0.5 × rule score + 0.5 × model score; model score alone when no genre rule matches), the threshold 0.35, the minimum of three words, and the reason whenever the system abstains (Unclassified)."
   ],
   "pages": [
-   "Ch. 3: pp. 47–50 (Formulas 7–8)",
-   "Ch. 4: p. 101"
+   "Ch. 3: pp. 46–49 (Formulas 7–8)",
+   "Ch. 4: p. 100"
   ],
   "status": "Complied"
  },
@@ -223,8 +223,8 @@
    "Admin › Evaluation History lists every saved run with its date, protocol and data, accuracy and coverage, precision, recall and F1-score (macro and weighted), the confusion matrix, and the prediction for every entry."
   ],
   "pages": [
-   "Ch. 3: pp. 74, 81 (Formula 14)",
-   "Ch. 4: pp. 120–123 (Tables 9b–9d)"
+   "Ch. 3: pp. 73–74, 80–81 (Formula 14)",
+   "Ch. 4: pp. 119–122 (Tables 9b–9d)"
   ],
   "status": "Complied"
  },
@@ -238,7 +238,7 @@
    "0.79 = macro precision (0.7917) and macro recall (0.7938) of the rules alone, stored in the same record as 72.7%, 77.3%, and 90.9%: the metrics of the model shown at the defense (auto-20261126-141054, November 26, 2026). Reported in Table 9a. The Dashboard labels the figures as in-sample."
   ],
   "pages": [
-   "Ch. 4: pp. 109, 118–123 (Figure 20; Tables 9–9d)"
+   "Ch. 4: pp. 108, 117–122 (Figure 20; Tables 9–9d)"
   ],
   "status": "Complied. The source of every figure, including 0.79, is identified, and all are saved with their data, date, and results."
  }

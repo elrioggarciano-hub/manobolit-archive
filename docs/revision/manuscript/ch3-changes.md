@@ -6,7 +6,7 @@ Base document: Manuscript_Chapter_1-5_Final nagud.pdf (30 November 2026), the ve
 
 Each change gives its location, the current text (shortened), the revised text to paste into your Word file, and the minutes item it answers. Minutes items are numbered as in the official minutes (F-TGN-004, items 1 to 16). "Summary" refers to the summary paragraph of the minutes.
 
-Text marked **[TO VERIFY: …]** depends on a decision or on data that only the proponents can supply. Do not submit the chapter until every such mark is resolved. All marks are listed again at the end of this document.
+All marks that needed a decision or data were resolved on December 12, 2026; the resolutions are listed at the end of this document.
 
 Every number in the revised text was taken from the system or from the saved evaluation records on 4 to 6 December 2026. The evidence files are named in the notes, under docs/revision/evidence/ in the project folder.
 
@@ -181,7 +181,7 @@ When no trained model is active, the machine-learning score in Formula 7 is the 
 **Why:** when an archive entry is classified, the most similar verified entry is the entry itself, so its own verified themes are counted as evidence. Phase 7 test C8 found this for all 63 themes shown for the 22 archive entries.
 
 ::: revised
-When an entry that is already in the archive is classified, its own verified record is among the similar entries of Formula 10, so its own themes support the result. The system discloses this with every theme to which it applies. The themes shown for archive entries are therefore a description of the archive, not evidence that the theme rules work on new texts. The similar-entry memory also contains author-written training texts that are not field data. [TO VERIFY: the number of author-written training texts in the TrainingCorpusDocument table at submission time, and whether to keep them.]
+When an entry that is already in the archive is classified, its own verified record is among the similar entries of Formula 10, so its own themes support the result. The system discloses this with every theme to which it applies. The themes shown for archive entries are therefore a description of the archive, not evidence that the theme rules work on new texts. The similar-entry memory also contains 17 training texts besides the verified entries: 7 are copies of archive pieces, and 10 were written by the proponents to describe genres that the archive does not contain (3 myths, 2 legends, 2 folktales, 2 epics, and 1 chant). The 10 author-written texts are not field data; they are kept and labelled as author-written in the system, and they are not used by the trained genre model, which learns only from the 22 verified entries.
 :::
 
 ### Change 3.11 — Table 1, worked example (p. 38), one sentence after the table
@@ -245,7 +245,7 @@ An administrator approves, edits, or rejects each queued word. Approval requires
 
 Words from an existing dictionary or word list are brought in through the same queue. An import requires the identifier of the source, its citation, and its license or permission, which stay attached to every imported word, and the source's translations are shown to the reviewer as proposals. A lexicon dashboard shows the number of distinct forms, the original lexicon, the words added through review, the size of the queue, and the number of entries from each source. A published dictionary that has already been verified by its compilers can also be imported directly into the lexicon; its source is then recorded on every imported entry, and the import is written to the audit log.
 
-At the time of revision, the lexicon holds 5,216 word rows, which represent 5,148 distinct Manobo forms. They are the 266 original rows (158 from SIL Webonary and 108 from the archive word list, representing 198 distinct forms) and 4,950 entries of the Agusan Manobo dictionary of SIL Philippines (Gelacio et al., 2000), each with its English meaning, imported on December 12, 2026. The review queue holds 406 candidate forms extracted from the 22 entries before the dictionary was imported; 119 of them are now found in the lexicon (103 directly and 16 as a dictionary root with a known affix), so 287 forms remain unknown. No queued word has yet been approved, because a meaning must come from a speaker or a cited source. [TO VERIFY: the license or permission under which the SIL dictionary data is used in the system.]
+At the time of revision, the lexicon holds 5,216 word rows, which represent 5,148 distinct Manobo forms. They are the 266 original rows (158 from SIL Webonary and 108 from the archive word list, representing 198 distinct forms) and 4,950 entries of the Agusan Manobo dictionary of SIL Philippines (Gelacio et al., 2000), each with its English meaning, imported on December 12, 2026. The review queue holds 406 candidate forms extracted from the 22 entries before the dictionary was imported; 119 of them are now found in the lexicon (103 directly and 16 as a dictionary root with a known affix), so 287 forms remain unknown. No queued word has yet been approved, because a meaning must come from a speaker or a cited source. The dictionary entries were taken from the online edition of the dictionary published by SIL Philippines on SIL Webonary. The dictionary remains the work of its authors and SIL Philippines; it is used in this study only for non-commercial academic research, every imported entry is marked with its source, and the dictionary is cited as Gelacio et al. (2000).
 :::
 
 ### Change 3.14 — Learning from New Entries (pp. 40–41), add items 6 and 7
@@ -274,7 +274,7 @@ Each entry with a recording has an audio player, and its complete Manobo transcr
 
 A new recording becomes text through manual transcription. The entry editor provides a transcription player with three-second skips, playback at 0.5, 0.75, and 1 times the normal speed, and keyboard shortcuts that work while typing. Each transcription records how it was produced: copied from the source study or document; typed by a person while listening to the recording; a speech-recognition draft corrected by a person who listened to the recording; or a speech-recognition draft not yet reviewed. The name of the person and the date are required when a person listened to the recording. The transcription and its translation are then classified and translated like any other entry. A recording can also be played on the Classification page next to the text box without being uploaded.
 
-Automatic speech recognition is not used. The Massively Multilingual Speech (MMS) project of Meta lists Agusan Manobo (msm) for language identification only, with no speech-recognition model (Pratap et al., 2024). [TO VERIFY: add this reference to the reference list (full entry in the Chapter 2 change document), or cite the MMS language-coverage page with its access date of December 4, 2026.] The system has an optional, switched-off connection for a speech-recognition service, and its output can only be stored as a draft that a person must review before the entry can be verified. A candidate model for a related Manobo variety would first have to be measured on the 21 archived recordings with word and character error rates. [TO VERIFY: decision Q6. If such a model is tested, report its error rates here; otherwise keep this paragraph as it is.]
+Automatic speech recognition is not used. The Massively Multilingual Speech (MMS) project of Meta lists Agusan Manobo (msm) for language identification only, with no speech-recognition model (Pratap et al., 2024). The system has an optional, switched-off connection for a speech-recognition service, and its output can only be stored as a draft that a person must review before the entry can be verified. A candidate model for a related Manobo variety would first have to be measured on the 21 archived recordings with word and character error rates.
 :::
 
 ### Change 3.16 — Figure 4 description (pp. 43–44)
@@ -324,7 +324,7 @@ Figure 10 shows the research dashboard. It summarizes the archive by genre accor
 **Answers:** general (data provenance).
 
 ::: revised
-The way each existing transcription was produced (copied from the source study or typed from the recording) was not recorded at the time and is left blank in the system rather than assumed. [TO VERIFY: decision Q7. State how the 22 transcriptions were produced, and confirm the recording locations of the five folk songs. The source document lists song 1 at Sitio Dam, Barangay Tudela, and songs 2 to 5 at Sta. Maria, Trento; the database lists songs 1 to 4 at Tudela.]
+The 22 transcriptions of the archive were taken from the transcriptions printed in the two source studies (Catipay & Curato, 2024; Maravilla, 2024): every sequence of four words in each of the 22 transcriptions occurs in the text of these studies. The recording locations follow Maravilla (2024, p. 36): the first folk song was recorded at Sitio Dam, Barangay Tudela, and the other four at Sta. Maria, Trento. Three songs had been entered at Tudela; their locations were corrected on December 12, 2026, and the correction is recorded in the audit log.
 :::
 
 ### Change 3.20 — Data Analysis (pp. 54–55), replace the paragraph on classification accuracy and Formula 14
@@ -445,15 +445,15 @@ The features are taken from the original text, before the cleaning of step 1 rem
 
 **Note:** typeset l(d) and the vector x_d with the equation editor. Code: lib/classification/formFeatures.ts; the trained model stores the three features as a vectorizer named "form", and the system checks on upload that the model reproduces its own probabilities.
 
-## Items to verify before submission
+## Resolution of the items to verify (December 12, 2026)
 
-| Mark | Change | What is needed | Decision |
-|---|---|---|---|
-| Keyword citations | 3.5 | Done: 15 genre terms (literature) and 94 (discovered from entries), December 7, 2026; the other 335 genre terms removed from the production rules and kept in the repository, December 12, 2026. Theme terms (460): source not yet recorded | Item 3, D4 |
-| Weight and threshold | 3.7 | Resolved on December 7, 2026: the selection on the revised model chose w = 0.5 and τ = 0.35, the fixed values | D1 |
-| Author-written training texts | 3.10 | Their number at submission, and whether to keep them | — |
-| Dictionary sources | 3.13 | Sources imported, with licenses; final counts | Q4 |
-| MMS reference | 3.15 | Add the reference or cite the page with its access date | — |
-| Speech recognition | 3.15 | Whether a related-variety model is tested | Q6 |
-| Transcription source; song locations | 3.19 | How the 22 transcriptions were produced; locations of the five songs | Q7 |
-| Hold-out test | 3.20 | Partly done: five published pieces tested (Diansig et al., 2024). New expert-labelled pieces are still needed for a blind test | Q3 |
+| Mark | Change | Resolution |
+|---|---|---|
+| Keyword citations | 3.5 | 15 genre terms from the literature and 94 discovered from entries (December 7, 2026); the other 335 genre terms removed from the production rules and kept in the repository (December 12, 2026). Theme terms (460): sources to be recorded (Recommendation 11) |
+| Weight and threshold | 3.7 | The selection on the revised model chose w = 0.5 and τ = 0.35, the fixed values (December 7 and 12, 2026) |
+| Author-written training texts | 3.10 | 17 training texts: 7 copies of archive pieces and 10 author-written texts of genres absent from the archive; kept and labelled, not used by the trained genre model |
+| Dictionary sources | 3.13 | SIL Webonary (158 entries) and the SIL Philippines dictionary from Webonary (Gelacio et al., 2000; 4,950 entries), used for non-commercial academic research with attribution |
+| MMS reference | 3.15 | Pratap et al. (2024) is in the reference list |
+| Speech recognition | 3.15 | No model tested; Recommendation 14 |
+| Transcription source; song locations | 3.19 | Transcriptions taken from the source studies (verified word by word); locations corrected to Maravilla (2024, p. 36) |
+| Hold-out test | 3.20 | Five published pieces tested (Diansig et al., 2024); a blind test on new expert-labelled pieces remains a limit (Recommendation 10) |

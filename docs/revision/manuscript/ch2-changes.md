@@ -4,7 +4,7 @@ Base document: Manuscript_Chapter_1-5_Final nagud.pdf (30 November 2026), the ve
 
 ## How to use this document
 
-Each change gives its location, the revised text to paste into your Word file, and the minutes item it answers. Text marked **[TO VERIFY: …]** needs a decision or data from the proponents; all marks are listed at the end.
+Each change gives its location, the revised text to paste into your Word file, and the minutes item it answers. All marks that needed a decision were resolved on December 12, 2026; the resolutions are listed at the end.
 
 **New references.** The change documents cite nine works that were not in the reference list. They were merged into the reference list in alphabetical order on December 12, 2026 (MANOBOLIT_REFERENCE_REVISED_v3), with APA 7 italics, so the manuscript no longer has a separate "References Added in the Revision" section. Their publication details were checked on December 7, 2026 against Crossref (the DOI registry) and the official JMLR citation records, and are given below in APA 7 style, ready to add to the reference list. Read at least the abstract of each before citing it, so that you can answer questions about it.
 
@@ -137,9 +137,9 @@ Automatic speech recognition could turn a new recording into a draft transcripti
 
 **Note:** the coverage of Agusan Manobo was checked on the MMS language-coverage page on December 4, 2026. Cite that page with its access date if your format requires it.
 
-## Items to verify before submission
+## Resolution of the items to verify (December 12, 2026)
 
-| Mark | Change | What is needed | Decision |
-|---|---|---|---|
-| Genre markers (Table A) | 2.1 | Table A completed from the source studies, and source and page entered for the 15 terms that match it (December 7, 2026). Still to do: the 184 genre terms of the four genres with no recorded source | Item 3, D4 |
-| Folk-song subgenres | 2.1 | Stated from Maravilla (2024, p. 6); subgenres left to a later study | Q5 |
+| Mark | Change | Resolution |
+|---|---|---|
+| Genre markers (Table A) | 2.1 | Table A completed from the source studies; the production genre rules use only the 109 keywords with a recorded origin (Chapter 3, Change 3.5) |
+| Folk-song subgenres | 2.1 | Stated from Maravilla (2024, p. 6); subgenres left to a later study (Recommendation 15) |
