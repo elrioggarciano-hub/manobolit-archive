@@ -1,0 +1,26 @@
+// Read-only: lexicon coverage of the 22 archive entries with the current lexicon (same code as the
+// vocabulary scan, extractCandidates, but nothing is written to the queue or the lexicon).
+import 'dotenv/config'
+import { prisma } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/database/prisma'
+import { getBaseLexicon } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/translation/lexiconStore'
+import { extractCandidates } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/lexicon/vocabulary'
+import { lexiconStats } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/lexicon/vocabularyStore'
+import { normalizeToken } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/text/normalize'
+import { validateSingleWord } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/translation/webonaryValidator'
+async function main() {
+  const lex = await getBaseLexicon()
+  console.log('lexicon origin', lex.origin, '| words', lex.words.length, '| webonary entries', (lex as any).webonary?.length)
+  const entries = await prisma.literatureEntry.findMany({ select: { id: true, title: true, manoboTitle: true, transcription: true } })
+  let total = 0, known = 0; const cands = new Set<string>()
+  for (const e of entries) { const r = extractCandidates([e.manoboTitle, e.transcription].filter(Boolean).join('\n'), lex); total += r.totalWords; known += r.knownWords; r.candidates.forEach(c => cands.add(c.normalized)) }
+  console.log('entries', entries.length, '| word tokens', total, '| known', known, `(${(100 * known / total).toFixed(1)}%)`, '| distinct unknown forms', cands.size)
+  const pend = await prisma.pendingVocabulary.findMany({ where: { status: 'PENDING' }, select: { normalized: true, occurrences: true } })
+  const nowKnown = pend.filter(p => !cands.has(p.normalized))
+  const statuses: Record<string, number> = {}
+  nowKnown.forEach(p => { const s = validateSingleWord(p.normalized, lex).status; statuses[s] = (statuses[s] || 0) + 1 })
+  console.log('pending 406 now covered by lexicon:', nowKnown.length, statuses, '| sample', nowKnown.slice(0, 15).map(p => p.normalized).join(', '))
+  const st = await lexiconStats()
+  console.log('lexiconStats', JSON.stringify({ wordRows: st.lexicon.wordRows, distinct: st.lexicon.distinctWordForms, baseline266: st.baseline266, queue: st.queue, sources: st.sources }))
+  await prisma.$disconnect()
+}
+main().catch(e => { console.error('ERROR', String(e.message).split('\n').slice(-3).join(' ')); process.exit(1) })

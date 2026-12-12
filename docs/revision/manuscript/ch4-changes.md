@@ -264,7 +264,7 @@ Table 9e. Translation Tests
 
 Note. Each archive text is stored with its own translation, so an archive text translates completely as a verified phrase. This shows that the stored translations are retrieved, not that new texts are translated well. The tests check that stored translations are returned and labelled correctly; whether a stored translation is correct Manobo can only be judged by a speaker.
 
-All 22 entries were scanned for vocabulary. Table 9f presents the result.
+All 22 entries were scanned for vocabulary, and the lexicon was then expanded with the Agusan Manobo dictionary of SIL Philippines (Gelacio et al., 2000). Table 9f presents the result.
 
 Table 9f. Lexicon and Vocabulary Extraction
 
@@ -272,17 +272,23 @@ Table 9f. Lexicon and Vocabulary Extraction
 |---|---|
 | Original lexicon rows (158 SIL Webonary and 108 archive words) | 266 |
 | Distinct Manobo forms in the original lexicon | 198 |
+| Entries imported from the SIL Agusan Manobo dictionary (Gelacio et al., 2000) | 4,950 |
+| Lexicon word rows after the import | 5,216 |
+| Distinct Manobo forms after the import | 5,148 |
 | Word tokens in the titles and transcriptions of the 22 entries | 1,297 |
-| Tokens already covered by the lexicon | 524 (40.4%) |
-| Distinct forms not in the lexicon, placed in the review queue | 406 |
+| Tokens covered by the original lexicon | 524 (40.4%) |
+| Tokens covered by the lexicon after the import | 791 (61.0%) |
+| Distinct forms placed in the review queue (scan before the import) | 406 |
+| Queued forms now found in the lexicon (103 directly, 16 as a root with an affix) | 119 |
+| Distinct forms still not in the lexicon | 287 |
 | Queued forms that also occur in the Agusan Manobo New Testament | 110 |
 | Queued forms with a possible duplicate or spelling variant | 116 |
 | Queued forms approved so far | 0 |
 
-Discussion: The panel asked that the lexicon grow from 266 toward about 1,000 words. The 266 figure counts lexicon rows; the rows represent 198 distinct forms because some words have more than one meaning or source. The 406 queued forms are candidates, not new words: they include particles, personal names, Bisaya and Spanish loanwords, and spelling variants of one another, and each needs a meaning from a speaker or a cited source before approval. Even if all of them were approved, the lexicon would have about 600 forms, so reaching 1,000 requires an existing dictionary or word list with a known license, imported through the review queue. [TO VERIFY: decision Q4, and the counts at submission time. If words were approved or a dictionary was imported, update Table 9f.]
+Discussion: The panel asked that the lexicon grow from 266 toward about 1,000 words. The 266 figure counted lexicon rows, which represent 198 distinct forms because some words have more than one meaning or source. With the 4,950 entries of the SIL dictionary (Gelacio et al., 2000), the lexicon now holds 5,148 distinct forms, and the share of the archive's words that the lexicon covers rose from 40.4% to 61.0%. The coverage was computed on December 12, 2026 with the same word check that the vocabulary scan uses, without changing the queue. The 287 forms that are still unknown include particles, personal names, Bisaya and Spanish loanwords, and spelling variants of one another; each needs a meaning from a speaker or a cited source before approval. Coverage is the share of words found in the lexicon; whether each dictionary meaning fits the sense of a word in a given text can be judged only by a speaker.
 :::
 
-**Evidence:** evidence/phase7/test-api.txt (T1–T10); evidence/phase2/vocabulary-scan.txt.
+**Evidence:** evidence/phase7/test-api.txt (T1–T10); evidence/phase2/vocabulary-scan.txt; evidence/lexicon-sil-20261212/ (coverage after the dictionary import, translation tests rerun with 9 of 9 passed, and live translator checks).
 
 ### Change 4.13 — New subsection: "Audio and Transcription"
 

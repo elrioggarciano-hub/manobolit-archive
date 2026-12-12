@@ -1,0 +1,7 @@
+# Live translator checks, https://manobolit-archive.vercel.app/api/translate, 2026-12-12 (deployed commit dcac574)
+POST {"text":"abaga","sourceLang":"msm","targetLang":"en"}
+ -> shoulder | matched 1 / 1 | statuses ['VERIFIED_SIL']
+POST {"text":"usahay tikang bintana","sourceLang":"msm","targetLang":"en"}
+ -> sometimes tall window | matched 3 / 3 | statuses ['VERIFIED_SIL', 'VERIFIED_SIL', 'VERIFIED_SIL']
+POST {"text":"shoulder","sourceLang":"en","targetLang":"msm"}
+ -> abaga | matched 1 / 1 | statuses ['VERIFIED_SIL']

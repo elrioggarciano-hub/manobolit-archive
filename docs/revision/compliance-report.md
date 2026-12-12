@@ -12,7 +12,7 @@
 
 **Date of this report:** December 7, 2026 (updated after the hold-out test and the revision of the model on the same day)
 
-**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v10 (tracked and clean versions, 142 pages). Page numbers in this report refer to the clean version.
+**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v11 (tracked and clean versions, 144 pages). Page numbers in this report refer to the clean version.
 
 ## Purpose
 
@@ -30,9 +30,9 @@ The revised system was deployed to the public website (https://manobolit-archive
 | 2 | Classification | Rule score, model score, and final decision for every result | Complied |
 | 3 | Classification | Keyword list per genre based on literature; highlight keywords | Partly complied |
 | 4 | Classification | Criteria and evidence for theme, genre, and location | Complied |
-| 5 | Translation | Increase coverage; recompute confidence; list words with no equivalent | Partly complied |
+| 5 | Translation | Increase coverage; recompute confidence; list words with no equivalent | Complied |
 | 6 | Translation | Translate automatically while typing | Complied |
-| 7 | Lexicon | Extract new words from all songs and oral literature | Partly complied |
+| 7 | Lexicon | Extract new words from all songs and oral literature | Complied |
 | 8 | Lexicon | Detect new words in uploads; keep only unrecorded words | Complied |
 | 9 | Lexicon | Duplicate check before saving | Complied |
 | 10 | Lexicon | Admin queue to approve, edit, or reject | Complied |
@@ -43,7 +43,7 @@ The revised system was deployed to the public website (https://manobolit-archive
 | 15 | Results | Evaluation page with confusion matrix, precision, recall, F1 | Complied |
 | 16 | Results | Actual test results behind 72.7%, 77%, 90.9%, and 0.79 | Partly complied |
 
-Ten items are complied, five are partly complied, and one is not yet complied. The items not fully complied need data that the system cannot produce by itself: new expert-labelled pieces, literature sources with pages, word meanings from speakers, and a new recording. They are explained under each item.
+Twelve items are complied, three are partly complied, and one is not yet complied. The items not fully complied need data that the system cannot produce by itself: new expert-labelled pieces, literature sources with pages, the source of one figure, and a new recording. They are explained under each item.
 
 ## Items 1 to 4: Classification
 
@@ -66,7 +66,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History.
-- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 8–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 44–47, 69–72); Chapter 4, Tables 9 to 9d and Figure 17b (pp. 115–122); Chapter 5, Finding 7 and Recommendation 10 (pp. 131, 140).
+- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 8–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 45–48, 71–74); Chapter 4, Tables 9 to 9d and Figure 17b (pp. 117–124); Chapter 5, Finding 7 and Recommendation 10 (pp. 133, 142–143).
 
 **Status:** Partly complied. A separate test was carried out, but on five published pieces only.
 
@@ -93,7 +93,7 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Where to see it:**
 - System: the Classification page (score card); any entry page (final score with its two parts); Admin Panel › Review Queue.
-- Manuscript: Chapter 3, Formulas 5 to 8 (pp. 44–48); Chapter 4, Figures 14, 15, 17, and 17a (pp. 92–101).
+- Manuscript: Chapter 3, Formulas 5 to 8 (pp. 45–49); Chapter 4, Figures 14, 15, 17, and 17a (pp. 94–103).
 
 **Status:** Complied.
 
@@ -154,15 +154,16 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 - **Words with no equivalent:** every untranslated word is listed below the translation.
 - **Learned suggestions:** word pairs learned from the parallel texts are shown as suggestions and are not counted as translated.
 - **Phrase-level translation:** phrases are matched before single words.
-- **Testing:** nine of ten translation tests passed. A word with several stored meanings is always given its first meaning; this needs improvement.
+- **Coverage increased:** 4,950 entries of the Agusan Manobo dictionary of SIL Philippines (Gelacio et al., 2000) were added to the lexicon on December 12, 2026. The share of the archive's words found in the lexicon rose from 40.4% to 61.0% (791 of 1,297 word tokens).
+- **Testing:** nine of ten translation tests passed. A word with several stored meanings is always given its first meaning; this needs improvement. After the dictionary import, the nine translation pipeline tests were run again and all passed, and the live translator translated words from the dictionary in both directions (for example, abaga to "shoulder" and "shoulder" to abaga).
 
 **Where to see it:**
 - System: the Manobo Translator; the translations suggested in the New Entry form and on the Classification page.
-- Manuscript: Chapter 3, Translation (Formula 12a, pp. 50–53); Chapter 4, Figure 18 and Table 9e (pp. 102, 123).
+- Manuscript: Chapter 3, Translation (Formula 12a, pp. 51–54); Chapter 4, Figure 18 and Table 9e (pp. 104, 125–126).
 
-**Status:** Partly complied. The confidence is recomputed and the untranslated words are identified; coverage itself has not increased.
+**Status:** Complied. Coverage has increased, the confidence is recomputed as coverage, and the untranslated words are identified.
 
-**Remaining:** coverage rises only when new words are approved with meanings (items 7 and 10). The errors in the English translations can be corrected only by speakers or a published source. The system does not invent translations.
+**Remaining:** coverage rises further only when the 287 words still unknown are approved with meanings (items 7 and 10). Whether a dictionary meaning fits a word in a given text, and the errors in the English translations, can be judged only by speakers. The system does not invent translations.
 
 ### Item 6. Automatic translation
 
@@ -190,22 +191,23 @@ Ten items are complied, five are partly complied, and one is not yet complied. T
 
 **Action taken:**
 - All 22 entries (17 oral literature selections and 5 folk songs) were scanned.
-- Of their 1,297 word tokens, 524 (40.4%) are already in the lexicon.
+- Of their 1,297 word tokens, 524 (40.4%) were in the original lexicon.
 - The remaining 406 distinct forms were placed in the review queue. Of these, 110 also occur in the Agusan Manobo New Testament, and 116 are flagged as possible duplicates or spelling variants.
 - The 266 words of the original lexicon are 266 rows, which represent 198 distinct forms.
-- An importer for existing dictionaries, with source and licence, is ready.
+- **Lexicon expanded:** 4,950 entries of the Agusan Manobo dictionary of SIL Philippines (Gelacio et al., 2000), each with its English meaning, were imported on December 12, 2026, with the source recorded on every entry and the import written to the audit log. The lexicon now has 5,216 word rows, representing 5,148 distinct forms, and covers 791 of the 1,297 word tokens (61.0%).
+- Of the 406 queued forms, 119 are now found in the lexicon (103 directly, 16 as a dictionary root with a known affix); 287 remain unknown.
 
 **Where to see it:**
 - System: Admin Panel › Vocabulary Review.
-- Manuscript: Chapter 3, Vocabulary Extraction and Review (p. 53); Chapter 4, Figure 18a and Table 9f (pp. 103, 123).
+- Manuscript: Chapter 3, Vocabulary Extraction and Review (p. 54); Chapter 4, Figure 18a and Table 9f (pp. 105, 125–126).
 
-**Status:** Partly complied. The extraction is done; the lexicon has not yet grown.
+**Status:** Complied. The extraction is done, and the lexicon has grown beyond the 1,000 words asked for.
 
 **Remaining:**
-- The 406 forms are candidates, not confirmed words. They include particles, personal names, loanwords, and spelling variants. None has been approved, because each needs a meaning from a speaker or a cited source.
-- Reaching about 1,000 words also requires importing an existing Manobo dictionary whose licence allows it.
+- The 287 forms still unknown are candidates, not confirmed words. They include particles, personal names, loanwords, and spelling variants. None has been approved, because each needs a meaning from a speaker or a cited source.
+- The permission or licence under which the SIL dictionary data is used should be kept with the project records.
 
-The counts are those of December 7, 2026.
+The counts are those of December 12, 2026 (evidence/lexicon-sil-20261212).
 
 ### Item 8. Automatic detection of new words
 
@@ -332,7 +334,7 @@ The counts are those of December 7, 2026.
 
 **Where to see it:**
 - System: the Classification page.
-- Manuscript: Chapter 3, Formulas 7 and 8 (pp. 46–48); Chapter 4, Figure 17a (p. 98).
+- Manuscript: Chapter 3, Formulas 7 and 8 (pp. 47–49); Chapter 4, Figure 17a (p. 100).
 
 **Status:** Complied.
 
@@ -350,7 +352,7 @@ The counts are those of December 7, 2026.
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History.
-- Manuscript: Chapter 3, Formula 14 (p. 71); Chapter 4, Tables 9b, 9c, and 9d (pp. 117–119).
+- Manuscript: Chapter 3, Formula 14 (p. 73); Chapter 4, Tables 9b, 9c, and 9d (pp. 119–121).
 
 **Status:** Complied.
 
@@ -371,7 +373,7 @@ The counts are those of December 7, 2026.
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History; the Analytics Dashboard.
-- Manuscript: Chapter 4, Figure 20 and Tables 9 to 9d (pp. 106, 115–119).
+- Manuscript: Chapter 4, Figure 20 and Tables 9 to 9d (pp. 108, 117–121).
 
 **Status:** Partly complied. All figures are now saved with their data, date, and results.
 
@@ -387,7 +389,7 @@ The counts are those of December 7, 2026.
 | Adding genre-specific keywords | See item 3 | Partly complied |
 | More specific Manobo folk song classifications | Not done. The source study describes the five folk songs by theme, not by kind of song, so there are no subgenre labels to train or test on. Stated in Chapter 1, Delimitation, and Chapter 5, Recommendation 15 | Not yet complied |
 | Phrase-level translation | Verified phrases are matched before single words (item 5) | Complied |
-| Integrating existing Manobo dictionaries | The SIL Webonary Agusan Manobo dictionary (158 entries) is integrated. An importer for further dictionaries, with source and licence, is ready. No further dictionary has been imported yet | Partly complied |
+| Integrating existing Manobo dictionaries | Two dictionaries are integrated: the SIL Webonary Agusan Manobo dictionary (158 entries) and the Agusan Manobo dictionary of SIL Philippines (Gelacio et al., 2000; 4,950 entries, imported December 12, 2026). An importer for further dictionaries, with source and licence, is ready | Complied |
 | Translation from Manobo to English, Bisaya, and Cebuano | The system translates between Agusan Manobo and English and between Agusan Manobo and Bisaya. "Bisaya" and "Binisaya" are recorded names of Cebuano (ISO 639-3: ceb) in the Glottolog catalogue of languages, so Bisaya and Cebuano are one target language. Chapters 1 and 3 explain this with the citation | Complied |
 | Source of the 7,355-word vocabulary | Identified: 7,355 is the number of features of the trained model (character sequences of three to five letters), not a count of Manobo words. The Dashboard and Chapter 4, Table 9 now say so | Complied |
 

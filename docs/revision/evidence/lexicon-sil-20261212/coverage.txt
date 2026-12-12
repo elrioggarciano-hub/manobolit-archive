@@ -1,0 +1,5 @@
+# Read-only lexicon coverage of the 22 entries after the SIL dictionary import (2026-12-12). Script: coverage.ts.txt
+lexicon origin database | words 108 | webonary entries 5108
+entries 22 | word tokens 1297 | known 791 (61.0%) | distinct unknown forms 287
+pending 406 now covered by lexicon: 119 { VERIFIED_SIL: 103, AFFIXED_SIL_ROOT: 16 } | sample usahay, man, kapoit, si, tikang, tamayan, kani, bintana, tamay, nu, sikan, na, sikuna, madani, aling
+lexiconStats {"wordRows":5216,"distinct":5148,"baseline266":{"rows":266,"distinctForms":198},"queue":{"pending":406,"approved":0,"rejected":0},"sources":[{"source":"SIL Philippines Agusan Manobo–English Dictionary (ISO 639-3: msm)","count":4950},{"source":"SIL Webonary","count":158},{"source":"ManoboLit Archive (22 entries)","count":108}]}

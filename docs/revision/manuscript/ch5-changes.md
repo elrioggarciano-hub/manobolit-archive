@@ -50,7 +50,7 @@ This chapter presents the summary of findings, the conclusions, and the recommen
 
 9. Translation. The translator works automatically as text is typed, from Agusan Manobo to English or Bisaya and from English or Bisaya to Agusan Manobo, using verified phrases first, then lexicon words, then affix decomposition. It reports the share of words found in verified sources and lists the words it could not translate; words suggested by the word-alignment model are marked as suggestions and are not counted as translated. Nine of the ten translation tests passed; a word with several stored meanings is always given its first meaning.
 
-10. Lexicon and vocabulary. The original lexicon has 266 rows, representing 198 distinct Manobo forms. The 22 entries contain 1,297 word tokens, of which 524 (40.4%) are covered by the lexicon. The remaining 406 distinct forms were placed in a review queue, with 116 flagged as possible duplicates or spelling variants; none has been approved yet, because each needs a meaning from a speaker or a cited source.
+10. Lexicon and vocabulary. The original lexicon had 266 rows, representing 198 distinct Manobo forms. With 4,950 entries of the Agusan Manobo dictionary of SIL Philippines (Gelacio et al., 2000), the lexicon now has 5,216 rows, representing 5,148 distinct forms. The 22 entries contain 1,297 word tokens, of which 791 (61.0%) are covered by the lexicon, up from 524 (40.4%) before the import. Of the 406 distinct forms placed in the review queue, 119 are now in the lexicon and 287 remain unknown; none has been approved yet, because each needs a meaning from a speaker or a cited source.
 
 11. Audio, transcription, and testing. No speech-recognition model exists for Agusan Manobo, so new recordings are transcribed manually and the system records how each transcription was produced; 21 archived recordings with human transcriptions are kept for measuring any future model. In the system tests, 117 of 119 tests passed and 2 need improvement, with no failure (Table 11).
 :::
@@ -86,7 +86,7 @@ This chapter presents the summary of findings, the conclusions, and the recommen
 
 9. Automatic translation is possible for the words and phrases already in verified sources, but the present lexicon covers only about two fifths of the words in the archive. The coverage figure and the list of untranslated words show how much of each translation can be trusted; the gap can only be closed by speakers.
 
-10. The archive contains enough new vocabulary to expand the lexicon substantially, but the expansion depends on review: the candidate words cannot become lexicon entries until their meanings are confirmed.
+10. Importing a published dictionary expanded the lexicon from 198 to 5,148 distinct forms and raised the coverage of the archive's words from 40.4% to 61.0%. The words that remain unknown depend on review: they cannot become lexicon entries until their meanings are confirmed.
 :::
 
 ### Change 5.5 — Recommendations 4, 6, 7 and 8 (pp. 97–98), replace
@@ -112,7 +112,7 @@ This chapter presents the summary of findings, the conclusions, and the recommen
 
 11. Ground the keywords in the literature. Record the source and page of every rule keyword from Eugenio (1996), Andres (1985), and the source studies, mark the keywords discovered from verified entries as such, and remove the keywords that occur in none of the archive texts and have no literature source.
 
-12. Review the vocabulary queue with speakers. Approve the 406 candidate forms only with a meaning confirmed by a speaker or a cited source, starting with the most frequent words and with the 110 forms that also occur in the Agusan Manobo New Testament.
+12. Review the vocabulary queue with speakers. Approve the 287 candidate forms that are still not in the lexicon only with a meaning confirmed by a speaker or a cited source, starting with the most frequent words and with the forms that also occur in the Agusan Manobo New Testament. Speakers should also check the meanings of the imported dictionary entries as they are used in the archive's texts.
 
 13. Show all the meanings of a word. When a Manobo word has more than one stored meaning, the translator should show all of them and let the reader choose, instead of always using the first.
 

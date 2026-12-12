@@ -20,7 +20,7 @@ Each change gives its location, the revised text to paste into your Word file, a
 | Sokolova, M., & Lapalme, G. (2009). A systematic analysis of performance measures for classification tasks. *Information Processing & Management, 45*(4), 427–437. https://doi.org/10.1016/j.ipm.2009.03.002 | Precision, recall, F1, macro averaging |
 | Varma, S., & Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. *BMC Bioinformatics, 7*, Article 91. https://doi.org/10.1186/1471-2105-7-91 | Nested cross-validation |
 
-Note. Diansig et al. (2024) was checked against Crossref and the article itself (running head: Leksika Vol. 18, No. 2 (2024) 81–94). Levenshtein (1966) is the English translation of a 1965 Russian article; it has no DOI. Kaufman et al. also published a shorter conference version in 2011; the 2012 journal article above is the one cited.
+Note. Diansig et al. (2024) was checked against Crossref and the article itself (running head: Leksika Vol. 18, No. 2 (2024) 81–94). Levenshtein (1966) is the English translation of a 1965 Russian article; it has no DOI. Kaufman et al. also published a shorter conference version in 2011; the 2012 journal article above is the one cited. On December 12, 2026 a tenth work was added to the reference list, the dictionary whose 4,950 entries were imported into the lexicon: Gelacio, T. E., Lee, J. K. L., & Schumacher, R. L. (2000). *Manobo dictionary of Manobo as spoken in the Agusan river valley and the Diwata mountain range*. Summer Institute of Linguistics. Its details were taken from the Glottolog bibliography record (Manila, xii + 208 pages); one library record gives Urios College, Butuan City, as the publisher.
 
 ## Minutes items answered in this chapter
 
