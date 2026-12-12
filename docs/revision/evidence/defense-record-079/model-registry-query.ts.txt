@@ -1,0 +1,15 @@
+// Read-only: full metrics of the models registered before the defense.
+import 'dotenv/config'
+import { prisma } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/database/prisma'
+async function main() {
+  const ms: any[] = await (prisma as any).mLModelRegistry.findMany({ where: { version: { in: ['colab-20261123-013323', 'auto-20261126-141054'] } } })
+  for (const m of ms) {
+    const met = typeof m.metrics === 'string' ? JSON.parse(m.metrics) : m.metrics
+    const keep = (o: any): any => Array.isArray(o) ? undefined : (o && typeof o === 'object') ? Object.fromEntries(Object.entries(o).filter(([k]) => !/perClass|confusion|labels/i.test(k)).map(([k, v]) => [k, keep(v)])) : o
+    console.log(m.version, 'active', m.isActive, 'created', m.createdAt.toISOString(), 'activated', m.activatedAt?.toISOString?.(), 'deactivated', m.deactivatedAt?.toISOString?.())
+    console.log(JSON.stringify(keep(met)).slice(0, 1500))
+  }
+  console.log(Object.keys(ms[0] || {}).join(','))
+  await prisma.$disconnect()
+}
+main().catch(e => { console.error('ERROR', String(e.message).split('\n').slice(-3).join(' ')); process.exit(1) })

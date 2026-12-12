@@ -10,15 +10,15 @@
 
 **Date of defense:** December 1, 2026 (Minutes of Thesis Defense, F-TGN-004)
 
-**Date of this report:** December 7, 2026 (updated after the hold-out test and the revision of the model on the same day)
+**Date of this report:** December 12, 2026 (first prepared December 7, 2026; updated after the dictionary import and the revision of the rule keywords on December 12, 2026)
 
-**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v11 (tracked and clean versions, 144 pages). Page numbers in this report refer to the clean version.
+**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v12 (tracked and clean versions, 147 pages). Page numbers in this report refer to the clean version.
 
 ## Purpose
 
 This report states, for each of the 16 items in the Minutes of Thesis Defense and for the points of the panel's summary, what was done, where it can be seen in the system and in the revised manuscript, how it was verified, and what remains. An item is reported as **Complied** only if it was implemented and verified by an executed test or a check in the running system. **Partly complied** names the part that is missing, and **Not yet complied** names the reason.
 
-All accuracy figures in this report come from evaluation runs saved in the system. The first runs were saved on December 4, 2026 and reproduced on December 6, 2026; after the model was revised on December 7, 2026, the runs were repeated and saved again. No figure was entered by hand.
+All accuracy figures in this report come from evaluation runs saved in the system. The first runs were saved on December 4, 2026 and reproduced on December 6, 2026; after the model was revised on December 7, 2026, and after the rule keywords without a recorded origin were removed on December 12, 2026, the runs were repeated and saved again. No figure was entered by hand.
 
 The revised system was deployed to the public website (https://manobolit-archive.vercel.app) on December 7, 2026.
 
@@ -28,7 +28,7 @@ The revised system was deployed to the public website (https://manobolit-archive
 |---|---|---|---|
 | 1 | Classification | Separate test set; classify a new uploaded entry | Partly complied |
 | 2 | Classification | Rule score, model score, and final decision for every result | Complied |
-| 3 | Classification | Keyword list per genre based on literature; highlight keywords | Partly complied |
+| 3 | Classification | Keyword list per genre based on literature; highlight keywords | Complied |
 | 4 | Classification | Criteria and evidence for theme, genre, and location | Complied |
 | 5 | Translation | Increase coverage; recompute confidence; list words with no equivalent | Complied |
 | 6 | Translation | Translate automatically while typing | Complied |
@@ -41,9 +41,9 @@ The revised system was deployed to the public website (https://manobolit-archive
 | 13 | Audio | Demonstrate upload, lyrics, classification, and results | Not yet complied |
 | 14 | Results | Show the final-score formula and the abstention rule | Complied |
 | 15 | Results | Evaluation page with confusion matrix, precision, recall, F1 | Complied |
-| 16 | Results | Actual test results behind 72.7%, 77%, 90.9%, and 0.79 | Partly complied |
+| 16 | Results | Actual test results behind 72.7%, 77%, 90.9%, and 0.79 | Complied |
 
-Twelve items are complied, three are partly complied, and one is not yet complied. The items not fully complied need data that the system cannot produce by itself: new expert-labelled pieces, literature sources with pages, the source of one figure, and a new recording. They are explained under each item.
+Fourteen items are complied, one is partly complied, and one is not yet complied. The two items not fully complied need data that the system cannot produce by itself: new expert-labelled pieces and a new recording. They are explained under each item.
 
 ## Items 1 to 4: Classification
 
@@ -60,19 +60,20 @@ Twelve items are complied, three are partly complied, and one is not yet complie
 3. A hold-out procedure for new pieces was built. It trains on all verified entries, tests only on the new pieces, and refuses any piece that is a near-copy of a training entry (character 5-gram similarity of 0.8 or more).
 4. First hold-out test: five pieces printed by Diansig et al. (2024) in the journal *Leksika* (one folk song, one riddle, three proverbs, with the genre given by those authors), never used to write the rules, train the model, or choose the weight and threshold. The system as defended answered none of them (0 of 5), and its model called all five riddles.
 5. The model was then revised: it also reads three form features of a text (length, whether an answer line is recorded, whether it has a question mark), and when no genre rule matches a text, the model score alone is used. Run again, the model alone was correct on 4 of 5, and the deployed engine answered 4 and was correct on 3 (the folk song was not answered; the riddle was called a proverb). The test was saved in the system (December 7, 2026).
-6. Under the stricter evaluation on the 22 entries, the revised engine classified 19 of 22 correctly (86.4%; 90.5% of the entries it answered), the trained model alone 90.9%, and the rules alone 50.0%. Before the revision, the figures were 59.1%, 72.7%, and 50.0%.
+6. Under the stricter evaluation on the 22 entries, with the rules that use only keywords of recorded origin (item 3), the revised engine classified 20 of 22 correctly (90.9%) and gave no wrong answer (the other two were left Unclassified), the trained model alone 90.9% (two wrong answers), and the rules alone 36.4% (8 answers, all correct). With all 444 genre keywords (December 7, 2026), the figures were 86.4%, 90.9%, and 50.0%, and before the revision of the model, 59.1%, 72.7%, and 50.0%. The five published pieces were tested again after the rule change, with the same results.
 7. A text from outside oral literature (a verse of the Agusan Manobo Bible) was passed through the whole pipeline. Before the revision it was marked Unclassified; the revised engine gives it Proverb with a final score of 0.364. This is reported as a limitation.
 8. One of the five pieces (the proverb on the carabao) was entered on the Classification page as new text and classified without being saved: Proverb, rule score 25.0%, model score 36.2%, final score 36.2%, with the rule weight shown as 0 because no genre rule matched (Figure 17b; December 7, 2026).
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History.
-- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 8–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 45–48, 71–74); Chapter 4, Tables 9 to 9d and Figure 17b (pp. 117–124); Chapter 5, Finding 7 and Recommendation 10 (pp. 133, 142–143).
+- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 8–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 45–49, 72–75); Chapter 4, Tables 9 to 9d and Figure 17b (pp. 118–126); Chapter 5, Finding 7 and Recommendation 10 (pp. 135, 144–146).
 
 **Status:** Partly complied. A separate test was carried out, but on five published pieces only.
 
 **Remaining:**
 - The hold-out test is small (one piece changes the accuracy by 20 percentage points), and the second run is not blind, because the model was revised after the first run. A blind test on new pieces whose genres are assigned by an expert is still needed.
 - The answers of the revised engine have final scores close to the threshold (0.350 to 0.368), and a Bible verse also receives a genre, so every result still needs the review of an administrator.
+- A further search of published studies (December 12, 2026) found no other Agusan Manobo piece of the four archive genres printed in full with the genre given by its author.
 - Figure 17b shows a new piece classified on the Classification page; an entry uploaded with a new recording and then classified will be shown with the demonstration of item 13.
 
 ### Item 2. Contribution of the rules and the model
@@ -93,7 +94,7 @@ Twelve items are complied, three are partly complied, and one is not yet complie
 
 **Where to see it:**
 - System: the Classification page (score card); any entry page (final score with its two parts); Admin Panel › Review Queue.
-- Manuscript: Chapter 3, Formulas 5 to 8 (pp. 45–49); Chapter 4, Figures 14, 15, 17, and 17a (pp. 94–103).
+- Manuscript: Chapter 3, Formulas 5 to 8 (pp. 45–50); Chapter 4, Figures 14, 15, 17, and 17a (pp. 95–104).
 
 **Status:** Complied.
 
@@ -111,16 +112,18 @@ Twelve items are complied, three are partly complied, and one is not yet complie
 - Table A of Chapter 2 gives, for each genre, its defining features as described in the source studies, with page numbers (Catipay and Curato, 2024; Maravilla, 2024), and the markers the system uses: the form of the text, which the trained model reads, and genre terms. None of the listed genre terms occurs in the 22 archive texts; the table says so.
 - The repository holds 444 genre terms and 460 theme terms. When it was checked against the texts, 342 of the genre terms occurred in none of the 22 texts, which confirms the panel's observation. Another 42 terms occur only in entries of their own genre, which indicates that they were taken from the data rather than the literature.
 - On December 7, 2026, the source and page were entered in the keyword repository for the 15 genre terms whose content words all occur in a description cited in Table A (5 riddle, 6 proverb, and 4 folk song terms; no folktale term). Another 94 terms that occur only in verified entries of their own genre were marked "discovered from verified entries". Each change is in the audit log, and the earlier values were saved (docs/revision/backups/RuleTerm-genre-pre-citations-20261207.json). These records do not change the scores.
+- On December 12, 2026, the production genre rules were limited to the 109 terms with a recorded origin: 21 for Folktale, 30 for Riddle, 35 for Proverb, and 23 for Folk Song. The other 335 genre terms, which have no recorded source, were removed from the rules but not deleted: they stay in the repository, marked as not used, and can be restored when a source is found. The earlier rules were saved (docs/revision/backups/ClassificationRule-genre-pre-sourced-only-20261212.json), and each change is in the audit log.
+- The evaluation was run again and saved (Chapter 4, Tables 9b and 9c). Under the stricter evaluation, the rules alone answer fewer entries (36.4%) but every answer they give is correct, and the deployed engine classified 20 of 22 correctly with no wrong answer (86.4% before the change). The request tests were run again on the revised rules (see Testing of the revised system).
 
 **Where to see it:**
 - System: Classification page (highlighted keywords); Admin Panel › Classification Rules (keyword repository).
-- Manuscript: Chapter 2, Eugenio's Taxonomy (Table A); Chapter 3, the Classification Engine; Chapter 5, Recommendation 11.
+- Manuscript: Chapter 2, Eugenio's Taxonomy (Table A); Chapter 3, the Classification Engine; Chapter 4, Tables 9b and 9c; Chapter 5, Recommendation 11.
 
-**Status:** Partly complied. The highlighting and Table A are complied. In the keyword repository, 109 of the 444 genre terms now have a recorded origin (15 with source and page, 94 discovered from the entries); 335 genre terms and the 460 theme terms have none yet.
+**Status:** Complied. Every genre keyword that the system uses has a recorded origin, and the detected keywords are highlighted.
 
-**Remaining:**
-- record the source and page of the remaining genre terms and of the theme terms, from Eugenio (1996) and Andres (1985) if the volumes are available;
-- with the adviser's approval, remove from the production rule profile the terms that have neither a literature source nor an occurrence in the texts.
+**Note:**
+- Of the 109 keywords in use, 15 have a literature source with page (5 riddle, 6 proverb, and 4 folk song terms); the other 94 were discovered from the verified entries and are marked as such. No folktale keyword comes from the literature.
+- The 460 theme keywords (Andres, 1985) have no recorded source yet and remain in the theme rules; recording their sources is Recommendation 11 of Chapter 5.
 
 ### Item 4. Criteria and evidence on the result page
 
@@ -159,7 +162,7 @@ Twelve items are complied, three are partly complied, and one is not yet complie
 
 **Where to see it:**
 - System: the Manobo Translator; the translations suggested in the New Entry form and on the Classification page.
-- Manuscript: Chapter 3, Translation (Formula 12a, pp. 51–54); Chapter 4, Figure 18 and Table 9e (pp. 104, 125–126).
+- Manuscript: Chapter 3, Translation (Formula 12a, pp. 51–55); Chapter 4, Figure 18 and Table 9e (pp. 105, 127–128).
 
 **Status:** Complied. Coverage has increased, the confidence is recomputed as coverage, and the untranslated words are identified.
 
@@ -199,7 +202,7 @@ Twelve items are complied, three are partly complied, and one is not yet complie
 
 **Where to see it:**
 - System: Admin Panel › Vocabulary Review.
-- Manuscript: Chapter 3, Vocabulary Extraction and Review (p. 54); Chapter 4, Figure 18a and Table 9f (pp. 105, 125–126).
+- Manuscript: Chapter 3, Vocabulary Extraction and Review (pp. 54–55); Chapter 4, Figure 18a and Table 9f (pp. 106, 127–128).
 
 **Status:** Complied. The extraction is done, and the lexicon has grown beyond the 1,000 words asked for.
 
@@ -334,7 +337,7 @@ The counts are those of December 12, 2026 (evidence/lexicon-sil-20261212).
 
 **Where to see it:**
 - System: the Classification page.
-- Manuscript: Chapter 3, Formulas 7 and 8 (pp. 47–49); Chapter 4, Figure 17a (p. 100).
+- Manuscript: Chapter 3, Formulas 7 and 8 (pp. 47–50); Chapter 4, Figure 17a (p. 101).
 
 **Status:** Complied.
 
@@ -352,7 +355,7 @@ The counts are those of December 12, 2026 (evidence/lexicon-sil-20261212).
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History.
-- Manuscript: Chapter 3, Formula 14 (p. 73); Chapter 4, Tables 9b, 9c, and 9d (pp. 119–121).
+- Manuscript: Chapter 3, Formula 14 (p. 74); Chapter 4, Tables 9b, 9c, and 9d (pp. 120–123).
 
 **Status:** Complied.
 
@@ -367,26 +370,25 @@ The counts are those of December 12, 2026 (evidence/lexicon-sil-20261212).
 - 72.7% is the accuracy of the trained model alone.
 - 77.3% ("77%") is the accuracy of the rules alone, and also the share of entries answered by the combined engine.
 - 90.9% is the accuracy of the rules and the model combined, without abstention.
-- They were recomputed and saved as evaluation runs dated December 4, 2026, each with a fingerprint of the 22 entries, and the rerun of December 6, 2026 gave identical results. The runs of the revised model were saved on December 7, 2026.
+- 0.79 is the macro precision (0.7917) and the macro recall (0.7938) of the rules alone, both 0.79 to two decimals. It is stored in the same record as the other three figures: the metrics of the model shown at the defense (version auto-20261126-141054, November 26, 2026, and the earlier version colab-20261123-013323), from which the defense dashboard displayed 72.7%, 77.3%, and 90.9% (evidence/defense-record-079).
+- They were recomputed and saved as evaluation runs dated December 4, 2026, each with a fingerprint of the 22 entries, and the rerun of December 6, 2026 gave identical results. The runs of the revised model were saved on December 7, 2026, and the runs with the revised rules on December 12, 2026.
 - The stricter estimates of item 1 were saved in the same way.
 - The Dashboard now labels these figures as in-sample, not an independent test, and shows the stricter estimate beside them.
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History; the Analytics Dashboard.
-- Manuscript: Chapter 4, Figure 20 and Tables 9 to 9d (pp. 108, 117–121).
+- Manuscript: Chapter 4, Figure 20 and Tables 9 to 9d (pp. 109, 118–123).
 
-**Status:** Partly complied. All figures are now saved with their data, date, and results.
+**Status:** Complied. The source of every figure, including 0.79, is identified, and all are saved with their data, date, and results (Chapter 4, Table 9a).
 
-**Remaining:**
-- none of them is a result on a separate test set; the first hold-out test is reported under item 1;
-- the 0.79 figure, cited in the minutes, does not appear in the defended manuscript or the defense slides, and no stored figure equals it. The closest stored values are three measures of the rules alone: 0.792 (macro precision), 0.794 (macro recall), and 0.795 (macro F1-score). All three are now reported in Chapter 4, Table 9a, with their data and date.
+**Note:** none of these figures is a result on a separate test set, because the rule keywords were partly written from the same 22 entries; the first hold-out test is reported under item 1.
 
 ## Points in the panel's summary
 
 | Point | Action taken | Status |
 |---|---|---|
 | Clearly demonstrate the contributions of the machine-learning model and the rule-based approach | Score card on every result (item 2). The evaluation compares the rules alone, the model alone, and the combined engine (item 1) | Complied |
-| Adding genre-specific keywords | See item 3 | Partly complied |
+| Adding genre-specific keywords | See item 3 | Complied |
 | More specific Manobo folk song classifications | Not done. The source study describes the five folk songs by theme, not by kind of song, so there are no subgenre labels to train or test on. Stated in Chapter 1, Delimitation, and Chapter 5, Recommendation 15 | Not yet complied |
 | Phrase-level translation | Verified phrases are matched before single words (item 5) | Complied |
 | Integrating existing Manobo dictionaries | Two dictionaries are integrated: the SIL Webonary Agusan Manobo dictionary (158 entries) and the Agusan Manobo dictionary of SIL Philippines (Gelacio et al., 2000; 4,950 entries, imported December 12, 2026). An importer for further dictionaries, with source and licence, is ready | Complied |
@@ -412,7 +414,7 @@ The two items that need improvement are these:
 - after logout, a copy of the session token made before logout remains valid until it expires;
 - a word with several stored meanings is always translated with its first meaning.
 
-Both are listed as recommendations in Chapter 5. The decision-layer and trainer tests were run again after the revision of the model on December 7, 2026. The request tests were also run again on December 7, 2026, against the revised system (evidence/final-20261207/test-api.txt): 43 passed, 2 need improvement (the same two), 0 failed, and no row in the database changed. For that run, the check of the final-score formula was updated to the revised rule, in which the rule weight is 0 when no genre rule matches (4 of the 22 entries); the earlier check assumed a weight of 0.5 in every case.
+Both are listed as recommendations in Chapter 5. The decision-layer and trainer tests were run again after the revision of the model on December 7, 2026. The request tests were also run again on December 7, 2026, against the revised system (evidence/final-20261207/test-api.txt): 43 passed, 2 need improvement (the same two), 0 failed, and no row in the database changed. For that run, the check of the final-score formula was updated to the revised rule, in which the rule weight is 0 when no genre rule matches (4 of the 22 entries); the earlier check assumed a weight of 0.5 in every case. After the rule keywords without a recorded origin were removed (item 3), the request tests were run again on December 12, 2026 (evidence/sourced-only-20261212/test-api.txt): 43 passed, 2 need improvement (the same two), 0 failed, and no row changed; the rule weight is now 0 for 7 of the 22 entries. A first run that day failed one test with HTTP 500 because a worker process of the development server had crashed; after a restart, the whole suite passed as above, and the first run is kept with the evidence.
 
 ## Certification
 

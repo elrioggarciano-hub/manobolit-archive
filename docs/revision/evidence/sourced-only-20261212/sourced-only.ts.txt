@@ -1,0 +1,44 @@
+// Item 3 (approved by the researcher on 2026-12-12): the production genre rules keep only the terms whose
+// provenance is recorded (FRAMEWORK_LITERATURE or DISCOVERED_FROM_ENTRIES). The other terms are taken out of
+// the rule lists; their RuleTerm rows are kept (inRule = false) with provenance and notes, so they can be
+// restored. A backup of every genre rule and genre term is written first. Default is a dry run; --apply writes.
+import 'dotenv/config'
+import fs from 'fs'
+import { prisma } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/database/prisma'
+import { recordAudit } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/audit/auditLog'
+import { syncRuleTerms } from 'C:/Users/admin/Downloads/ManoboLit-Archive1/lib/classification/ruleTerms'
+const APPLY = process.argv.includes('--apply')
+const BK = 'C:/Users/admin/Downloads/ManoboLit-Archive1/docs/revision/backups/'
+const LISTS: [string, 'keywords' | 'phrases' | 'contextClues'][] = [['keyword', 'keywords'], ['phrase', 'phrases'], ['context', 'contextClues']]
+async function main() {
+  const rules = await prisma.classificationRule.findMany({ where: { type: 'GENRE' }, orderBy: { sortOrder: 'asc' } })
+  const terms = await prisma.ruleTerm.findMany({ where: { ruleType: 'GENRE' } })
+  const keep = new Set(terms.filter(t => ['FRAMEWORK_LITERATURE', 'DISCOVERED_FROM_ENTRIES'].includes(t.provenance)).map(t => `${t.ruleId}|${t.termType}|${t.term}`))
+  fs.writeFileSync(BK + 'ClassificationRule-genre-pre-sourced-only-20261212.json', JSON.stringify({ rules, terms }, null, 1))
+  let before = 0, after = 0; const plan: any[] = []
+  for (const r of rules) {
+    const data: any = {}; const removed: string[] = []
+    for (const [tt, f] of LISTS) {
+      const list: string[] = JSON.parse((r as any)[f] || '[]'); before += list.length
+      const kept = list.filter(t => keep.has(`${r.id}|${tt}|${t}`)); after += kept.length
+      list.filter(t => !kept.includes(t)).forEach(t => removed.push(`${tt}:${t}`))
+      data[f] = JSON.stringify(kept)
+    }
+    plan.push({ id: r.id, value: r.value, data, removed })
+    console.log(r.id, r.value.padEnd(10), 'keep', JSON.parse(data.keywords).length + JSON.parse(data.phrases).length + JSON.parse(data.contextClues).length, '| remove', removed.length)
+  }
+  console.log('genre terms in rules', before, '->', after)
+  if (!APPLY) { console.log('Dry run: nothing written (backup file written).'); return }
+  for (const p of plan) {
+    if (!p.removed.length) continue
+    const b = await prisma.classificationRule.findUnique({ where: { id: p.id } })
+    const u = await prisma.classificationRule.update({ where: { id: p.id }, data: p.data })
+    await recordAudit({ action: 'UPDATE', entityType: 'ClassificationRule', entityId: p.id, summary: `Rule ${p.id} (${p.value}): ${p.removed.length} terms without recorded provenance taken out of the production list (RuleTerm rows kept, inRule = false); approved by the researcher 2026-12-12`, before: b, after: u, actor: 'researcher (scripted, approved 2026-12-12)' } as any)
+  }
+  const s = await syncRuleTerms(plan.map(p => p.id))
+  console.log('syncRuleTerms', JSON.stringify(s))
+  const inRule = await prisma.ruleTerm.groupBy({ by: ['provenance', 'inRule'], where: { ruleType: 'GENRE' }, _count: true })
+  console.log('RuleTerm GENRE after:', inRule.map(x => `${x.provenance}/${x.inRule}: ${x._count}`).join(', '), '| total rows', await prisma.ruleTerm.count({ where: { ruleType: 'GENRE' } }))
+  await prisma.$disconnect()
+}
+main().catch(e => { console.error('ERROR', String(e.message).split('\n').slice(-2).join(' ')); process.exit(1) })

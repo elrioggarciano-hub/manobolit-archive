@@ -1,0 +1,101 @@
+# Nested leave-one-out evaluation of the genre decision — 2026-12-12T07:30:42.229Z
+# N = 22 verified entries (fingerprint 20e1e1dfa38460675d415bd9ec590023187cce9f8b70bd975738bc7c64d89a11); classes FOLKTALE, PROVERB, RIDDLE, SONG
+# Selection: w ∈ {0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1} by inner macro-F1; τ ∈ {0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7} by min risk with abstention cost c = 0.5
+# UNCLASSIFIED (abstention) counts as an error in accuracy / macro metrics.
+# NOTE: these 22 entries are the only labelled data; rule terms were partly written while reading them.
+#       No result here is an independent test. 'framework-strict' is the least optimistic rule profile.
+
+## Rule scores: framework-strict-termLOO — strict profile, and in each fold every rule term found only in the held-out entry is removed (most honest)
+  MAJORITY                           acc  36.4%  macroP 0.091  macroR 0.250  macroF1 0.133  coverage 100.0%  acc-on-answered 36.4%
+  RULES_FRAMEWORK_STRICT_TERMLOO     acc   9.1%  macroP 0.250  macroR 0.100  macroF1 0.143  coverage   9.1%  acc-on-answered 100.0%
+  ML_ONLY                            acc  90.9%  macroP 0.929  macroR 0.875  macroF1 0.875  coverage 100.0%  acc-on-answered 90.9%
+  HYBRID_FIXED_W0.5_T0.35            acc  86.4%  macroP 1.000  macroR 0.825  macroF1 0.889  coverage  86.4%  acc-on-answered 100.0%
+  HYBRID_NESTED                      acc  90.9%  macroP 0.929  macroR 0.875  macroF1 0.875  coverage 100.0%  acc-on-answered 90.9%
+  (w, τ) chosen inside the 22 outer folds — w: 0.5×22 | τ: 0×15 0.35×7
+  HYBRID_NESTED errors/abstentions: Diwata duun tu wuhig (The Fairy of the Stream) [FOLKTALE→SONG]; Yumad diya tu bubungan (The Mountain Native) [FOLKTALE→SONG]
+
+## Rule scores: framework-only-termLOO — production profile, and in each fold every rule term found only in the held-out entry is removed
+  MAJORITY                           acc  36.4%  macroP 0.091  macroR 0.250  macroF1 0.133  coverage 100.0%  acc-on-answered 36.4%
+  RULES_FRAMEWORK_ONLY_TERMLOO       acc  36.4%  macroP 0.750  macroR 0.388  macroF1 0.489  coverage  36.4%  acc-on-answered 100.0%
+  ML_ONLY                            acc  90.9%  macroP 0.929  macroR 0.875  macroF1 0.875  coverage 100.0%  acc-on-answered 90.9%
+  HYBRID_FIXED_W0.5_T0.35            acc  90.9%  macroP 1.000  macroR 0.887  macroF1 0.936  coverage  90.9%  acc-on-answered 100.0%
+  HYBRID_NESTED                      acc  95.5%  macroP 0.958  macroR 0.938  macroF1 0.942  coverage 100.0%  acc-on-answered 95.5%
+  (w, τ) chosen inside the 22 outer folds — w: 0.5×22 | τ: 0×21 0.35×1
+  HYBRID_NESTED errors/abstentions: Yumad diya tu bubungan (The Mountain Native) [FOLKTALE→SONG]
+
+## Rule scores: framework-strict — corpus-tuned and label terms excluded; softmax over the verified genres (as /api/classify)
+  MAJORITY                           acc  36.4%  macroP 0.091  macroR 0.250  macroF1 0.133  coverage 100.0%  acc-on-answered 36.4%
+  RULES_FRAMEWORK_STRICT             acc  40.9%  macroP 0.750  macroR 0.431  macroF1 0.493  coverage  40.9%  acc-on-answered 100.0%
+  ML_ONLY                            acc  90.9%  macroP 0.929  macroR 0.875  macroF1 0.875  coverage 100.0%  acc-on-answered 90.9%
+  HYBRID_FIXED_W0.5_T0.35            acc  90.9%  macroP 1.000  macroR 0.875  macroF1 0.917  coverage  90.9%  acc-on-answered 100.0%
+  HYBRID_NESTED                      acc  90.9%  macroP 1.000  macroR 0.875  macroF1 0.917  coverage  90.9%  acc-on-answered 100.0%
+  (w, τ) chosen inside the 22 outer folds — w: 0.5×22 | τ: 0.35×20 0.4×2
+  HYBRID_NESTED errors/abstentions: Diwata duun tu wuhig (The Fairy of the Stream) [FOLKTALE→UNCLASSIFIED]; Yumad diya tu bubungan (The Mountain Native) [FOLKTALE→UNCLASSIFIED]
+
+## Rule scores: framework-only — production rule profile; softmax over the verified genres (as /api/classify)
+  MAJORITY                           acc  36.4%  macroP 0.091  macroR 0.250  macroF1 0.133  coverage 100.0%  acc-on-answered 36.4%
+  RULES_FRAMEWORK_ONLY               acc  68.2%  macroP 1.000  macroR 0.719  macroF1 0.803  coverage  68.2%  acc-on-answered 100.0%
+  ML_ONLY                            acc  90.9%  macroP 0.929  macroR 0.875  macroF1 0.875  coverage 100.0%  acc-on-answered 90.9%
+  HYBRID_FIXED_W0.5_T0.35            acc  95.5%  macroP 1.000  macroR 0.938  macroF1 0.964  coverage  95.5%  acc-on-answered 100.0%
+  HYBRID_NESTED                      acc  95.5%  macroP 0.958  macroR 0.938  macroF1 0.942  coverage 100.0%  acc-on-answered 95.5%
+  (w, τ) chosen inside the 22 outer folds — w: 0.5×22 | τ: 0×1 0.35×20 0.4×1
+  HYBRID_NESTED errors/abstentions: Yumad diya tu bubungan (The Mountain Native) [FOLKTALE→SONG]
+
+## Rule scores: framework-only-legacy8 — old training-time normalisation: softmax over the 8 fallback-corpus genres (how the reported 90.9% was computed)
+  MAJORITY                           acc  36.4%  macroP 0.091  macroR 0.250  macroF1 0.133  coverage 100.0%  acc-on-answered 36.4%
+  RULES_FRAMEWORK_ONLY_LEGACY8       acc  68.2%  macroP 1.000  macroR 0.719  macroF1 0.803  coverage  68.2%  acc-on-answered 100.0%
+  ML_ONLY                            acc  90.9%  macroP 0.929  macroR 0.875  macroF1 0.875  coverage 100.0%  acc-on-answered 90.9%
+  HYBRID_FIXED_W0.5_T0.35            acc  95.5%  macroP 1.000  macroR 0.938  macroF1 0.964  coverage  95.5%  acc-on-answered 100.0%
+  HYBRID_NESTED                      acc  95.5%  macroP 0.958  macroR 0.938  macroF1 0.942  coverage 100.0%  acc-on-answered 95.5%
+  (w, τ) chosen inside the 22 outer folds — w: 0.5×22 | τ: 0×2 0.35×20
+  HYBRID_NESTED errors/abstentions: Yumad diya tu bubungan (The Mountain Native) [FOLKTALE→SONG]
+
+## Hybrid at w = 0.5 without abstention (argmax), same outer folds
+  framework-strict-termLOO           acc  90.9%  macroP 0.929  macroR 0.875  macroF1 0.875  coverage 100.0%  acc-on-answered 90.9%
+  framework-only-termLOO             acc  95.5%  macroP 0.958  macroR 0.938  macroF1 0.942  coverage 100.0%  acc-on-answered 95.5%
+  framework-strict                   acc  90.9%  macroP 0.929  macroR 0.875  macroF1 0.875  coverage 100.0%  acc-on-answered 90.9%
+  framework-only                     acc  95.5%  macroP 0.958  macroR 0.938  macroF1 0.942  coverage 100.0%  acc-on-answered 95.5%
+  framework-only-legacy8             acc  95.5%  macroP 0.958  macroR 0.938  macroF1 0.942  coverage 100.0%  acc-on-answered 95.5%
+
+## Deployable (w, τ): selection procedure run once on all entries (LOO ML probabilities)
+  framework-strict: w = 0.5, τ = 0.35  (inner macro-F1 0.875, risk 0.0455, coverage 90.9%)
+    sensitivity to abstention cost c: c=0.3 → τ=0.35 (coverage 90.9%) | c=0.5 → τ=0.35 (coverage 90.9%) | c=0.7 → τ=0.35 (coverage 90.9%)
+    risk–coverage at w = 0.5:  τ  | answered | correct of answered | errors | risk (c=0.5)
+      0.00 | 22/22 | 90.9% | 2 | 0.091
+      0.05 | 22/22 | 90.9% | 2 | 0.091
+      0.10 | 22/22 | 90.9% | 2 | 0.091
+      0.15 | 22/22 | 90.9% | 2 | 0.091
+      0.20 | 22/22 | 90.9% | 2 | 0.091
+      0.25 | 22/22 | 90.9% | 2 | 0.091
+      0.30 | 20/22 | 100.0% | 0 | 0.045
+      0.35 | 19/22 | 100.0% | 0 | 0.068
+      0.40 | 17/22 | 100.0% | 0 | 0.114
+      0.45 |  9/22 | 100.0% | 0 | 0.295
+      0.50 |  7/22 | 100.0% | 0 | 0.341
+      0.55 |  7/22 | 100.0% | 0 | 0.341
+      0.60 |  6/22 | 100.0% | 0 | 0.364
+      0.65 |  3/22 | 100.0% | 0 | 0.432
+      0.70 |  0/22 |   —   | 0 | 0.500
+  framework-only: w = 0.5, τ = 0.35  (inner macro-F1 0.942, risk 0.0227, coverage 95.5%)
+    sensitivity to abstention cost c: c=0.3 → τ=0.35 (coverage 95.5%) | c=0.5 → τ=0.35 (coverage 95.5%) | c=0.7 → τ=0.35 (coverage 95.5%)
+    risk–coverage at w = 0.5:  τ  | answered | correct of answered | errors | risk (c=0.5)
+      0.00 | 22/22 | 95.5% | 1 | 0.045
+      0.05 | 22/22 | 95.5% | 1 | 0.045
+      0.10 | 22/22 | 95.5% | 1 | 0.045
+      0.15 | 22/22 | 95.5% | 1 | 0.045
+      0.20 | 22/22 | 95.5% | 1 | 0.045
+      0.25 | 22/22 | 95.5% | 1 | 0.045
+      0.30 | 21/22 | 100.0% | 0 | 0.023
+      0.35 | 21/22 | 100.0% | 0 | 0.023
+      0.40 | 21/22 | 100.0% | 0 | 0.023
+      0.45 | 15/22 | 100.0% | 0 | 0.159
+      0.50 | 14/22 | 100.0% | 0 | 0.182
+      0.55 | 12/22 | 100.0% | 0 | 0.227
+      0.60 | 11/22 | 100.0% | 0 | 0.250
+      0.65 |  6/22 | 100.0% | 0 | 0.364
+      0.70 |  2/22 | 100.0% | 0 | 0.455
+
+## Grouped (leave-one-source-out) CV: not possible
+  source × genre: {"Maravilla (2024)":{"SONG":5},"Catipay & Curato (2024)":{"PROVERB":5,"FOLKTALE":4,"RIDDLE":8}}
+  Every SONG comes from one source and every other genre from the other, so holding out a source removes
+  whole classes. Genre and source are confounded: SONG predictions may rely on source-specific style.

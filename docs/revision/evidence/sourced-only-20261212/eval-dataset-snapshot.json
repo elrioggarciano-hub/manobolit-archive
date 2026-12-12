@@ -1,0 +1,1523 @@
+{
+  "createdAt": "2026-12-12T07:29:35.812Z",
+  "fingerprint": "20e1e1dfa38460675d415bd9ec590023187cce9f8b70bd975738bc7c64d89a11",
+  "classes": [
+    "FOLKTALE",
+    "PROVERB",
+    "RIDDLE",
+    "SONG"
+  ],
+  "ruleBase": "database",
+  "records": [
+    {
+      "id": "cmvnxgn290000awurstdp4fdh",
+      "title": "Ka nilugdang iyan on usab paibabow",
+      "label": "SONG",
+      "source": "Maravilla (2024)",
+      "contentHash": "2bbdef222e9596eb565d37af7db506a05b775c3fcdbbd36a415220d029042deb",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "SONG": 0.927,
+          "FOLKTALE": 0.024,
+          "PROVERB": 0.024,
+          "RIDDLE": 0.024
+        },
+        "framework-only-termLOO": {
+          "SONG": 0.927,
+          "FOLKTALE": 0.024,
+          "PROVERB": 0.024,
+          "RIDDLE": 0.024
+        },
+        "framework-strict": {
+          "SONG": 0.927,
+          "FOLKTALE": 0.024,
+          "PROVERB": 0.024,
+          "RIDDLE": 0.024
+        },
+        "framework-only": {
+          "SONG": 0.927,
+          "FOLKTALE": 0.024,
+          "PROVERB": 0.024,
+          "RIDDLE": 0.024
+        },
+        "framework-only-legacy8": {
+          "SONG": 0.845,
+          "MYTH": 0.022,
+          "LEGEND": 0.022,
+          "FOLKTALE": 0.022,
+          "EPIC": 0.022,
+          "RIDDLE": 0.022,
+          "PROVERB": 0.022,
+          "CHANT": 0.022
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {
+          "G007": [
+            "tribu",
+            "kamingaw",
+            "lugdang",
+            "lantawod"
+          ]
+        },
+        "framework-only-termLOO": {
+          "G007": [
+            "tribu",
+            "katribuhan",
+            "kamingaw",
+            "lugdang",
+            "lantawod"
+          ]
+        },
+        "framework-strict": {
+          "G007": [
+            "tribu",
+            "kamingaw",
+            "lugdang",
+            "lantawod"
+          ]
+        },
+        "framework-only": {
+          "G007": [
+            "tribu",
+            "katribuhan",
+            "kamingaw",
+            "lugdang",
+            "lantawod"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G007": [
+            "tribu",
+            "katribuhan",
+            "kamingaw",
+            "lugdang",
+            "lantawod"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgnad0001awur5hbvddjs",
+      "title": "Kapoit to Kanak Kahimtang",
+      "label": "SONG",
+      "source": "Maravilla (2024)",
+      "contentHash": "17c6bfaed7132ccfbe129773b2c6e0a9506cc04342c150cc16aaff485fff2a6d",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "SONG": 0.585,
+          "FOLKTALE": 0.138,
+          "PROVERB": 0.138,
+          "RIDDLE": 0.138
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "SONG": 0.585,
+          "FOLKTALE": 0.138,
+          "PROVERB": 0.138,
+          "RIDDLE": 0.138
+        },
+        "framework-only-legacy8": {
+          "SONG": 0.376,
+          "MYTH": 0.089,
+          "LEGEND": 0.089,
+          "FOLKTALE": 0.089,
+          "EPIC": 0.089,
+          "RIDDLE": 0.089,
+          "PROVERB": 0.089,
+          "CHANT": 0.089
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {
+          "G007": [
+            "tears"
+          ]
+        },
+        "framework-strict": {},
+        "framework-only": {
+          "G007": [
+            "tears"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G007": [
+            "tears"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgndm0002awurbswjwf5u",
+      "title": "Kasaysayan tu Katribuhan",
+      "label": "SONG",
+      "source": "Maravilla (2024)",
+      "contentHash": "a3f22d81fb2f70cf3ab68192b26caefe87fe23d3f5a3672a2e927f3f672a1b3f",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "SONG": 0.585,
+          "FOLKTALE": 0.138,
+          "PROVERB": 0.138,
+          "RIDDLE": 0.138
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "SONG": 0.585,
+          "FOLKTALE": 0.138,
+          "PROVERB": 0.138,
+          "RIDDLE": 0.138
+        },
+        "framework-only-legacy8": {
+          "SONG": 0.376,
+          "MYTH": 0.089,
+          "LEGEND": 0.089,
+          "FOLKTALE": 0.089,
+          "EPIC": 0.089,
+          "RIDDLE": 0.089,
+          "PROVERB": 0.089,
+          "CHANT": 0.089
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {
+          "G007": [
+            "katribuhan"
+          ]
+        },
+        "framework-strict": {},
+        "framework-only": {
+          "G007": [
+            "katribuhan"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G007": [
+            "katribuhan"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgngu0003awurd1ls30t7",
+      "title": "Opaw on tu Kabubunganan",
+      "label": "SONG",
+      "source": "Maravilla (2024)",
+      "contentHash": "dc39ae93d84c4b1a2b5aa1f492432632975ca8e786be757d25f000db2adcd91f",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "SONG": 0.927,
+          "FOLKTALE": 0.024,
+          "PROVERB": 0.024,
+          "RIDDLE": 0.024
+        },
+        "framework-only-termLOO": {
+          "SONG": 0.927,
+          "FOLKTALE": 0.024,
+          "PROVERB": 0.024,
+          "RIDDLE": 0.024
+        },
+        "framework-strict": {
+          "SONG": 0.927,
+          "FOLKTALE": 0.024,
+          "PROVERB": 0.024,
+          "RIDDLE": 0.024
+        },
+        "framework-only": {
+          "SONG": 0.927,
+          "FOLKTALE": 0.024,
+          "PROVERB": 0.024,
+          "RIDDLE": 0.024
+        },
+        "framework-only-legacy8": {
+          "SONG": 0.845,
+          "MYTH": 0.022,
+          "LEGEND": 0.022,
+          "FOLKTALE": 0.022,
+          "EPIC": 0.022,
+          "RIDDLE": 0.022,
+          "PROVERB": 0.022,
+          "CHANT": 0.022
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {
+          "G007": [
+            "naupow on tu mgo bubungan",
+            "dasigon ko iyu",
+            "naupow",
+            "pananom",
+            "kumpaniya"
+          ]
+        },
+        "framework-only-termLOO": {
+          "G007": [
+            "naupow on tu mgo bubungan",
+            "dasigon ko iyu",
+            "naupow",
+            "pananom",
+            "kumpaniya"
+          ]
+        },
+        "framework-strict": {
+          "G007": [
+            "naupow on tu mgo bubungan",
+            "dasigon ko iyu",
+            "naupow",
+            "pananom",
+            "kumpaniya"
+          ]
+        },
+        "framework-only": {
+          "G007": [
+            "naupow on tu mgo bubungan",
+            "dasigon ko iyu",
+            "naupow",
+            "pananom",
+            "kumpaniya"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G007": [
+            "naupow on tu mgo bubungan",
+            "dasigon ko iyu",
+            "naupow",
+            "pananom",
+            "kumpaniya"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgnk20004awurerpzucdc",
+      "title": "Kadikiluman",
+      "label": "SONG",
+      "source": "Maravilla (2024)",
+      "contentHash": "c4b0489a8c5e0710e20c96874df09bbf85037ba813b0a18343ab6a1583c3e521",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "SONG": 0.585,
+          "FOLKTALE": 0.138,
+          "PROVERB": 0.138,
+          "RIDDLE": 0.138
+        },
+        "framework-only-termLOO": {
+          "SONG": 0.861,
+          "FOLKTALE": 0.046,
+          "PROVERB": 0.046,
+          "RIDDLE": 0.046
+        },
+        "framework-strict": {
+          "SONG": 0.585,
+          "FOLKTALE": 0.138,
+          "PROVERB": 0.138,
+          "RIDDLE": 0.138
+        },
+        "framework-only": {
+          "SONG": 0.861,
+          "FOLKTALE": 0.046,
+          "PROVERB": 0.046,
+          "RIDDLE": 0.046
+        },
+        "framework-only-legacy8": {
+          "SONG": 0.726,
+          "MYTH": 0.039,
+          "LEGEND": 0.039,
+          "FOLKTALE": 0.039,
+          "EPIC": 0.039,
+          "RIDDLE": 0.039,
+          "PROVERB": 0.039,
+          "CHANT": 0.039
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {
+          "G007": [
+            "kamingaw"
+          ]
+        },
+        "framework-only-termLOO": {
+          "G007": [
+            "kamingaw",
+            "tears"
+          ]
+        },
+        "framework-strict": {
+          "G007": [
+            "kamingaw"
+          ]
+        },
+        "framework-only": {
+          "G007": [
+            "kamingaw",
+            "tears"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G007": [
+            "kamingaw",
+            "tears"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgnne0005awur0f5n5v8w",
+      "title": "Panultihon (Life is hard)",
+      "label": "PROVERB",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "cf79874229fc49ee05519a2fdd5d1a7a1e78ec94e140088edc6e6831a2511d3a",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "PROVERB": 0.861,
+          "FOLKTALE": 0.046,
+          "RIDDLE": 0.046,
+          "SONG": 0.046
+        },
+        "framework-only-termLOO": {
+          "PROVERB": 0.861,
+          "FOLKTALE": 0.046,
+          "RIDDLE": 0.046,
+          "SONG": 0.046
+        },
+        "framework-strict": {
+          "PROVERB": 0.861,
+          "FOLKTALE": 0.046,
+          "RIDDLE": 0.046,
+          "SONG": 0.046
+        },
+        "framework-only": {
+          "PROVERB": 0.861,
+          "FOLKTALE": 0.046,
+          "RIDDLE": 0.046,
+          "SONG": 0.046
+        },
+        "framework-only-legacy8": {
+          "PROVERB": 0.726,
+          "MYTH": 0.039,
+          "LEGEND": 0.039,
+          "FOLKTALE": 0.039,
+          "EPIC": 0.039,
+          "RIDDLE": 0.039,
+          "SONG": 0.039,
+          "CHANT": 0.039
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {
+          "G006": [
+            "antus",
+            "buntas"
+          ]
+        },
+        "framework-only-termLOO": {
+          "G006": [
+            "antus",
+            "buntas"
+          ]
+        },
+        "framework-strict": {
+          "G006": [
+            "antus",
+            "buntas"
+          ]
+        },
+        "framework-only": {
+          "G006": [
+            "antus",
+            "buntas"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G006": [
+            "antus",
+            "buntas"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgnql0006awurlinvhtmg",
+      "title": "Panultihon (Trust slowly)",
+      "label": "PROVERB",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "5ff404eaf08d9c66459727b164244e78ab99f152eb0e0841e37b7c0eeaffd7f4",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "PROVERB": 0.585,
+          "FOLKTALE": 0.138,
+          "RIDDLE": 0.138,
+          "SONG": 0.138
+        },
+        "framework-only-termLOO": {
+          "PROVERB": 0.585,
+          "FOLKTALE": 0.138,
+          "RIDDLE": 0.138,
+          "SONG": 0.138
+        },
+        "framework-strict": {
+          "PROVERB": 0.585,
+          "FOLKTALE": 0.138,
+          "RIDDLE": 0.138,
+          "SONG": 0.138
+        },
+        "framework-only": {
+          "PROVERB": 0.585,
+          "FOLKTALE": 0.138,
+          "RIDDLE": 0.138,
+          "SONG": 0.138
+        },
+        "framework-only-legacy8": {
+          "PROVERB": 0.376,
+          "MYTH": 0.089,
+          "LEGEND": 0.089,
+          "FOLKTALE": 0.089,
+          "EPIC": 0.089,
+          "RIDDLE": 0.089,
+          "SONG": 0.089,
+          "CHANT": 0.089
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {
+          "G006": [
+            "salig"
+          ]
+        },
+        "framework-only-termLOO": {
+          "G006": [
+            "salig"
+          ]
+        },
+        "framework-strict": {
+          "G006": [
+            "salig"
+          ]
+        },
+        "framework-only": {
+          "G006": [
+            "salig"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G006": [
+            "salig"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgntr0007awurbl837ni7",
+      "title": "Panultihon (Peace and cure loneliness)",
+      "label": "PROVERB",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "51b5b919272aa5df340faafafefe5e2abae80849a036ed75664071259e254896",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-only-termLOO": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-strict": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-only": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-only-legacy8": {
+          "PROVERB": 0.845,
+          "MYTH": 0.022,
+          "LEGEND": 0.022,
+          "FOLKTALE": 0.022,
+          "EPIC": 0.022,
+          "RIDDLE": 0.022,
+          "SONG": 0.022,
+          "CHANT": 0.022
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {
+          "G006": [
+            "peace and cure loneliness",
+            "bring peace",
+            "tambi tu kamingow",
+            "kalinuw",
+            "tambi",
+            "paminug",
+            "cure"
+          ]
+        },
+        "framework-only-termLOO": {
+          "G006": [
+            "peace and cure loneliness",
+            "bring peace",
+            "tambi tu kamingow",
+            "kalinuw",
+            "tambi",
+            "paminug",
+            "cure"
+          ]
+        },
+        "framework-strict": {
+          "G006": [
+            "peace and cure loneliness",
+            "bring peace",
+            "tambi tu kamingow",
+            "kalinuw",
+            "tambi",
+            "paminug",
+            "cure"
+          ]
+        },
+        "framework-only": {
+          "G006": [
+            "peace and cure loneliness",
+            "bring peace",
+            "tambi tu kamingow",
+            "kalinuw",
+            "tambi",
+            "paminug",
+            "cure"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G006": [
+            "peace and cure loneliness",
+            "bring peace",
+            "tambi tu kamingow",
+            "kalinuw",
+            "tambi",
+            "paminug",
+            "cure"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgnwx0008awurjw4x5974",
+      "title": "Panultihon (Change your life)",
+      "label": "PROVERB",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "e0b555069297ed587038d71362a29027cedebcbb3f1173d700123b42f98b7f4c",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-only-termLOO": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-strict": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-only": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-only-legacy8": {
+          "PROVERB": 0.845,
+          "MYTH": 0.022,
+          "LEGEND": 0.022,
+          "FOLKTALE": 0.022,
+          "EPIC": 0.022,
+          "RIDDLE": 0.022,
+          "SONG": 0.022,
+          "CHANT": 0.022
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {
+          "G006": [
+            "malisud",
+            "yangoy",
+            "abusar",
+            "abusing",
+            "mismo",
+            "swim"
+          ]
+        },
+        "framework-only-termLOO": {
+          "G006": [
+            "malisud",
+            "yangoy",
+            "abusar",
+            "abusing",
+            "mismo",
+            "swim"
+          ]
+        },
+        "framework-strict": {
+          "G006": [
+            "malisud",
+            "yangoy",
+            "abusar",
+            "abusing",
+            "mismo",
+            "swim"
+          ]
+        },
+        "framework-only": {
+          "G006": [
+            "malisud",
+            "yangoy",
+            "abusar",
+            "abusing",
+            "mismo",
+            "swim"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G006": [
+            "malisud",
+            "yangoy",
+            "abusar",
+            "abusing",
+            "mismo",
+            "swim"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgo030009awurc7f4qx96",
+      "title": "Panultihon (Attitude matters most)",
+      "label": "PROVERB",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "7047276098e0863e58596d8cb7a3c8bc2e865536d8c2396dd6928cc13d877546",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-only-termLOO": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-strict": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-only": {
+          "PROVERB": 0.927,
+          "FOLKTALE": 0.024,
+          "RIDDLE": 0.024,
+          "SONG": 0.024
+        },
+        "framework-only-legacy8": {
+          "PROVERB": 0.845,
+          "MYTH": 0.022,
+          "LEGEND": 0.022,
+          "FOLKTALE": 0.022,
+          "EPIC": 0.022,
+          "RIDDLE": 0.022,
+          "SONG": 0.022,
+          "CHANT": 0.022
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {
+          "G006": [
+            "behavior is not edible",
+            "your face is beautiful",
+            "not edible",
+            "kunag ka kuun",
+            "marujow dag ahaun",
+            "kan kinaiya nu",
+            "bayho",
+            "kinaiya",
+            "kuun",
+            "edible"
+          ]
+        },
+        "framework-only-termLOO": {
+          "G006": [
+            "behavior is not edible",
+            "your face is beautiful",
+            "not edible",
+            "kunag ka kuun",
+            "marujow dag ahaun",
+            "kan kinaiya nu",
+            "bayho",
+            "kinaiya",
+            "kuun",
+            "edible"
+          ]
+        },
+        "framework-strict": {
+          "G006": [
+            "behavior is not edible",
+            "your face is beautiful",
+            "not edible",
+            "kunag ka kuun",
+            "marujow dag ahaun",
+            "kan kinaiya nu",
+            "bayho",
+            "kinaiya",
+            "kuun",
+            "edible"
+          ]
+        },
+        "framework-only": {
+          "G006": [
+            "behavior is not edible",
+            "your face is beautiful",
+            "not edible",
+            "kunag ka kuun",
+            "marujow dag ahaun",
+            "kan kinaiya nu",
+            "bayho",
+            "kinaiya",
+            "kuun",
+            "edible"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G006": [
+            "behavior is not edible",
+            "your face is beautiful",
+            "not edible",
+            "kunag ka kuun",
+            "marujow dag ahaun",
+            "kan kinaiya nu",
+            "bayho",
+            "kinaiya",
+            "kuun",
+            "edible"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgo3c000aawurlj0566ik",
+      "title": "Kan isda diya tu sapa (The Fish in the Stream)",
+      "label": "FOLKTALE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "f8520c7b79ffab9a49ce96de3802eac755e076ef13f4f741b834617a80972a60",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "FOLKTALE": 0.924,
+          "PROVERB": 0.025,
+          "RIDDLE": 0.025,
+          "SONG": 0.025
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "FOLKTALE": 0.924,
+          "PROVERB": 0.025,
+          "RIDDLE": 0.025,
+          "SONG": 0.025
+        },
+        "framework-only-legacy8": {
+          "FOLKTALE": 0.839,
+          "MYTH": 0.023,
+          "LEGEND": 0.023,
+          "EPIC": 0.023,
+          "RIDDLE": 0.023,
+          "PROVERB": 0.023,
+          "SONG": 0.023,
+          "CHANT": 0.023
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {
+          "G003": [
+            "one day",
+            "stream"
+          ]
+        },
+        "framework-strict": {},
+        "framework-only": {
+          "G003": [
+            "one day",
+            "stream"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G003": [
+            "one day",
+            "stream"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgo6g000bawuri9kyo1sb",
+      "title": "Diwata duun tu wuhig (The Fairy of the Stream)",
+      "label": "FOLKTALE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "711ff3d9cbd67ac75e6df3e16cd998a1fac86c2859ef57abea2cd1a1e7c584c1",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "FOLKTALE": 0.924,
+          "PROVERB": 0.025,
+          "RIDDLE": 0.025,
+          "SONG": 0.025
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "FOLKTALE": 0.924,
+          "PROVERB": 0.025,
+          "RIDDLE": 0.025,
+          "SONG": 0.025
+        },
+        "framework-only-legacy8": {
+          "FOLKTALE": 0.839,
+          "MYTH": 0.023,
+          "LEGEND": 0.023,
+          "EPIC": 0.023,
+          "RIDDLE": 0.023,
+          "PROVERB": 0.023,
+          "SONG": 0.023,
+          "CHANT": 0.023
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {
+          "G003": [
+            "one day",
+            "stream"
+          ]
+        },
+        "framework-strict": {},
+        "framework-only": {
+          "G003": [
+            "one day",
+            "stream"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G003": [
+            "one day",
+            "stream"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgo9m000cawura7gvmbxo",
+      "title": "Yumad diya tu bubungan (The Mountain Native)",
+      "label": "FOLKTALE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "d8f236134da8e67dcc9f0c18623331762759ce55060fb3b6d17c6a4d1552a16b",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-legacy8": {
+          "MYTH": 0.125,
+          "LEGEND": 0.125,
+          "FOLKTALE": 0.125,
+          "EPIC": 0.125,
+          "RIDDLE": 0.125,
+          "PROVERB": 0.125,
+          "SONG": 0.125,
+          "CHANT": 0.125
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {},
+        "framework-strict": {},
+        "framework-only": {},
+        "framework-only-legacy8": {}
+      }
+    },
+    {
+      "id": "cmvnxgocr000dawur922xnfd3",
+      "title": "Tagbanwa tu Batasan (The Fairy of Misfortune)",
+      "label": "FOLKTALE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "39efccab493e47234f9619ec70d84c87c5c22424655b9e6ffa2a6a139fb56651",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-legacy8": {
+          "MYTH": 0.125,
+          "LEGEND": 0.125,
+          "FOLKTALE": 0.125,
+          "EPIC": 0.125,
+          "RIDDLE": 0.125,
+          "PROVERB": 0.125,
+          "SONG": 0.125,
+          "CHANT": 0.125
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {},
+        "framework-strict": {},
+        "framework-only": {},
+        "framework-only-legacy8": {}
+      }
+    },
+    {
+      "id": "cmvnxgofz000eawurnhvtejos",
+      "title": "Batong (Beans)",
+      "label": "RIDDLE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "4bb5619502f0a2bf57711b5bc7661170dc7ecb50f7a6b947b38a812b9fd8330c",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "RIDDLE": 0.93,
+          "FOLKTALE": 0.023,
+          "PROVERB": 0.023,
+          "SONG": 0.023
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "RIDDLE": 0.93,
+          "FOLKTALE": 0.023,
+          "PROVERB": 0.023,
+          "SONG": 0.023
+        },
+        "framework-only-legacy8": {
+          "RIDDLE": 0.85,
+          "MYTH": 0.021,
+          "LEGEND": 0.021,
+          "FOLKTALE": 0.021,
+          "EPIC": 0.021,
+          "PROVERB": 0.021,
+          "SONG": 0.021,
+          "CHANT": 0.021
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {
+          "G005": [
+            "tu maintok pad",
+            "pag aslag"
+          ]
+        },
+        "framework-strict": {},
+        "framework-only": {
+          "G005": [
+            "tu maintok pad",
+            "pag aslag"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G005": [
+            "tu maintok pad",
+            "pag aslag"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgoj3000fawur8q4u714a",
+      "title": "Gitanom na tabako (Planted Tobacco)",
+      "label": "RIDDLE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "4ff254ad46bc355125c268df1f5e0dd16b5f09c31bdd33fed3c9a31b39f2e696",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "RIDDLE": 0.93,
+          "FOLKTALE": 0.023,
+          "PROVERB": 0.023,
+          "SONG": 0.023
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "RIDDLE": 0.93,
+          "FOLKTALE": 0.023,
+          "PROVERB": 0.023,
+          "SONG": 0.023
+        },
+        "framework-only-legacy8": {
+          "RIDDLE": 0.85,
+          "MYTH": 0.021,
+          "LEGEND": 0.021,
+          "FOLKTALE": 0.021,
+          "EPIC": 0.021,
+          "PROVERB": 0.021,
+          "SONG": 0.021,
+          "CHANT": 0.021
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {
+          "G005": [
+            "tu maintok pad",
+            "pag aslag"
+          ]
+        },
+        "framework-strict": {},
+        "framework-only": {
+          "G005": [
+            "tu maintok pad",
+            "pag aslag"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G005": [
+            "tu maintok pad",
+            "pag aslag"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgom7000gawur9w6ejezs",
+      "title": "Tubo (Sugar Cane)",
+      "label": "RIDDLE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "fd7433228c1e8ea9b265311bd10dcfec3dca7fda8ac19904e97c5d31c95ebb27",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-legacy8": {
+          "MYTH": 0.125,
+          "LEGEND": 0.125,
+          "FOLKTALE": 0.125,
+          "EPIC": 0.125,
+          "RIDDLE": 0.125,
+          "PROVERB": 0.125,
+          "SONG": 0.125,
+          "CHANT": 0.125
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {},
+        "framework-strict": {},
+        "framework-only": {},
+        "framework-only-legacy8": {}
+      }
+    },
+    {
+      "id": "cmvnxgopd000hawurnc0h6dkn",
+      "title": "Lubi (Coconut)",
+      "label": "RIDDLE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "7690d784758915e61a4099d778cd063b61e9d4fa330e82fcfa5f5039f09538b2",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-legacy8": {
+          "MYTH": 0.125,
+          "LEGEND": 0.125,
+          "FOLKTALE": 0.125,
+          "EPIC": 0.125,
+          "RIDDLE": 0.125,
+          "PROVERB": 0.125,
+          "SONG": 0.125,
+          "CHANT": 0.125
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {},
+        "framework-strict": {},
+        "framework-only": {},
+        "framework-only-legacy8": {}
+      }
+    },
+    {
+      "id": "cmvnxgosl000iawur72f32ymm",
+      "title": "Damgo (Dream)",
+      "label": "RIDDLE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "3f1d25a7c80c54dee76f8c185ff7e3184c00f202290744f54ac9f1fd71f68f67",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "RIDDLE": 0.594,
+          "FOLKTALE": 0.135,
+          "PROVERB": 0.135,
+          "SONG": 0.135
+        },
+        "framework-only-termLOO": {
+          "RIDDLE": 0.594,
+          "FOLKTALE": 0.135,
+          "PROVERB": 0.135,
+          "SONG": 0.135
+        },
+        "framework-strict": {
+          "RIDDLE": 0.594,
+          "FOLKTALE": 0.135,
+          "PROVERB": 0.135,
+          "SONG": 0.135
+        },
+        "framework-only": {
+          "RIDDLE": 0.594,
+          "FOLKTALE": 0.135,
+          "PROVERB": 0.135,
+          "SONG": 0.135
+        },
+        "framework-only-legacy8": {
+          "RIDDLE": 0.386,
+          "MYTH": 0.088,
+          "LEGEND": 0.088,
+          "FOLKTALE": 0.088,
+          "EPIC": 0.088,
+          "PROVERB": 0.088,
+          "SONG": 0.088,
+          "CHANT": 0.088
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {
+          "G005": [
+            "amonohon"
+          ]
+        },
+        "framework-only-termLOO": {
+          "G005": [
+            "amonohon"
+          ]
+        },
+        "framework-strict": {
+          "G005": [
+            "amonohon"
+          ]
+        },
+        "framework-only": {
+          "G005": [
+            "amonohon"
+          ]
+        },
+        "framework-only-legacy8": {
+          "G005": [
+            "amonohon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cmvnxgovq000jawurtx7fu6gl",
+      "title": "Anino (Shadow)",
+      "label": "RIDDLE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "13830c61ee789fd7244b6470d6f5cd7cc915fdcaebd7231616e421e54bda9ab3",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-legacy8": {
+          "MYTH": 0.125,
+          "LEGEND": 0.125,
+          "FOLKTALE": 0.125,
+          "EPIC": 0.125,
+          "RIDDLE": 0.125,
+          "PROVERB": 0.125,
+          "SONG": 0.125,
+          "CHANT": 0.125
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {},
+        "framework-strict": {},
+        "framework-only": {},
+        "framework-only-legacy8": {}
+      }
+    },
+    {
+      "id": "cmvnxgoyx000kawurm8pvofao",
+      "title": "Uling (Charcoal)",
+      "label": "RIDDLE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "0bee676b918984327b98a40dbdcb6c82ca11fa97667846840881f37407782b6b",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-legacy8": {
+          "MYTH": 0.125,
+          "LEGEND": 0.125,
+          "FOLKTALE": 0.125,
+          "EPIC": 0.125,
+          "RIDDLE": 0.125,
+          "PROVERB": 0.125,
+          "SONG": 0.125,
+          "CHANT": 0.125
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {},
+        "framework-strict": {},
+        "framework-only": {},
+        "framework-only-legacy8": {}
+      }
+    },
+    {
+      "id": "cmvnxgp23000lawurh0cascmz",
+      "title": "Kahayag (Light)",
+      "label": "RIDDLE",
+      "source": "Catipay & Curato (2024)",
+      "contentHash": "3f5985fb04b265b3f2ac590c8648e8aa0cabc809fff2cda6442eaad053f3ef05",
+      "ruleScores": {
+        "framework-strict-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-termLOO": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-strict": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only": {
+          "FOLKTALE": 0.25,
+          "PROVERB": 0.25,
+          "RIDDLE": 0.25,
+          "SONG": 0.25
+        },
+        "framework-only-legacy8": {
+          "MYTH": 0.125,
+          "LEGEND": 0.125,
+          "FOLKTALE": 0.125,
+          "EPIC": 0.125,
+          "RIDDLE": 0.125,
+          "PROVERB": 0.125,
+          "SONG": 0.125,
+          "CHANT": 0.125
+        }
+      },
+      "matchedRuleTerms": {
+        "framework-strict-termLOO": {},
+        "framework-only-termLOO": {},
+        "framework-strict": {},
+        "framework-only": {},
+        "framework-only-legacy8": {}
+      }
+    }
+  ]
+}
