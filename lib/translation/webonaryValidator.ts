@@ -1,5 +1,6 @@
 import { WebonaryValidationReport, WordValidation } from './types'
-import { Lexicon } from './lexicon'
+import { Lexicon, LexiconWord, WebonaryEntry } from './lexicon'
+import { normalizeToken } from '../text/normalize'
 
 // SIL Webonary validation and finite-state affix decomposition.
 // No dictionary data lives here: entries, dialect variants and affixes come from the
@@ -7,11 +8,115 @@ import { Lexicon } from './lexicon'
 
 export type { WebonaryEntry } from './lexicon'
 
+interface EnglishLookupBucket {
+  msm: WebonaryEntry
+  ceb?: WebonaryEntry
+}
+
+interface WebonaryIndex {
+  byForm: Map<string, WebonaryEntry>
+  byEnglish: Map<string, EnglishLookupBucket>
+  byBisaya: Map<string, WebonaryEntry>
+}
+
+const EN_STOPWORDS = new Set([
+  'a', 'an', 'the', 'of', 'in', 'on', 'at', 'to', 'for', 'by', 'with', 'from',
+  'is', 'are', 'was', 'were', 'be', 'been', 'or', 'and', 'as', 'it', 'its',
+  'this', 'that', 'one', 'someone', 'something', 'so', 'st',
+])
+
+const webonaryIndexCache = new WeakMap<WebonaryEntry[], WebonaryIndex>()
+const corpusIndexCache = new WeakMap<LexiconWord[], Map<string, LexiconWord>>()
+
+function cleanGlossClauses(raw: string): string[] {
+  return raw
+    .toLowerCase()
+    .split(/\s*[\/,;]\s*/)
+    .map((c) => c.replace(/\([^)]*\)/g, '').replace(/\.+$/, '').replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+}
+
+function getWebonaryIndex(entries: WebonaryEntry[]): WebonaryIndex {
+  const cached = webonaryIndexCache.get(entries)
+  if (cached) return cached
+
+  const byForm = new Map<string, WebonaryEntry>()
+  const byEnglish = new Map<string, EnglishLookupBucket>()
+  const byBisaya = new Map<string, WebonaryEntry>()
+
+  const setEnglish = (key: string, entry: WebonaryEntry) => {
+    if (!key) return
+    const existing = byEnglish.get(key)
+    const hasCeb = Boolean(entry.bisaya && entry.bisaya.trim())
+    if (!existing) {
+      byEnglish.set(key, { msm: entry, ceb: hasCeb ? entry : undefined })
+    } else if (!existing.ceb && hasCeb) {
+      existing.ceb = entry
+    }
+  }
+
+  for (const entry of entries) {
+    const m = normalizeToken(entry.manobo)
+    if (m && !byForm.has(m)) byForm.set(m, entry)
+    const r = normalizeToken(entry.root)
+    if (r && !byForm.has(r)) byForm.set(r, entry)
+
+    for (const clause of cleanGlossClauses(entry.english || '')) {
+      setEnglish(clause, entry)
+    }
+
+    if (entry.bisaya && entry.bisaya.trim()) {
+      for (const clause of cleanGlossClauses(entry.bisaya)) {
+        if (!byBisaya.has(clause)) byBisaya.set(clause, entry)
+      }
+    }
+  }
+
+  // Second pass: index individual non-stopword tokens only for concise (<= 2 word) clauses
+  // so exact clause matches always take priority and long definitions never pollute common words.
+  for (const entry of entries) {
+    for (const clause of cleanGlossClauses(entry.english || '')) {
+      const words = clause.split(/\s+/).filter(Boolean)
+      if (words.length === 2) {
+        for (const w of words) {
+          if (w.length >= 2 && !EN_STOPWORDS.has(w)) setEnglish(w, entry)
+        }
+      }
+    }
+    if (entry.bisaya && entry.bisaya.trim()) {
+      for (const clause of cleanGlossClauses(entry.bisaya)) {
+        const words = clause.split(/\s+/).filter(Boolean)
+        if (words.length === 2) {
+          for (const w of words) {
+            if (w.length >= 2 && !byBisaya.has(w)) byBisaya.set(w, entry)
+          }
+        }
+      }
+    }
+  }
+
+  const index: WebonaryIndex = { byForm, byEnglish, byBisaya }
+  webonaryIndexCache.set(entries, index)
+  return index
+}
+
+function getCorpusIndex(words: LexiconWord[]): Map<string, LexiconWord> {
+  const cached = corpusIndexCache.get(words)
+  if (cached) return cached
+  const map = new Map<string, LexiconWord>()
+  for (const entry of words) {
+    const key = normalizeToken(entry.manobo)
+    if (key && !map.has(key)) map.set(key, entry)
+  }
+  corpusIndexCache.set(words, map)
+  return map
+}
+
 /**
  * Validates a single word against the SIL Webonary dictionary standard
  */
 export function validateSingleWord(rawWord: string, lex: Lexicon): WordValidation {
-  const clean = rawWord.toLowerCase().replace(/[^a-z0-9-]/g, '')
+  const clean = normalizeToken(rawWord)
   if (!clean) {
     return {
       word: rawWord,
@@ -21,10 +126,10 @@ export function validateSingleWord(rawWord: string, lex: Lexicon): WordValidatio
     }
   }
 
+  const idx = getWebonaryIndex(lex.webonary)
+
   // 1. Direct match in SIL Webonary dictionary
-  const directMatch = lex.webonary.find(
-    (e) => e.manobo.toLowerCase() === clean || e.root.toLowerCase() === clean
-  )
+  const directMatch = idx.byForm.get(clean)
   if (directMatch) {
     return {
       word: rawWord,
@@ -32,7 +137,7 @@ export function validateSingleWord(rawWord: string, lex: Lexicon): WordValidatio
       status: 'VERIFIED_SIL',
       partOfSpeech: directMatch.partOfSpeech,
       rootWord: directMatch.root,
-      definition: directMatch.definition || `${directMatch.english} (${directMatch.bisaya})`,
+      definition: directMatch.definition || `${directMatch.english}${directMatch.bisaya ? ` (${directMatch.bisaya})` : ''}`,
       source: 'SIL Webonary (Agusan Manobo Dictionary)',
     }
   }
@@ -40,7 +145,7 @@ export function validateSingleWord(rawWord: string, lex: Lexicon): WordValidatio
   // 2. Check dialect variant
   if (lex.dialectVariants[clean]) {
     const variant = lex.dialectVariants[clean]
-    const standardMatch = lex.webonary.find((e) => e.manobo === variant.standard)
+    const standardMatch = idx.byForm.get(normalizeToken(variant.standard))
     return {
       word: rawWord,
       normalizedWord: clean,
@@ -57,9 +162,7 @@ export function validateSingleWord(rawWord: string, lex: Lexicon): WordValidatio
   for (const prefix of lex.prefixes) {
     if (clean.startsWith(prefix) && clean.length > prefix.length + 2) {
       const strippedRoot = clean.slice(prefix.length)
-      const rootMatch = lex.webonary.find(
-        (e) => e.root.toLowerCase() === strippedRoot || e.manobo.toLowerCase() === strippedRoot
-      )
+      const rootMatch = idx.byForm.get(strippedRoot)
       if (rootMatch) {
         return {
           word: rawWord,
@@ -79,9 +182,7 @@ export function validateSingleWord(rawWord: string, lex: Lexicon): WordValidatio
   for (const suffix of lex.suffixes) {
     if (clean.endsWith(suffix) && clean.length > suffix.length + 2) {
       const strippedRoot = clean.slice(0, -suffix.length)
-      const rootMatch = lex.webonary.find(
-        (e) => e.root.toLowerCase() === strippedRoot || e.manobo.toLowerCase() === strippedRoot
-      )
+      const rootMatch = idx.byForm.get(strippedRoot)
       if (rootMatch) {
         return {
           word: rawWord,
@@ -98,7 +199,7 @@ export function validateSingleWord(rawWord: string, lex: Lexicon): WordValidatio
   }
 
   // 4. Secondary fallback: check thesis literature corpus
-  const corpusMatch = lex.words.find((e) => e.manobo.toLowerCase() === clean)
+  const corpusMatch = getCorpusIndex(lex.words).get(clean)
   if (corpusMatch) {
     return {
       word: rawWord,
@@ -215,18 +316,24 @@ export function lookupWebonaryTranslation(
   targetLang: 'en' | 'msm' | 'ceb',
   lex: Lexicon
 ): { translation: string; source: string; notes?: string; rootWord?: string } | null {
-  const clean = rawWord.toLowerCase().replace(/[^a-z0-9-]/g, '')
+  const clean = normalizeToken(rawWord)
   if (!clean) return null
+
+  const idx = getWebonaryIndex(lex.webonary)
 
   // 1. Manobo -> English or Bisaya
   if (sourceLang === 'msm') {
     const val = validateSingleWord(clean, lex)
     if (val.status !== 'UNREGISTERED') {
-      const match = lex.webonary.find(
-        (e) => e.manobo.toLowerCase() === val.normalizedWord || e.root.toLowerCase() === val.rootWord?.toLowerCase()
-      )
+      const match =
+        idx.byForm.get(val.normalizedWord) ??
+        (val.rootWord ? idx.byForm.get(normalizeToken(val.rootWord)) : undefined)
       if (match) {
-        const trans = targetLang === 'ceb' ? match.bisaya : match.english.split(' / ')[0].split(' (')[0]
+        const trans =
+          targetLang === 'ceb'
+            ? match.bisaya?.trim()
+            : match.english.split(' / ')[0].split(' (')[0].trim()
+        if (!trans) return null
         return {
           translation: trans,
           source: 'SIL Webonary Dictionary (ISO 639-3: msm)',
@@ -240,36 +347,32 @@ export function lookupWebonaryTranslation(
 
   // 2. English -> Manobo or Bisaya
   if (sourceLang === 'en') {
-    for (const entry of lex.webonary) {
-      const engTokens = entry.english.toLowerCase().split(/\s*[\/,]\s*|\s+/)
-      const engPhrases = entry.english.toLowerCase().split(/\s*[\/,]\s*/)
-      if (engTokens.includes(clean) || engPhrases.includes(clean)) {
-        return {
-          translation: targetLang === 'msm' ? entry.manobo : entry.bisaya,
-          source: 'SIL Webonary Dictionary (ISO 639-3: msm)',
-          notes: entry.definition || entry.english,
-          rootWord: entry.root,
-        }
-      }
+    const bucket = idx.byEnglish.get(clean)
+    if (!bucket) return null
+    const entry = targetLang === 'ceb' ? bucket.ceb : bucket.msm
+    if (!entry) return null
+    const trans = targetLang === 'msm' ? entry.manobo : entry.bisaya?.trim()
+    if (!trans) return null
+    return {
+      translation: trans,
+      source: 'SIL Webonary Dictionary (ISO 639-3: msm)',
+      notes: entry.definition || entry.english,
+      rootWord: entry.root,
     }
-    return null
   }
 
   // 3. Bisaya -> Manobo or English
   if (sourceLang === 'ceb') {
-    for (const entry of lex.webonary) {
-      const cebTokens = entry.bisaya.toLowerCase().split(/\s*[\/,]\s*|\s+/)
-      const cebPhrases = entry.bisaya.toLowerCase().split(/\s*[\/,]\s*/)
-      if (cebTokens.includes(clean) || cebPhrases.includes(clean)) {
-        return {
-          translation: targetLang === 'msm' ? entry.manobo : entry.english.split(' / ')[0],
-          source: 'SIL Webonary Dictionary (ISO 639-3: msm)',
-          notes: entry.definition || entry.bisaya,
-          rootWord: entry.root,
-        }
-      }
+    const entry = idx.byBisaya.get(clean)
+    if (!entry) return null
+    const trans = targetLang === 'msm' ? entry.manobo : entry.english.split(' / ')[0].trim()
+    if (!trans) return null
+    return {
+      translation: trans,
+      source: 'SIL Webonary Dictionary (ISO 639-3: msm)',
+      notes: entry.definition || entry.bisaya,
+      rootWord: entry.root,
     }
-    return null
   }
 
   return null
