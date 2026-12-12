@@ -6,7 +6,7 @@ Base document: Manuscript_Chapter_1-5_Final nagud.pdf (30 November 2026), the ve
 
 Each change gives its location, the revised text to paste into your Word file, and the minutes item it answers. Text marked **[TO VERIFY: …]** needs a decision or data from the proponents; all marks are listed at the end.
 
-**New references.** The change documents cite nine works that are not yet in the reference list. Their publication details were checked on December 7, 2026 against Crossref (the DOI registry) and the official JMLR citation records, and are given below in APA 7 style, ready to add to the reference list. Read at least the abstract of each before citing it, so that you can answer questions about it.
+**New references.** The change documents cite nine works that were not in the reference list. They were merged into the reference list in alphabetical order on December 12, 2026 (MANOBOLIT_REFERENCE_REVISED_v3), with APA 7 italics, so the manuscript no longer has a separate "References Added in the Revision" section. Their publication details were checked on December 7, 2026 against Crossref (the DOI registry) and the official JMLR citation records, and are given below in APA 7 style, ready to add to the reference list. Read at least the abstract of each before citing it, so that you can answer questions about it.
 
 | Reference | Used for |
 |---|---|
