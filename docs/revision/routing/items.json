@@ -10,7 +10,7 @@
   ],
   "pages": [
    "Ch. 3: pp. 41–49 (Formulas 1–8)",
-   "Ch. 4: pp. 94–103 (Figures 14–17a)"
+   "Ch. 4: pp. 93–102 (Figures 14–17a)"
   ],
   "status": "Complied"
  },
@@ -28,10 +28,10 @@
    "December 12, 2026: the production genre rules now use only the 109 terms with a recorded origin (Folktale 21, Riddle 30, Proverb 35, Folk Song 23); the other 335 genre terms were removed from the rules but kept in the repository (not deleted; earlier rules saved; audit log). Evaluation run again: rules alone answer fewer entries but every rule answer is correct; deployed engine 20 of 22 with no wrong answer."
   ],
   "pages": [
-   "Ch. 2: pp. 17–19 (Table A)",
+   "Ch. 2: pp. 17–20 (Table A)",
    "Ch. 3: pp. 41–42",
    "Ch. 4: p. 100",
-   "Ch. 5: pp. 144–146"
+   "Ch. 5: pp. 143–145"
   ],
   "status": "Complied. Every genre keyword in use has a recorded origin (15 from the literature with page, 94 discovered from the verified entries; no folktale keyword from the literature), and detected keywords are highlighted. The 460 theme keywords still need sources (Recommendation 11)."
  },
@@ -45,7 +45,7 @@
   ],
   "pages": [
    "Ch. 3: pp. 41–42",
-   "Ch. 4: pp. 96, 100–103"
+   "Ch. 4: pp. 95, 100–102"
   ],
   "status": "Complied"
  },
@@ -62,8 +62,8 @@
   ],
   "pages": [
    "Ch. 3: pp. 50–54",
-   "Ch. 4: pp. 104, 126–127 (Table 9e)",
-   "Ch. 5: pp. 136–138, 144–146"
+   "Ch. 4: pp. 103, 125–127 (Table 9e)",
+   "Ch. 5: pp. 135–137, 143–145"
   ],
   "status": "Complied"
  },
@@ -77,7 +77,7 @@
   ],
   "pages": [
    "Ch. 3: pp. 51–52",
-   "Ch. 4: pp. 98, 104"
+   "Ch. 4: pp. 98, 103"
   ],
   "status": "Complied"
  },
@@ -94,8 +94,8 @@
   "pages": [
    "Ch. 2: p. 27",
    "Ch. 3: pp. 53–54",
-   "Ch. 4: pp. 105, 126–127 (Table 9f)",
-   "Ch. 5: pp. 136–137, 141–142, 144–145"
+   "Ch. 4: pp. 104, 125–127 (Table 9f)",
+   "Ch. 5: pp. 135–136, 140–141, 143–144"
   ],
   "status": "Complied"
  },
@@ -134,7 +134,7 @@
    "Admin › Vocabulary Review: approve (only with a meaning), edit, or reject each word; every decision is recorded in the audit log."
   ],
   "pages": [
-   "Ch. 4: p. 105 (Figure 18a)"
+   "Ch. 4: p. 104 (Figure 18a)"
   ],
   "status": "Complied"
  },
@@ -147,7 +147,7 @@
    "The lexicon dashboard shows the distinct forms and original rows, the words added through review, the words waiting for review, the entries per source, and the latest additions."
   ],
   "pages": [
-   "Ch. 4: pp. 105, 126–127"
+   "Ch. 4: pp. 104, 125–127"
   ],
   "status": "Complied"
  },
@@ -163,7 +163,7 @@
   "pages": [
    "Ch. 1: pp. 15–16",
    "Ch. 3: pp. 56–58",
-   "Ch. 4: pp. 98, 127–129"
+   "Ch. 4: pp. 98, 126–128"
   ],
   "status": "Complied (manual lyrics entry)"
  },
@@ -191,7 +191,7 @@
   ],
   "pages": [
    "Ch. 3: pp. 73–74, 80–81 (Formula 14)",
-   "Ch. 4: pp. 119–122 (Tables 9b–9d)"
+   "Ch. 4: pp. 118–121 (Tables 9b–9d)"
   ],
   "status": "Complied"
  },
@@ -205,7 +205,7 @@
    "0.79 = macro precision (0.7917) and macro recall (0.7938) of the rules alone, stored in the same record as 72.7%, 77.3%, and 90.9%: the metrics of the model shown at the defense (auto-20261126-141054, November 26, 2026). Reported in Table 9a. The Dashboard labels the figures as in-sample."
   ],
   "pages": [
-   "Ch. 4: pp. 108, 117–122 (Figure 20; Tables 9–9d)"
+   "Ch. 4: pp. 107, 116–121 (Figure 20; Tables 9–9d)"
   ],
   "status": "Complied. The source of every figure, including 0.79, is identified, and all are saved with their data, date, and results."
  }

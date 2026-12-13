@@ -12,7 +12,7 @@
 
 **Date of this report:** December 13, 2026 (first prepared December 7, 2026; updated after the dictionary import and the revision of the rule keywords on December 12, 2026, and after the examining committee removed two items and renumbered the minutes on December 13, 2026)
 
-**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v13 (tracked and clean versions, 146 pages). Page numbers in this report refer to the clean version.
+**Revised manuscript:** Manuscript_Chapter_1-5_REVISED_v15 (tracked and clean versions, 145 pages). Page numbers in this report refer to the clean version.
 
 ## Purpose
 
@@ -63,7 +63,7 @@ All 14 items are complied. The separate test set and the complete demonstration 
 
 **Where to see it:**
 - System: the Classification page (score card); any entry page (final score with its two parts); Admin Panel › Review Queue.
-- Manuscript: Chapter 3, Formulas 5 to 8 (pp. 44–49); Chapter 4, Figures 14, 15, 17, and 17a (pp. 94–103).
+- Manuscript: Chapter 3, Formulas 5 to 8 (pp. 44–49); Chapter 4, Figures 14, 15, 17, and 17a (pp. 93–102).
 
 **Status:** Complied.
 
@@ -133,7 +133,7 @@ All 14 items are complied. The separate test set and the complete demonstration 
 
 **Where to see it:**
 - System: the Manobo Translator; the translations suggested in the New Entry form and on the Classification page.
-- Manuscript: Chapter 3, Translation (Formula 12a, pp. 50–54); Chapter 4, Figure 18 and Table 9e (pp. 104, 126–127).
+- Manuscript: Chapter 3, Translation (Formula 12a, pp. 50–54); Chapter 4, Figure 18 and Table 9e (pp. 103, 125–127).
 
 **Status:** Complied. Coverage has increased, the confidence is recomputed as coverage, and the untranslated words are identified.
 
@@ -173,7 +173,7 @@ All 14 items are complied. The separate test set and the complete demonstration 
 
 **Where to see it:**
 - System: Admin Panel › Vocabulary Review.
-- Manuscript: Chapter 3, Vocabulary Extraction and Review (pp. 53–54); Chapter 4, Figure 18a and Table 9f (pp. 105, 126–127).
+- Manuscript: Chapter 3, Vocabulary Extraction and Review (pp. 53–54); Chapter 4, Figure 18a and Table 9f (pp. 104, 125–127).
 
 **Status:** Complied. The extraction is done, and the lexicon has grown beyond the 1,000 words asked for.
 
@@ -308,7 +308,7 @@ The counts are those of December 12, 2026 (evidence/lexicon-sil-20261212).
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History.
-- Manuscript: Chapter 3, Formula 14 (pp. 73–74); Chapter 4, Tables 9b, 9c, and 9d (pp. 119–122).
+- Manuscript: Chapter 3, Formula 14 (pp. 73–74); Chapter 4, Tables 9b, 9c, and 9d (pp. 118–121).
 
 **Status:** Complied.
 
@@ -330,7 +330,7 @@ The counts are those of December 12, 2026 (evidence/lexicon-sil-20261212).
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History; the Analytics Dashboard.
-- Manuscript: Chapter 4, Figure 20 and Tables 9 to 9d (pp. 108, 117–122).
+- Manuscript: Chapter 4, Figure 20 and Tables 9 to 9d (pp. 107, 116–121).
 
 **Status:** Complied. The source of every figure, including 0.79, is identified, and all are saved with their data, date, and results (Chapter 4, Table 9a).
 
@@ -359,7 +359,7 @@ On December 13, 2026, the examining committee removed two requirements from the 
 
 **Where to see it:**
 - System: Admin Panel › Evaluation History.
-- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 7–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 44–48, 71–75); Chapter 4, Tables 9 to 9d and Figure 17b (pp. 117–125); Chapter 5, Finding 7 and Recommendation 10 (pp. 134, 143–145).
+- Manuscript: Chapter 1, Statement of the Problem and Delimitation (pp. 4, 7–9); Chapter 3, Formulas 5 to 7 and Data Analysis (pp. 44–48, 71–75); Chapter 4, Tables 9 to 9d and Figure 17b (pp. 116–124); Chapter 5, Finding 7 and Recommendation 10 (pp. 133, 142–144).
 
 **Status:** Removed from the required revisions by the examining committee on December 13, 2026. Before the removal, a separate test had been carried out on five published pieces.
 
