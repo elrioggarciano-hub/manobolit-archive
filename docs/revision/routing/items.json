@@ -2,25 +2,6 @@
  {
   "no": 1,
   "topic": "Classification (Machine Learning and Rule-Based Approach)",
-  "issue": "The system was tested using the same 22 entries used for training, with no testing on data outside the dataset.",
-  "resolution": "Prepare a separate test set that is not included in training and demonstrate that classification works on a new uploaded entry.",
-  "action": [
-   "(a) Separate test: five pieces printed by Diansig et al. (2024) in Leksika (1 folk song, 1 riddle, 3 proverbs; genres given by those authors), never used for the rules, the training, or the weight and threshold. The system as defended answered 0 of 5. After the model was revised (form features; model score alone when no genre rule matches), the model alone was correct on 4 of 5, and the deployed engine answered 4, of which 3 were correct. Saved in the system on December 7, 2026.",
-   "(b) Stricter evaluation on the 22 entries (nested leave-one-out; rule keywords taken only from the tested entry removed), with rules that use only keywords of recorded origin: deployed engine 90.9% (20 of 22, no wrong answer, 2 Unclassified), model alone 90.9%, rules alone 36.4%, all saved with date and data (December 12, 2026). The five published pieces gave the same results after the rule change.",
-   "(c) Figure 17b: the proverb on the carabao entered on the Classification page as new text and classified without saving: Proverb, final 36.2% (rule weight 0 because no genre rule matched).",
-   "Limits stated in the manuscript: only 5 test pieces; the second run is not blind; final scores are close to the threshold, and a Bible verse also receives a genre. A further search of published studies (December 12, 2026) found no other piece of the four genres printed in full with its genre."
-  ],
-  "pages": [
-   "Ch. 1: pp. 4, 7–9",
-   "Ch. 3: pp. 44–48, 71–75",
-   "Ch. 4: pp. 117–125 (Tables 9–9d, Figure 17b)",
-   "Ch. 5: pp. 134, 137–139, 143–145"
-  ],
-  "status": "Partly complied. A blind test on new expert-labelled pieces is still needed; Figure 17b shows a new piece classified on the page; an uploaded entry with a new recording will be shown with item 13."
- },
- {
-  "no": 2,
-  "topic": "Classification (Machine Learning and Rule-Based Approach)",
   "issue": "The classification results appear rule-based or hardcoded despite being described as machine learning.",
   "resolution": "Show the contribution of the rules and machine learning model to every result, including rule score, model score, and final decision.",
   "action": [
@@ -34,7 +15,7 @@
   "status": "Complied"
  },
  {
-  "no": 3,
+  "no": 2,
   "topic": "Classification (Machine Learning and Rule-Based Approach)",
   "issue": "The genre keywords do not appear in the actual song lyrics.",
   "resolution": "Develop a keyword list for each genre based on related literature and highlight the detected keywords in the lyrics.",
@@ -55,7 +36,7 @@
   "status": "Complied. Every genre keyword in use has a recorded origin (15 from the literature with page, 94 discovered from the verified entries; no folktale keyword from the literature), and detected keywords are highlighted. The 460 theme keywords still need sources (Recommendation 11)."
  },
  {
-  "no": 4,
+  "no": 3,
   "topic": "Classification (Machine Learning and Rule-Based Approach)",
   "issue": "The criteria for classifying the theme, genre, and location are not clearly presented.",
   "resolution": "Display the criteria and supporting evidence for each classification on the result page.",
@@ -69,7 +50,7 @@
   "status": "Complied"
  },
  {
-  "no": 5,
+  "no": 4,
   "topic": "Translation",
   "issue": "The automatic translation confidence is only 22%, and the English translation contains many errors.",
   "resolution": "Increase lexicon coverage, recompute the confidence score, and identify words that have no equivalent in the lexicon.",
@@ -87,7 +68,7 @@
   "status": "Complied"
  },
  {
-  "no": 6,
+  "no": 5,
   "topic": "Translation",
   "issue": "The user still needs to press a button before the translation is generated.",
   "resolution": "Make the translation automatic while typing or immediately after input.",
@@ -101,7 +82,7 @@
   "status": "Complied"
  },
  {
-  "no": 7,
+  "no": 6,
   "topic": "Lexicon Expansion",
   "issue": "The lexicon contains only 266 words and needs to be expanded, ideally to approximately 1,000 words.",
   "resolution": "Upload all folk songs and oral literature and extract additional Manobo words that are not yet included in the existing lexicon.",
@@ -119,7 +100,7 @@
   "status": "Complied"
  },
  {
-  "no": 8,
+  "no": 7,
   "topic": "Lexicon Expansion",
   "issue": "Newly uploaded materials should automatically detect new Manobo words.",
   "resolution": "Compare uploaded words against the existing lexicon and save only words that are not yet recorded.",
@@ -132,7 +113,7 @@
   "status": "Complied"
  },
  {
-  "no": 9,
+  "no": 8,
   "topic": "Lexicon Expansion",
   "issue": "Words that already exist in the database should not be saved again.",
   "resolution": "Implement a duplicate-checking mechanism before saving new words.",
@@ -145,7 +126,7 @@
   "status": "Complied"
  },
  {
-  "no": 10,
+  "no": 9,
   "topic": "Lexicon Expansion",
   "issue": "The administrator should have the authority to approve newly detected words.",
   "resolution": "Develop an admin review queue where newly detected words can be approved, edited, or rejected.",
@@ -158,7 +139,7 @@
   "status": "Complied"
  },
  {
-  "no": 11,
+  "no": 10,
   "topic": "Lexicon Expansion",
   "issue": "The system should show which Manobo words have already been added.",
   "resolution": "Create a lexicon page or dashboard displaying the total number of words, newly added words, and their sources.",
@@ -171,7 +152,7 @@
   "status": "Complied"
  },
  {
-  "no": 12,
+  "no": 11,
   "topic": "Audio Processing",
   "issue": "The recorded song uploaded to the website is not included in the analysis.",
   "resolution": "Connect audio uploads to the analysis process through transcription or manual lyrics entry linked to the audio before classification.",
@@ -187,21 +168,7 @@
   "status": "Complied (manual lyrics entry)"
  },
  {
-  "no": 13,
-  "topic": "Audio Processing",
-  "issue": "The panel wants to upload a new recording and see its classification results.",
-  "resolution": "Prepare a complete demonstration process involving audio upload, lyrics, classification, and results.",
-  "action": [
-   "Every step exists and was tested separately (upload, lyrics, classification with score card, translation, new-word detection). The result saved at upload equals the result of the Classification page.",
-   "The full demonstration needs a new recording with its lyrics; it can be carried out before the panel."
-  ],
-  "pages": [
-   "Ch. 4: pp. 127–129"
-  ],
-  "status": "Not yet complied (demonstration to be scheduled)"
- },
- {
-  "no": 14,
+  "no": 12,
   "topic": "Results and Metrics Visible in the System",
   "issue": "The formula for the final score and the decision with abstention is not displayed in the system.",
   "resolution": "Display how the final score is calculated and explain when the system abstains from making a classification.",
@@ -215,7 +182,7 @@
   "status": "Complied"
  },
  {
-  "no": 15,
+  "no": 13,
   "topic": "Results and Metrics Visible in the System",
   "issue": "Precision, recall, and F1-score are not presented.",
   "resolution": "Add an evaluation page or report containing a confusion matrix, precision, recall, and F1-score.",
@@ -229,7 +196,7 @@
   "status": "Complied"
  },
  {
-  "no": 16,
+  "no": 14,
   "topic": "Results and Metrics Visible in the System",
   "issue": "The basis of the 72.7%, 77%, and 90.9% accuracy figures and the 0.79 score is unclear.",
   "resolution": "Save and present the actual test results, including the test set, testing date, and results, to support every reported figure.",

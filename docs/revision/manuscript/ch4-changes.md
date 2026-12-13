@@ -16,14 +16,14 @@ The community validation (Tables 3 to 6 and 10, and their discussions) is not ch
 
 | Minutes item | Where in Chapter 4 |
 |---|---|
-| 1. Separate test set; classification of a new entry | Changes 4.11, 4.14 |
+| 1. Separate test set; classification of a new entry (removed by the examining committee on December 13, 2026) | Changes 4.11, 4.14 |
 | 2. Rule score, model score and final decision for every result | Changes 4.3, 4.5, 4.10 |
 | 3. Keyword list per genre; highlighting | Change 4.5 |
 | 4. Criteria and evidence for theme, genre and location | Changes 4.5, 4.11 |
 | 5. Lexicon coverage; recomputed confidence; words with no equivalent | Changes 4.6, 4.12 |
 | 6. Automatic translation while typing | Change 4.6 |
 | 7–11. Vocabulary expansion, detection, duplicates, admin queue, dashboard | Changes 4.7, 4.12 |
-| 12–13. Audio linked to transcription; full demonstration | Changes 4.4, 4.13 |
+| 12–13. Audio linked to transcription; full demonstration (item 13 removed by the examining committee on December 13, 2026) | Changes 4.4, 4.13 |
 | 14. Final-score formula and abstention | Changes 4.5, 4.11 |
 | 15. Evaluation report with confusion matrix, precision, recall, F1 | Change 4.11 |
 | 16. Actual test results behind 72.7%, 77%, 90.9% and 0.79 | Changes 4.8, 4.11, 4.14 |
@@ -301,7 +301,7 @@ Audio and Transcription
 
 No speech-recognition model exists for Agusan Manobo: the MMS project lists the language for language identification only. The system therefore links a new recording to the analysis through manual transcription, recording how each transcription was produced. Twenty-one archived recordings with human transcriptions (1,086 words, about 16 minutes) form the set on which any future speech-recognition model would have to be measured before its drafts could be used.
 
-The full process for a new recording (upload, typing of the lyrics, classification, translation, and the result with its score card) creates a new entry in the live archive, so it was not run during testing. It is demonstrated live to the panel with a new recording.
+The full process for a new recording (upload, typing of the lyrics, classification, translation, and the result with its score card) creates a new entry in the live archive, so it was not run during testing.
 :::
 
 **Evidence:** evidence/phase5/asr-eval-set.txt.
@@ -337,7 +337,7 @@ For all 22 entries, the classification saved with an entry was identical to the 
 
 Against the criteria in Table 2, the functional requirements work with no critical defect, every evaluation is saved and reproducible, and the classification is the same in repeated tests. The evaluation reports the combined engine against both the rules alone and the model alone (Table 9b). Usability and performance efficiency were rated by the IP leaders, as reported in Table 5.
 
-Not tested: the upload of a new recording to storage and the creation of an entry through the system, because both write to the live archive; they are demonstrated live to the panel. No set of new expert-labelled pieces was available for a blind test.
+Not tested: the upload of a new recording to storage and the creation of an entry through the system, because both write to the live archive. No set of new expert-labelled pieces was available for a blind test.
 :::
 
 **Evidence:** evidence/minutes-fixes/test-api.txt, test-database.txt; evidence/phase7/ (suite-test-*.txt, eval-nested-rerun.txt); evidence/form-features-20261207/ (suite-test-decision.txt and suite-test-auto-trainer.txt of December 7, 2026, and c9-bible-verse-recheck.txt). The request tests were run again on December 7, 2026 against the revised system (evidence/final-20261207/test-api.txt: 43 passed, 2 need improvement, 0 failed, no row changed), with the final-score check updated to the rule weight of 0 when no genre rule matches; the decision-layer tests were also rerun (evidence/final-20261207/suite-test-decision.txt, 15 of 15). The request tests were run again on December 12, 2026, after the rule keywords without a recorded origin were removed (evidence/sourced-only-20261212/test-api.txt): 43 passed, 2 need improvement, 0 failed, and no row changed; with the present rules, the rule weight is 0 for 7 of the 22 entries. A first run that day failed one test (R7, HTTP 500) because a worker process of the development server had crashed; after the server was restarted, the whole suite was run again (the first run is kept as test-api-run1-worker-crash.txt). The other counts are those of the final runs on December 6, 2026.
@@ -346,8 +346,8 @@ Not tested: the upload of a new recording to storage and the creation of an entr
 
 | Mark | Change | Resolution |
 |---|---|---|
-| Independent test | 4.11 | Five published pieces (Table 9d), rechecked after the rule change; a blind test on new expert-labelled pieces remains a limit |
+| Independent test | 4.11 | Five published pieces (Table 9d), rechecked after the rule change; a blind test on new expert-labelled pieces remains a limit; item 1 was removed by the examining committee on December 13, 2026 |
 | New uploaded entry | 4.11 | Figure 17b: a published piece classified on the Classification page as new text |
 | Lexicon counts and sources | 4.12 | Counts of December 12, 2026 after the SIL dictionary import |
-| Full demonstration | 4.13 | Demonstrated live to the panel with a new recording (item 13) |
-| Untested writes | 4.14 | Upload and entry creation not run during testing; shown in the live demonstration |
+| Full demonstration | 4.13 | Not carried out; item 13 was removed by the examining committee on December 13, 2026 |
+| Untested writes | 4.14 | Upload and entry creation not run during testing |

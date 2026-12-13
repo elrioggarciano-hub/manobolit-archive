@@ -4,7 +4,7 @@ Base document: Manuscript_Chapter_1-5_Final nagud.pdf (30 November 2026), the ve
 
 ## How to use this document
 
-Each change gives its location, the current text (shortened), the revised text to paste into your Word file, and the minutes item it answers. Minutes items are numbered as in the official minutes (F-TGN-004, items 1 to 16). "Summary" refers to the summary paragraph of the minutes.
+Each change gives its location, the current text (shortened), the revised text to paste into your Word file, and the minutes item it answers. Minutes items are numbered as in the original minutes (F-TGN-004, items 1 to 16). On December 13, 2026, the examining committee removed items 1 and 13, and the minutes were renumbered 1 to 14; the comments in the tracked manuscript use the new numbers. "Summary" refers to the summary paragraph of the minutes.
 
 All marks that needed a decision or data were resolved on December 12, 2026; the resolutions are listed at the end of this document.
 
@@ -14,14 +14,14 @@ Every number in the revised text was taken from the system or from the saved eva
 
 | Minutes item | Where in Chapter 3 |
 |---|---|
-| 1. Separate test set; classification of a new entry | Changes 3.11, 3.20 |
+| 1. Separate test set; classification of a new entry (removed by the examining committee on December 13, 2026) | Changes 3.11, 3.20 |
 | 2. Rule score, model score and final decision for every result | Changes 3.5, 3.6, 3.8 |
 | 3. Keyword list per genre based on literature; highlighting | Changes 3.5, 3.6 |
 | 4. Criteria and evidence for theme, genre and location | Changes 3.6, 3.10 |
 | 5. Lexicon coverage; recomputed confidence; words with no equivalent | Change 3.12 |
 | 6. Automatic translation while typing | Change 3.12 |
 | 7–11. Vocabulary expansion, new-word detection, duplicates, admin queue, lexicon dashboard | Changes 3.3, 3.13 |
-| 12–13. Audio linked to transcription; full demonstration | Changes 3.15, 3.21 |
+| 12–13. Audio linked to transcription; full demonstration (item 13 removed by the examining committee on December 13, 2026) | Changes 3.15, 3.21 |
 | 14. Final-score formula and abstention | Changes 3.7, 3.8, 3.9 |
 | 15. Evaluation report with confusion matrix, precision, recall, F1 | Change 3.20 |
 | 16. Actual test results behind 72.7%, 77%, 90.9% and 0.79 | Changes 3.7, 3.20, 3.22 |
