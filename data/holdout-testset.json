@@ -1,0 +1,143 @@
+{
+  "description": "Independent frozen hold-out test set compiled from documented non-overlapping Manobo oral literature sources outside the 22-entry baseline training set: (1) Miolata & Barrios, 'Uncovering Treasures: Indigenous Oral Literature of Contemporary Manobo of Agusan del Sur' (ASSCAT; Sta. Josefa & Lapaz, Agusan del Sur) for FOLKTALE (items H001-H006, including legends/origin myths mapped to FOLKTALE) and SONG (items H007-H009); (2) documented Agusanon & Ilianon Manobo proverbs (panonggelengan/panultihon) for PROVERB (items H010-H013); and (3) documented Western Bukidnon Manobo riddles (atukon) for RIDDLE (items H014-H017). Note: items whose verbatim Manobo text was not published in full (H001-H009) store the documented text summary in 'translation' with an empty 'transcription' so length/form features reflect the actual narrative/song text rather than a 3-word title.",
+  "synthetic": false,
+  "items": [
+    {
+      "id": "H001",
+      "title": "To Suhue to Pagkamatarong (The Wages of Righteousness)",
+      "transcription": "",
+      "translation": "To Suhue to Pagkamatarong (The Wages of Righteousness). Among their popularly narrated folktales is To Suhue to Pagkamatarong (The Wages of Righteousness) which tells the struggles of two brothers, one lazy and selfish and the other respectful and kind, who leave their mother to find a better life during a drought. Upon their return, the younger brother's love and respect are rewarded with a prosperous life, while the older brother's envy leads to his downfall.",
+      "label": "FOLKTALE",
+      "source": "Miolata & Barrios (Poblacion, Lapaz, Agusan del Sur)"
+    },
+    {
+      "id": "H002",
+      "title": "To Babuy dow to Liyun (The Pig and the Lion)",
+      "transcription": "",
+      "translation": "To Babuy dow to Liyun (The Pig and the Lion). To Babuy dow to Liyun (The Pig and the Lion) narrates the life of a wild pig and her piglets as they encounter a cunning lion in a sweet potato field, and their subsequent struggles for survival, which eventually end in tragedy as the lion outwits the pig and consumes her and her offspring. The wild pig, squirrel, and lion engage in dialogue and actions that resemble human behavior.",
+      "label": "FOLKTALE",
+      "source": "Miolata & Barrios (Lapaz, Agusan del Sur)"
+    },
+    {
+      "id": "H003",
+      "title": "Tahaw (The Tahaw Bird)",
+      "transcription": "",
+      "translation": "Tahaw (The Tahaw Bird). Tahaw (The Tahaw Bird) recounts the lives of a farming family who thrived due to their diligence and plentiful food. However, their youngest child, feeling neglected when his request for help went unanswered, mysteriously transformed into a bird called tahaw. This bird now takes flight under the moonlight, perpetually crying its name, serving as a reminder of the family's negligence and the consequences it brought upon their youngest member.",
+      "label": "FOLKTALE",
+      "source": "Miolata & Barrios (Lapaz, Agusan del Sur)"
+    },
+    {
+      "id": "H004",
+      "title": "To Kinabuhi ni Bungkasanon (The Life of Bungkasanon)",
+      "transcription": "",
+      "translation": "To Kinabuhi ni Bungkasanon (The Life of Bungkasanon). To Kinabuhi ni Bungkasanon (The Life of Bungkasanon) recounts the life of Bungkasanon, the youngest sibling in a family of orphans residing near Yagkawan stream, where their prosperity stemmed from agriculture and hunting. Over time, her siblings married and left, leaving Bungkasanon to bear the weight of labor. However, her path eventually took her to Sagunto, where she embraced Christianity and found fulfillment as a devoted wife and mother, experiencing both peace and spiritual growth.",
+      "label": "FOLKTALE",
+      "source": "Miolata & Barrios (Lapaz, Agusan del Sur)"
+    },
+    {
+      "id": "H005",
+      "title": "To Matangnun dow Diwata (Matangnun and the Fairy)",
+      "transcription": "",
+      "translation": "To Matangnun dow Diwata (Matangnun and the Fairy). To Matangnun dow Diwata (Matangnun and the Fairy) tells the adventure of Matangnun, a virtuous and handsome warrior who falls in love with a mysterious woman bathing in a river. She reveals herself as a Diwata (fairy) and promises to meet him in the Sky if he truly loves her. With the help of a bird (banug) and a firefly (aninipot), Matangnun gains access to the sky, but the fairy remains elusive. Eventually, he rides a magical vine to reach the highest part of heaven, where he finally reunites with the fairy.",
+      "label": "FOLKTALE",
+      "source": "Miolata & Barrios (Sayon, Sta. Josefa, Agusan del Sur)"
+    },
+    {
+      "id": "H006",
+      "title": "To Sinugdanan to Sitio Sajon (The Legend of Brgy. Sayon)",
+      "transcription": "",
+      "translation": "To Sinugdanan to Sitio Sajon (The Legend of Brgy. Sayon). Piglikatan to Sitio Sajon (The Legend of Brgy. Sayon) explains how Sayon, a place in Sta Josefa, Agusan del Sur, got its name. Long ago, there was a river and a tree at its head called sayon. However, people discovered the tree's fruits made fishes dizzy when they fed it to them. So, they stopped eating the fruit and named the place Sayon, after the poisonous tree, sayon.",
+      "label": "FOLKTALE",
+      "source": "Miolata & Barrios (Sayon, Sta. Josefa, Agusan del Sur)"
+    },
+    {
+      "id": "H007",
+      "title": "Diya 'to Bobongan (In the Mountain)",
+      "transcription": "",
+      "translation": "Diya 'to Bobongan (In the Mountain). Diya 'to Bobongan (In the Mountain) expresses the happiness and contentment found in the company of friends and the simplicity of life in the bobongan (mountain) as their home. It celebrates the joy of waking up to the beauty of nature, the pleasant sounds of manuk (chickens), and the peacefulness of the pagkadukilum (night).",
+      "label": "SONG",
+      "source": "Miolata & Barrios (Sayon, Sta. Josefa, Agusan del Sur)"
+    },
+    {
+      "id": "H008",
+      "title": "Tod-om (Farewell Song)",
+      "transcription": "",
+      "translation": "Tod-om (Farewell Song). Tod-om (Farewell Song), a traditional Manobo ritual song, expresses sense of impending departure and the desire to return to one's homeland. The mangantahay (singer) expresses the certainty that a new day will come when they must say goodbye and leave, but they also convey the hope of returning to their place of origin. The song emphasizes the importance of knowledge and the exchange of skills between friends and companions, suggesting a sense of unity and collective experiences.",
+      "label": "SONG",
+      "source": "Miolata & Barrios (Datu Yadup Placido, Awao, Sta. Josefa, Agusan del Sur)"
+    },
+    {
+      "id": "H009",
+      "title": "Taphag tu Kasakyup (Nightfall Offering)",
+      "transcription": "",
+      "translation": "Taphag tu Kasakyup (Nightfall Offering). Taphag tu Kasakyup (Nightfall Offering) is a prayer and offering made during Manobo harvest season. It involves preparing taphag or offerings to invoke the spirits of the harvest, including a pig and rice, and setting up an offering table by the farm. The tod-om (song) calls upon the harvest spirits to come down, enjoy the offerings, and watch over the family as they begin the harvest, expressing trust and reliance on these spirits for a bountiful harvest.",
+      "label": "SONG",
+      "source": "Miolata & Barrios (Datu Yadup Placido, Awao, Sta. Josefa, Agusan del Sur)"
+    },
+    {
+      "id": "H010",
+      "title": "Panonggelengan (Carabao's Misstep)",
+      "transcription": "Anoy man tu karabaw nu upat tu kubong di paka hidjas",
+      "translation": "If a carabao with four feet makes a wrong step, how much more a man?",
+      "label": "PROVERB",
+      "source": "Documented Agusanon Manobo Proverb (Humility & Fallibility)"
+    },
+    {
+      "id": "H011",
+      "title": "Panonggelengan (The Hardest Stone)",
+      "transcription": "Bisan bato nu bantilis mai duon panahon nu ug kahilis gihapon",
+      "translation": "Even the hardest stone has a time when it will wear away.",
+      "label": "PROVERB",
+      "source": "Documented Agusanon Manobo Proverb (Perseverance)"
+    },
+    {
+      "id": "H012",
+      "title": "Panonggelengan (Looking Back to Origins)",
+      "transcription": "Ke etew ne kena edlilingey te impuun din ne kena ebpekeuma diya te edtamanan din",
+      "translation": "He who does not look back to his origins will not reach his destination.",
+      "label": "PROVERB",
+      "source": "Documented Ilianon Manobo Proverb (Ancestral Roots)"
+    },
+    {
+      "id": "H013",
+      "title": "Panonggelengan (Walking Slowly Over Thorns)",
+      "transcription": "Ke mevandes ne ed-ipanenew ne melaaran ke egkeruhi",
+      "translation": "If a man walks fast and steps on a thorn, it will go in deep, but if he walks slowly, it will go in only a little.",
+      "label": "PROVERB",
+      "source": "Documented Ilianon Manobo Proverb (Patience & Prudence)"
+    },
+    {
+      "id": "H014",
+      "title": "Luvi (Coconut)",
+      "transcription": "Emun edtibasan nune vasag ne edlambas ne linew",
+      "translation": "If you cut into it, it is a bow; if you pierce it, it is a pool.",
+      "label": "RIDDLE",
+      "source": "SIL Western Bukidnon Manobo Riddles (Polenda / Eugenio)"
+    },
+    {
+      "id": "H015",
+      "title": "Tikulan te Manuk (Chicken Gizzard)",
+      "transcription": "Kesile man guntaan heyan ne ziya nu edluwiti te zizale",
+      "translation": "Sweet potato, the inside of which you peel.",
+      "label": "RIDDLE",
+      "source": "SIL Western Bukidnon Manobo Riddles (Polenda / Eugenio)"
+    },
+    {
+      "id": "H016",
+      "title": "Mata (The Eyes)",
+      "transcription": "Linew man guntaan heyan ne nelingut te ligewana",
+      "translation": "A pool surrounded by fishing poles.",
+      "label": "RIDDLE",
+      "source": "SIL Western Bukidnon Manobo Riddles (Polenda / Eugenio)"
+    },
+    {
+      "id": "H017",
+      "title": "Izung (The Nose)",
+      "transcription": "Buntud man guntaan heyan ne emun ed-ahaan nu ne egkiramkiram da, ne emun egkewaan nu nu egkekawe nu",
+      "translation": "A mountain which can only be dimly seen, yet you can reach it with your hand.",
+      "label": "RIDDLE",
+      "source": "SIL Western Bukidnon Manobo Riddles (Polenda / Eugenio)"
+    }
+  ]
+}
+

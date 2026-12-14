@@ -92,6 +92,33 @@ const getProcessedDashboardData = unstable_cache(
       } catch {
         accuracyMetrics.strict = null
       }
+
+      try {
+        const holdoutRun = await prisma.evaluationRun.findFirst({
+          where: { task: 'GENRE', protocol: 'HOLDOUT_TEST' },
+          orderBy: { createdAt: 'desc' },
+          include: { results: { select: { system: true, accuracy: true, macroF1: true, coverage: true, accuracyOnAnswered: true } } },
+        })
+        if (holdoutRun) {
+          const byExact = (name: string) => holdoutRun.results.find(r => r.system === name) ?? holdoutRun.results.find(r => r.system.startsWith(name))
+          const hybrid = byExact('HYBRID_DEPLOYED') ?? byExact('HYBRID')
+          accuracyMetrics.holdout = {
+            runId: holdoutRun.id.slice(-8),
+            date: holdoutRun.createdAt.toISOString(),
+            n: holdoutRun.testSize,
+            trainedOn: holdoutRun.trainSize,
+            hybrid: hybrid?.accuracy,
+            coverage: hybrid?.coverage ?? undefined,
+            answeredAccuracy: hybrid?.accuracyOnAnswered ?? undefined,
+            macroF1: hybrid?.macroF1,
+            rulesOnly: byExact('RULES_FRAMEWORK_ONLY')?.accuracy,
+            mlOnly: byExact('ML_ONLY')?.accuracy,
+            majority: byExact('MAJORITY')?.accuracy,
+          }
+        }
+      } catch {
+        accuracyMetrics.holdout = null
+      }
     }
 
     const exportRecords = allEntries.map(e => ({
@@ -164,7 +191,7 @@ const getProcessedDashboardData = unstable_cache(
       genreTitles,
     }
   },
-  ['dashboard-processed-v11'],
+  ['dashboard-processed-v12'],
   // Refreshed when entries change (tag) and at least every 5 minutes, so model activations and other
   // database updates always reach the dashboard.
   { tags: ['entries'], revalidate: 300 }

@@ -41,10 +41,31 @@ export interface DBEntry {
   transcriptionSource?: string | null
 }
 
+export interface HoldoutSystemRow {
+  system: string
+  accuracy: number
+  macroPrecision: number
+  macroRecall: number
+  macroF1: number
+  coverage: number
+  accuracyOnAnswered: number
+}
+
+export interface HoldoutEvaluationReport {
+  runId: string
+  date: string
+  trainSize: number
+  testSize: number
+  notes: string
+  systems: HoldoutSystemRow[]
+}
+
 interface ClassificationClientProps {
   dbEntries?: DBEntry[]
   /** LOOCV benchmark computed on the server from the database corpus, rule base and archive entries */
   comparativeReport: ModelComparisonReport
+  /** Latest independent hold-out evaluation run saved in PostgreSQL */
+  holdoutReport?: HoldoutEvaluationReport | null
 }
 
 function formatName(val: string): string {
@@ -66,7 +87,7 @@ function getConfidenceTier(pct: number, t?: (k: string) => string): { tier: Conf
   return { tier: 'strong', color: '#10b981', label: lbl }
 }
 
-export default function ClassificationClient({ dbEntries = [], comparativeReport }: ClassificationClientProps) {
+export default function ClassificationClient({ dbEntries = [], comparativeReport, holdoutReport = null }: ClassificationClientProps) {
   const router = useRouter()
 
   // Entries come only from the archive database; with an empty archive the simulator starts in custom-text mode
@@ -758,38 +779,38 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                       </div>
                     </div>
                   ) : (
-                  <div
-                    style={{
-                      background: '#09090b',
-                      padding: '12px 16px',
-                      borderRadius: '4px',
-                      border: '1px solid #1e1e24',
-                      width: '100%',
-                      maxWidth: '220px',
-                      minHeight: '120px',
-                      maxHeight: '220px',
-                      overflowY: 'auto',
-                      textAlign: 'left',
-                      fontSize: '11px',
-                      lineHeight: '1.4'
-                    }}
-                  >
-                    {inputTranscription && (
-                      <div style={{ marginBottom: '10px' }}>
-                        <div style={{ fontSize: '8px', color: '#a1a1aa', fontWeight: 800, letterSpacing: '0.05em', marginBottom: '4px' }}>
-                          {t('diag_manobo_narrative')}
+                    <div
+                      style={{
+                        background: '#09090b',
+                        padding: '12px 16px',
+                        borderRadius: '4px',
+                        border: '1px solid #1e1e24',
+                        width: '100%',
+                        maxWidth: '220px',
+                        minHeight: '120px',
+                        maxHeight: '220px',
+                        overflowY: 'auto',
+                        textAlign: 'left',
+                        fontSize: '11px',
+                        lineHeight: '1.4'
+                      }}
+                    >
+                      {inputTranscription && (
+                        <div style={{ marginBottom: '10px' }}>
+                          <div style={{ fontSize: '8px', color: '#a1a1aa', fontWeight: 800, letterSpacing: '0.05em', marginBottom: '4px' }}>
+                            {t('diag_manobo_narrative')}
+                          </div>
+                          <div style={{ color: '#f1b80d', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
+                            {inputTranscription}
+                          </div>
                         </div>
-                        <div style={{ color: '#f1b80d', fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>
-                          {inputTranscription}
+                      )}
+                      {!inputTranscription && (
+                        <div style={{ color: '#a1a1aa', fontStyle: 'italic', textAlign: 'center', marginTop: '30px' }}>
+                          {t('diag_no_text_loaded')}
                         </div>
-                      </div>
-                    )}
-                    {!inputTranscription && (
-                      <div style={{ color: '#a1a1aa', fontStyle: 'italic', textAlign: 'center', marginTop: '30px' }}>
-                        {t('diag_no_text_loaded')}
-                      </div>
-                    )}
-                  </div>
+                      )}
+                    </div>
                   )}
 
                   {/* Action Button: Run Rule & Machine Learning Classification */}
@@ -1540,8 +1561,8 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                         {(serverResult?.explanation?.evidence
                           ? serverResult.explanation.evidence.ruleTerms.length + serverResult.explanation.evidence.learnedWords.length === 0
                           : classificationResult.algorithmicBreakdown.topFeatures.length === 0) && (
-                          <span style={{ fontSize: '11px', color: '#a1a1aa', fontStyle: 'italic' }}>No rule term or learned word stood out in this text.</span>
-                        )}
+                            <span style={{ fontSize: '11px', color: '#a1a1aa', fontStyle: 'italic' }}>No rule term or learned word stood out in this text.</span>
+                          )}
                       </div>
                     </div>
 
@@ -2051,6 +2072,65 @@ export default function ClassificationClient({ dbEntries = [], comparativeReport
                 </tbody>
               </table>
             </div>
+
+            {holdoutReport && holdoutReport.systems.length > 0 && (
+              <div data-testid="holdout-benchmark-section" style={{ marginBottom: '24px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
+                  <div>
+                    <div style={{ fontSize: '10px', fontWeight: 800, color: '#10b981', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '2px' }}>
+                      Out-of-Sample Generalization Check (Run {holdoutReport.runId} · {holdoutReport.date.slice(0, 10)})
+                    </div>
+                    <h4 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#ffffff', fontFamily: 'Cormorant Garamond, serif' }}>
+                      Independent Hold-Out Test Set ({holdoutReport.testSize} Unseen Pieces Outside the {holdoutReport.trainSize} Training Entries)
+                    </h4>
+                  </div>
+                </div>
+                <p style={{ fontSize: '11.5px', color: '#a1a1aa', lineHeight: 1.55, margin: '0 0 12px 0' }}>
+                  Evaluated on {holdoutReport.testSize} previously unseen Manobo oral literature entries excluded from rule crafting, model training, and threshold tuning. Low-confidence predictions (&lt; 35%) intentionally abstain to Human Review instead of guessing blindly.
+                </p>
+                <div style={{ overflowX: 'auto' }}>
+                  <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
+                    <thead>
+                      <tr style={{ background: '#121214', borderBottom: '2px solid #27272a' }}>
+                        <th style={{ padding: '10px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>SYSTEM</th>
+                        <th style={{ padding: '10px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>OVERALL ACC</th>
+                        <th style={{ padding: '10px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>MACRO F1</th>
+                        <th style={{ padding: '10px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>COVERAGE</th>
+                        <th style={{ padding: '10px', color: '#a1a1aa', fontWeight: 800, fontSize: '10px' }}>ACC ON ANSWERED</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {holdoutReport.systems.map(row => {
+                        const isHybrid = row.system === 'HYBRID_DEPLOYED'
+                        const label =
+                          row.system === 'MAJORITY'
+                            ? 'Majority Class Baseline'
+                            : row.system === 'RULES_FRAMEWORK_ONLY'
+                              ? 'Rules Alone (Framework Only)'
+                              : row.system === 'ML_ONLY'
+                                ? 'ML Ensemble Alone'
+                                : 'Hybrid Deployed (Rules + ML, τ=0.35)'
+                        return (
+                          <tr
+                            key={row.system}
+                            style={{
+                              borderBottom: isHybrid ? '2px solid #10b981' : '1px solid #27272a',
+                              background: isHybrid ? 'rgba(16, 185, 129, 0.08)' : '#18181b',
+                            }}
+                          >
+                            <td style={{ padding: '10px', fontWeight: 700, color: isHybrid ? '#10b981' : '#e4e4e7' }}>{label}</td>
+                            <td style={{ padding: '10px', fontWeight: isHybrid ? 800 : 500 }}>{(row.accuracy * 100).toFixed(1)}%</td>
+                            <td style={{ padding: '10px', fontWeight: 700, color: isHybrid ? '#10b981' : '#e4e4e7' }}>{row.macroF1.toFixed(3)}</td>
+                            <td style={{ padding: '10px' }}>{(row.coverage * 100).toFixed(1)}%</td>
+                            <td style={{ padding: '10px', fontWeight: 600 }}>{(row.accuracyOnAnswered * 100).toFixed(1)}%</td>
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
 
             {/* Academic Panel Defense Rebuttal Box */}
             <div style={{ background: '#121214', border: '1px solid #27272a', borderRadius: '6px', padding: '16px', marginBottom: '20px' }}>

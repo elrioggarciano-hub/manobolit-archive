@@ -38,6 +38,22 @@ export interface AccuracyMetrics {
   mlOnlyAccuracy?: number
   /** Stricter saved evaluation (EvaluationRun): production rules with the held-out entry's own keywords removed */
   strict?: StrictEstimate | null
+  /** Independent hold-out test set evaluation (HOLDOUT_TEST) outside all training entries */
+  holdout?: HoldoutEstimate | null
+}
+
+export interface HoldoutEstimate {
+  runId: string
+  date: string
+  n: number
+  trainedOn: number
+  hybrid?: number
+  coverage?: number
+  answeredAccuracy?: number
+  macroF1?: number
+  rulesOnly?: number
+  mlOnly?: number
+  majority?: number
 }
 
 export interface StrictEstimate {
@@ -845,7 +861,34 @@ export default function DashboardClient({
                             {` rules + ML ${(accuracyMetrics.strict.hybrid * 100).toFixed(1)}%`}
                             {accuracyMetrics.strict.rulesOnly !== undefined && ` · rules alone ${(accuracyMetrics.strict.rulesOnly * 100).toFixed(1)}%`}
                             {accuracyMetrics.strict.mlOnly !== undefined && ` · ML alone ${(accuracyMetrics.strict.mlOnly * 100).toFixed(1)}%`}
-                            {`. Still the same ${accuracyMetrics.strict.n} entries; no independent test set exists yet.`}
+                            {accuracyMetrics.holdout
+                              ? `. Still evaluated on the same ${accuracyMetrics.strict.n} training entries.`
+                              : `. Still the same ${accuracyMetrics.strict.n} entries; no independent test set exists yet.`}
+                          </span>
+                        )}
+                        {accuracyMetrics.holdout && accuracyMetrics.holdout.hybrid !== undefined && (
+                          <span
+                            data-testid="dashboard-holdout-estimate"
+                            style={{
+                              display: 'block',
+                              marginTop: '8px',
+                              padding: '8px 10px',
+                              borderRadius: '6px',
+                              background: 'rgba(16, 185, 129, 0.08)',
+                              border: '1px solid rgba(16, 185, 129, 0.25)',
+                              fontStyle: 'normal',
+                              color: 'var(--text-primary)',
+                            }}
+                          >
+                            <strong>Independent Hold-Out Test</strong> (run {accuracyMetrics.holdout.runId}, {accuracyMetrics.holdout.date.slice(0, 10)}; <strong>N={accuracyMetrics.holdout.n}</strong> unseen pieces outside the {accuracyMetrics.holdout.trainedOn} training entries):
+                            {` Hybrid ${(accuracyMetrics.holdout.hybrid * 100).toFixed(1)}%`}
+                            {accuracyMetrics.holdout.macroF1 !== undefined && ` (macro-F1 ${accuracyMetrics.holdout.macroF1.toFixed(3)})`}
+                            {accuracyMetrics.holdout.coverage !== undefined && accuracyMetrics.holdout.answeredAccuracy !== undefined &&
+                              ` · answers ${Math.round(accuracyMetrics.holdout.coverage * 100)}% (routes low-confidence items to Human Review), ${Math.round(accuracyMetrics.holdout.answeredAccuracy * 100)}% accurate on answered`}
+                            {accuracyMetrics.holdout.mlOnly !== undefined && ` · ML alone ${(accuracyMetrics.holdout.mlOnly * 100).toFixed(1)}%`}
+                            {accuracyMetrics.holdout.rulesOnly !== undefined && ` · rules alone ${(accuracyMetrics.holdout.rulesOnly * 100).toFixed(1)}%`}
+                            {accuracyMetrics.holdout.majority !== undefined && ` · majority baseline ${(accuracyMetrics.holdout.majority * 100).toFixed(1)}%`}
+                            {'.'}
                           </span>
                         )}
                       </>

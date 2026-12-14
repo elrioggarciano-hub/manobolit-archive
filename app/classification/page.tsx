@@ -81,11 +81,55 @@ const getCachedComparativeReport = unstable_cache(
   { tags: ['entries'] }
 )
 
+const getCachedLatestHoldoutRun = unstable_cache(
+  async () => {
+    try {
+      const run = await prisma.evaluationRun.findFirst({
+        where: { task: 'GENRE', protocol: 'HOLDOUT_TEST' },
+        orderBy: { createdAt: 'desc' },
+        include: { results: true },
+      })
+      if (!run) return null
+      const pick = (name: string) => {
+        const r = run.results.find(x => x.system === name) ?? run.results.find(x => x.system.startsWith(name))
+        if (!r) return null
+        return {
+          system: r.system,
+          accuracy: r.accuracy,
+          macroPrecision: r.macroPrecision,
+          macroRecall: r.macroRecall,
+          macroF1: r.macroF1,
+          coverage: r.coverage ?? 1,
+          accuracyOnAnswered: r.accuracyOnAnswered ?? r.accuracy,
+        }
+      }
+      return {
+        runId: run.id.slice(-8),
+        date: run.createdAt.toISOString(),
+        trainSize: run.trainSize,
+        testSize: run.testSize,
+        notes: run.notes || '',
+        systems: [
+          pick('MAJORITY'),
+          pick('RULES_FRAMEWORK_ONLY'),
+          pick('ML_ONLY'),
+          pick('HYBRID_DEPLOYED'),
+        ].filter((x): x is NonNullable<typeof x> => Boolean(x)),
+      }
+    } catch {
+      return null
+    }
+  },
+  ['classification-holdout-v1'],
+  { tags: ['entries'], revalidate: 300 }
+)
+
 export default async function ClassificationPage() {
-  const [parsed, comparativeReport] = await Promise.all([
+  const [parsed, comparativeReport, holdoutReport] = await Promise.all([
     getCachedClassificationEntries(),
     benchmarkDataFingerprint().then(getCachedComparativeReport),
+    getCachedLatestHoldoutRun(),
   ])
-  return <ClassificationClient dbEntries={parsed} comparativeReport={comparativeReport} />
+  return <ClassificationClient dbEntries={parsed} comparativeReport={comparativeReport} holdoutReport={holdoutReport} />
 }
 
