@@ -1,0 +1,85 @@
+# 2026-12-21T06:20:18.831Z | 22 verified entries | rules: database | w = 0.5 (0 when no rule matches), threshold 0.35 | read-only, not saved
+
+## A. As deployed (length, answer line, question mark)
+  Model alone                        correct 20/22 acc 90.9% macroF1 0.875 coverage 100.0% wrong 2
+  Deployed engine, term-held-out     correct 20/22 acc 90.9% macroF1 0.936 coverage 90.9% wrong 0
+    confusion (FOLKTALE, PROVERB, RIDDLE, SONG, UNCLASSIFIED) FOLKTALE: 3 0 0 0 1 | PROVERB: 0 4 0 0 1 | RIDDLE: 0 0 8 0 0 | SONG: 0 0 0 5 0
+      Panultihon (Peace and cure loneliness): PROVERB -> UNCLASSIFIED
+      Yumad diya tu bubungan (The Mountain Native): FOLKTALE -> UNCLASSIFIED
+  Deployed engine, in-sample         correct 21/22 acc 95.5% macroF1 0.964 coverage 95.5% wrong 0
+    confusion (FOLKTALE, PROVERB, RIDDLE, SONG, UNCLASSIFIED) FOLKTALE: 3 0 0 0 1 | PROVERB: 0 5 0 0 0 | RIDDLE: 0 0 8 0 0 | SONG: 0 0 0 5 0
+      Yumad diya tu bubungan (The Mountain Native): FOLKTALE -> UNCLASSIFIED
+
+## B. Answer-line feature removed from training and testing
+  Model alone                        correct 14/22 acc 63.6% macroF1 0.589 coverage 100.0% wrong 8
+  Deployed engine, term-held-out     correct 11/22 acc 50.0% macroF1 0.574 coverage 59.1% wrong 2
+    confusion (FOLKTALE, PROVERB, RIDDLE, SONG, UNCLASSIFIED) FOLKTALE: 3 0 0 0 1 | PROVERB: 0 0 0 0 5 | RIDDLE: 1 1 3 0 3 | SONG: 0 0 0 5 0
+      Panultihon (Life is hard): PROVERB -> UNCLASSIFIED
+      Panultihon (Trust slowly): PROVERB -> UNCLASSIFIED
+      Panultihon (Peace and cure loneliness): PROVERB -> UNCLASSIFIED
+      Panultihon (Change your life): PROVERB -> UNCLASSIFIED
+      Panultihon (Attitude matters most): PROVERB -> UNCLASSIFIED
+      Yumad diya tu bubungan (The Mountain Native): FOLKTALE -> UNCLASSIFIED
+      Tubo (Sugar Cane): RIDDLE -> UNCLASSIFIED
+      Damgo (Dream): RIDDLE -> FOLKTALE
+      Anino (Shadow): RIDDLE -> PROVERB
+      Uling (Charcoal): RIDDLE -> UNCLASSIFIED
+      Kahayag (Light): RIDDLE -> UNCLASSIFIED
+  Deployed engine, in-sample         correct 17/22 acc 77.3% macroF1 0.858 coverage 81.8% wrong 1
+    confusion (FOLKTALE, PROVERB, RIDDLE, SONG, UNCLASSIFIED) FOLKTALE: 3 0 0 0 1 | PROVERB: 0 5 0 0 0 | RIDDLE: 0 1 4 0 3 | SONG: 0 0 0 5 0
+      Yumad diya tu bubungan (The Mountain Native): FOLKTALE -> UNCLASSIFIED
+      Tubo (Sugar Cane): RIDDLE -> UNCLASSIFIED
+      Anino (Shadow): RIDDLE -> PROVERB
+      Uling (Charcoal): RIDDLE -> UNCLASSIFIED
+      Kahayag (Light): RIDDLE -> UNCLASSIFIED
+
+## C. No form features (character sequences only)
+  Model alone                        correct 16/22 acc 72.7% macroF1 0.689 coverage 100.0% wrong 6
+  Deployed engine, term-held-out     correct 8/22 acc 36.4% macroF1 0.489 coverage 36.4% wrong 0
+    confusion (FOLKTALE, PROVERB, RIDDLE, SONG, UNCLASSIFIED) FOLKTALE: 2 0 0 0 2 | PROVERB: 0 0 0 0 5 | RIDDLE: 0 0 2 0 6 | SONG: 0 0 0 4 1
+      Opaw on tu Kabubunganan: SONG -> UNCLASSIFIED
+      Panultihon (Life is hard): PROVERB -> UNCLASSIFIED
+      Panultihon (Trust slowly): PROVERB -> UNCLASSIFIED
+      Panultihon (Peace and cure loneliness): PROVERB -> UNCLASSIFIED
+      Panultihon (Change your life): PROVERB -> UNCLASSIFIED
+      Panultihon (Attitude matters most): PROVERB -> UNCLASSIFIED
+      Yumad diya tu bubungan (The Mountain Native): FOLKTALE -> UNCLASSIFIED
+      Tagbanwa tu Batasan (The Fairy of Misfortune): FOLKTALE -> UNCLASSIFIED
+      Tubo (Sugar Cane): RIDDLE -> UNCLASSIFIED
+      Lubi (Coconut): RIDDLE -> UNCLASSIFIED
+      Damgo (Dream): RIDDLE -> UNCLASSIFIED
+      Anino (Shadow): RIDDLE -> UNCLASSIFIED
+      Uling (Charcoal): RIDDLE -> UNCLASSIFIED
+      Kahayag (Light): RIDDLE -> UNCLASSIFIED
+  Deployed engine, in-sample         correct 15/22 acc 68.2% macroF1 0.803 coverage 68.2% wrong 0
+    confusion (FOLKTALE, PROVERB, RIDDLE, SONG, UNCLASSIFIED) FOLKTALE: 2 0 0 0 2 | PROVERB: 0 5 0 0 0 | RIDDLE: 0 0 3 0 5 | SONG: 0 0 0 5 0
+      Yumad diya tu bubungan (The Mountain Native): FOLKTALE -> UNCLASSIFIED
+      Tagbanwa tu Batasan (The Fairy of Misfortune): FOLKTALE -> UNCLASSIFIED
+      Tubo (Sugar Cane): RIDDLE -> UNCLASSIFIED
+      Lubi (Coconut): RIDDLE -> UNCLASSIFIED
+      Anino (Shadow): RIDDLE -> UNCLASSIFIED
+      Uling (Charcoal): RIDDLE -> UNCLASSIFIED
+      Kahayag (Light): RIDDLE -> UNCLASSIFIED
+
+## D. Deployed model, each held-out riddle given without its answer
+  Model alone                        correct 12/22 acc 54.5% macroF1 0.498 coverage 100.0% wrong 10
+  Deployed engine, term-held-out     correct 14/22 acc 63.6% macroF1 0.680 coverage 90.9% wrong 6
+    confusion (FOLKTALE, PROVERB, RIDDLE, SONG, UNCLASSIFIED) FOLKTALE: 3 0 0 0 1 | PROVERB: 0 4 0 0 1 | RIDDLE: 1 5 2 0 0 | SONG: 0 0 0 5 0
+      Panultihon (Peace and cure loneliness): PROVERB -> UNCLASSIFIED
+      Yumad diya tu bubungan (The Mountain Native): FOLKTALE -> UNCLASSIFIED
+      Tubo (Sugar Cane): RIDDLE -> PROVERB
+      Lubi (Coconut): RIDDLE -> PROVERB
+      Damgo (Dream): RIDDLE -> FOLKTALE
+      Anino (Shadow): RIDDLE -> PROVERB
+      Uling (Charcoal): RIDDLE -> PROVERB
+      Kahayag (Light): RIDDLE -> PROVERB
+  Deployed engine, in-sample         correct 16/22 acc 72.7% macroF1 0.767 coverage 95.5% wrong 5
+    confusion (FOLKTALE, PROVERB, RIDDLE, SONG, UNCLASSIFIED) FOLKTALE: 3 0 0 0 1 | PROVERB: 0 5 0 0 0 | RIDDLE: 0 5 3 0 0 | SONG: 0 0 0 5 0
+      Yumad diya tu bubungan (The Mountain Native): FOLKTALE -> UNCLASSIFIED
+      Tubo (Sugar Cane): RIDDLE -> PROVERB
+      Lubi (Coconut): RIDDLE -> PROVERB
+      Anino (Shadow): RIDDLE -> PROVERB
+      Uling (Charcoal): RIDDLE -> PROVERB
+      Kahayag (Light): RIDDLE -> PROVERB
+
+Riddles left with an answer marker after stripping: 0

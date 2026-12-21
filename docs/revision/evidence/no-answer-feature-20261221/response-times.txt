@@ -1,0 +1,14 @@
+Response times of the live site (manobolit-archive.vercel.app), December 21, 2026
+Method: five requests for each function, from one computer on one internet connection (network time included).
+Values are medians in seconds, copied from the output of the run. The raw values of the single requests were not kept.
+
+Home page                 1.06
+Archive Explorer page     1.16
+Dashboard page            0.86
+Translator page           0.73
+Classification page       1.13
+Loading archive records   1.67
+Translating a text        0.72
+Classifying a text        1.68
+
+First request after a period without use: translation 4.46, classification 4.95, Classification page 3.12

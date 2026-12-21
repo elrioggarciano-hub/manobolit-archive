@@ -1,0 +1,35 @@
+Hold-out file holdout-testset.json (sha256 8bbb114824b42717…), 17 items — dry run
+Training entries: 22; classes FOLKTALE, PROVERB, RIDDLE, SONG
+Usable hold-out items: 17; excluded: 0
+Selected on training entries only: w = 0.5, τ = 0.35. Deployed config: w = 0.5, τ = 0.35 (FIXED_A_PRIORI).
+
+# Hold-out test — 17 items, trained on 22 verified entries
+# Test label counts: {"FOLKTALE":6,"PROVERB":4,"RIDDLE":4,"SONG":3}
+# Small test set: one item changes accuracy by 5.9%. Report counts, not only percentages.
+  MAJORITY                 acc  23.5%  macroF1 0.095  coverage 100.0%  acc-on-answered 23.5%
+  RULES_FRAMEWORK_ONLY     acc   5.9%  macroF1 0.071  coverage   5.9%  acc-on-answered 100.0%
+  RULES_FRAMEWORK_STRICT   acc   0.0%  macroF1 0.000  coverage   0.0%  acc-on-answered —
+  ML_ONLY                  acc  41.2%  macroF1 0.292  coverage 100.0%  acc-on-answered 41.2%
+  HYBRID_DEPLOYED          acc  29.4%  macroF1 0.338  coverage  58.8%  acc-on-answered 50.0%
+  HYBRID_SELECTED          acc  29.4%  macroF1 0.338  coverage  58.8%  acc-on-answered 50.0%
+
+  per item:
+  H001       FOLKTALE  rules UNCLASSIFIED ML SONG      deployed UNCLASSIFIED selected UNCLASSIFIED
+  H002       FOLKTALE  rules UNCLASSIFIED ML SONG      deployed UNCLASSIFIED selected UNCLASSIFIED
+  H003       FOLKTALE  rules UNCLASSIFIED ML SONG      deployed UNCLASSIFIED selected UNCLASSIFIED
+  H004       FOLKTALE  rules FOLKTALE     ML SONG      deployed FOLKTALE     selected FOLKTALE
+  H005       FOLKTALE  rules UNCLASSIFIED ML SONG      deployed UNCLASSIFIED selected UNCLASSIFIED
+  H006       FOLKTALE  rules UNCLASSIFIED ML SONG      deployed SONG         selected SONG
+  H007       SONG      rules UNCLASSIFIED ML SONG      deployed SONG         selected SONG
+  H008       SONG      rules UNCLASSIFIED ML SONG      deployed SONG         selected SONG
+  H009       SONG      rules UNCLASSIFIED ML SONG      deployed UNCLASSIFIED selected UNCLASSIFIED
+  H010       PROVERB   rules UNCLASSIFIED ML PROVERB   deployed PROVERB      selected PROVERB
+  H011       PROVERB   rules UNCLASSIFIED ML PROVERB   deployed UNCLASSIFIED selected UNCLASSIFIED
+  H012       PROVERB   rules UNCLASSIFIED ML PROVERB   deployed UNCLASSIFIED selected UNCLASSIFIED
+  H013       PROVERB   rules UNCLASSIFIED ML PROVERB   deployed PROVERB      selected PROVERB
+  H014       RIDDLE    rules UNCLASSIFIED ML PROVERB   deployed PROVERB      selected PROVERB
+  H015       RIDDLE    rules UNCLASSIFIED ML PROVERB   deployed PROVERB      selected PROVERB
+  H016       RIDDLE    rules UNCLASSIFIED ML PROVERB   deployed PROVERB      selected PROVERB
+  H017       RIDDLE    rules UNCLASSIFIED ML PROVERB   deployed PROVERB      selected PROVERB
+
+Not saved (dry run).
