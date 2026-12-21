@@ -2,9 +2,10 @@
 // The explanation describes the SYSTEM'S OWN decision using only the evidence the system produced:
 // the rule terms that matched (Eugenio / Andres rule base), the words the learned model weighted,
 // the most similar human-verified entries, and the genre definition stored in the database.
-// An LLM (Gemini), when configured, only turns that evidence into fluent prose; it cannot change the
-// decision and is instructed not to add evidence. Without Gemini, a template explanation is produced
-// from the same evidence, so every classification can be explained.
+// The explanation is written by a template inside the system, so nothing leaves the system.
+// Rewording by an outside LLM (Gemini) is OFF (panel comment 3.2, December 21, 2026): the evidence holds
+// Manobo words and entry titles, and the community has not agreed to share them with an outside service.
+// It runs only when GEMINI_EXPLANATIONS=on is set on purpose; an API key alone does not turn it on.
 
 export type ExplainLang = 'en' | 'fil' | 'ceb'
 
@@ -34,7 +35,7 @@ const pct = (x: number) => `${Math.round(x * 100)}%`
 const quote = (xs: string[]) => xs.map(x => `"${x}"`).join(', ')
 const pretty = (s: string) => s.replace(/_/g, ' ').toLowerCase()
 
-/** Deterministic explanation from the evidence (used when no LLM is available or it fails). */
+/** Deterministic explanation from the evidence (the default; also used if the LLM is on but fails). */
 export function templateExplanation(ev: ExplanationEvidence, lang: ExplainLang = 'en'): string {
   const fil = lang === 'fil' || lang === 'ceb'
   if (ev.genre === 'UNCLASSIFIED') {
@@ -67,8 +68,9 @@ export function templateExplanation(ev: ExplanationEvidence, lang: ExplainLang =
 
 const LANG_NAME: Record<ExplainLang, string> = { en: 'English', fil: 'Filipino (Tagalog)', ceb: 'Bisaya (Cebuano)' }
 
-/** Fluent explanation written by Gemini from the evidence only; returns null on any problem. */
+/** Fluent explanation written by Gemini from the evidence only; returns null when switched off or on any problem. */
 export async function geminiExplanation(ev: ExplanationEvidence, lang: ExplainLang = 'en', timeoutMs = 8000): Promise<string | null> {
+  if (process.env.GEMINI_EXPLANATIONS !== 'on') return null
   const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) return null
   const prompt = `You explain the decision of a rule-based + machine-learning classifier for Agusan Manobo oral literature to students and researchers.

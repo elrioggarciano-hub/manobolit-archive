@@ -14,7 +14,7 @@ import { explainClassification, toExplainLang, ExplanationEvidence } from '@/lib
 // POST /api/classify
 // Rule-based genre/theme classification (Eugenio 1996 / Andres 1985 rule base stored in the database)
 // combined with machine learning: rule scores are blended with the Colab-trained model's probabilities
-// (or with the in-app learned models when no Colab model is uploaded). Gemini, if configured, only narrates
+// (or with the in-app learned models when no Colab model is uploaded). Gemini, off by default, only narrates
 // the explanation of the system's decision (see lib/classification/explain.ts).
 export async function POST(request: NextRequest) {
   try {
@@ -254,7 +254,7 @@ export async function POST(request: NextRequest) {
         predictions: modelPredictions,
       },
 
-      // Plain-language explanation of the decision (Gemini narrates the evidence; template if unavailable)
+      // Plain-language explanation of the decision (template from the evidence; Gemini is off by default)
       explanation,
 
       // Nearest human-verified exemplars (explains the k-NN vote)

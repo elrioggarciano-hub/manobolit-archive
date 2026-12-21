@@ -137,7 +137,7 @@ const TOPICS: ManualTopic[] = [
     goodToKnow: [
       'The Rule-Based view shows the Eugenio and Andres rule scores alone; the final decision combines them with the machine-learning models (rule weight 0.5, or 0 when no genre rule matches).',
       'The machine-learning model is a Logistic Regression classifier on character n-gram TF-IDF features, trained on the human-verified entries and combined with the rule scores (rule weight 0.5, or 0 when no genre rule matches).',
-      "Gemini, when configured, only rewords the explanation from the system's own evidence; it never decides the genre and is not used for translation.",
+      "The explanation is written by the system itself from its own evidence (matched rules, learned words, and similar verified entries); it is not sent to an outside AI service.",
     ],
   },
   {
